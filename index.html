@@ -6273,6 +6273,7 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
     const allInd=$('#imAllInd');if(allInd)allInd.classList.remove('show');
     imSteps.forEach((el,i)=>imT.push(setTimeout(()=>el.classList.add('on'),500+i*1100)));
     imT.push(setTimeout(()=>{if(allInd)allInd.classList.add('show');cap.textContent='どのような業種の方でも、お気軽にご相談ください。'},4600));
+    imT.push(setTimeout(()=>{if(open)closeIntro()},7400));
     rep.hidden=false;
   };
   const closeIntro=()=>{open=false;mark();clearImT();if(vid)vid.pause();ov.classList.remove('on');setTimeout(()=>{if(!open)ov.hidden=true},380)};
