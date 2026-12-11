@@ -121,7 +121,9 @@ body.street .robot .bubble.off{transform:translate(-50%,-8px) scale(.96)}
 /* ───────── HUD ───────── */
 .hud{position:fixed;z-index:5;transition:transform .7s var(--ease)}
 .plate{background:var(--plate);border:1px solid var(--rule);border-radius:14px;box-shadow:0 8px 22px -12px rgba(30,45,55,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .8s,border-color .8s}
-.hud-tl{left:20px;top:18px;padding:10px 16px 10px 14px;border-radius:16px}
+.hud-tl{left:20px;top:18px;padding:10px 16px 10px 14px;border-radius:16px;cursor:pointer;transition:transform .2s var(--ease),background .8s,border-color .8s}
+.hud-tl:hover{transform:translateY(-1px)}
+@media (min-width:761px) and (max-width:1360px){body.open .hud-tl{padding:7px 11px;gap:8px}body.open .hud-tl .brand-ic{width:28px;height:28px}body.open .hud-tl .brand{font-size:13.5px;letter-spacing:.08em}body.open .hud-tl .brand-sub{display:none}body.open .hud-tr .hp-classic{display:none}}
 .brand{font:800 17px/1.2 var(--mincho);letter-spacing:.14em}
 .catch{font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-top:3px}
 .hud-tr{right:20px;top:18px;display:flex;align-items:stretch;gap:8px}
@@ -6241,6 +6243,7 @@ $('#dBack').addEventListener('click',()=>{if(streetKey)openShopCard(streetKey)})
 $$('[data-s12]').forEach(b=>b.addEventListener('click',()=>goShop(b.dataset.s12)));
 $$('.sbld').forEach(b=>{const pin=$(`.spin[data-s12="${b.dataset.s12}"]`);b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')pin.classList.add('hov')});b.addEventListener('pointerleave',()=>pin.classList.remove('hov'))});
 $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
+{const tl=$('.hud-tl');if(tl){tl.setAttribute('role','button');tl.setAttribute('tabindex','0');tl.title='トップに戻る';const goHome=()=>{if(drawerOpen)hideDrawer();if(scene==='street')exitStreet(false);else flyTo(fitView(),reduce?0:520)};tl.addEventListener('click',goHome);tl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}})}}
 /* 業種・スポット直リンク（例：?shop=hair / ?spot=info）＋ 初回10秒紹介ミニ動画 */
 (()=>{
   const q=new URLSearchParams(location.search),sh=q.get('shop'),sp=q.get('spot');
