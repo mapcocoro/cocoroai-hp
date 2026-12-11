@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3C2F28"/>
+      <stop offset="55%" stop-color="#5B4639"/>
+      <stop offset="100%" stop-color="#2B211C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE680" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="#FFE680" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lem" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#FFF49E"/>
+      <stop offset="48%" stop-color="#F2CC39"/>
+      <stop offset="100%" stop-color="#C6941A"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#bg)"/>
+  <rect width="240" height="360" fill="url(#glow)"/>
+  <rect x="24" y="218" width="192" height="24" rx="3" fill="#6F3B2E"/>
+  <rect x="34" y="196" width="172" height="22" rx="3" fill="#3B534B"/>
+  <rect x="44" y="178" width="152" height="18" rx="3" fill="#A6825B"/>
+  <ellipse cx="122" cy="178" rx="46" ry="9" fill="#1C1410" opacity=".45"/>
+  <path d="M74 146 C76 116 102 104 126 106 C152 108 172 124 174 144 C178 148 180 153 172 157 C164 175 142 182 118 181 C92 180 74 166 72 154 C66 151 67 147 74 146 Z" fill="url(#lem)"/>
+  <path d="M126 107 C136 90 156 84 168 92 C156 102 140 108 126 107 Z" fill="#5A7D4C"/>
+  <ellipse cx="108" cy="126" rx="18" ry="8" transform="rotate(-18 108 126)" fill="#FFFCE0" opacity=".45"/>
+  <rect x="14" y="14" width="212" height="332" fill="none" stroke="#E9D7B8" stroke-opacity=".28" stroke-width="1.2"/>
+</svg>

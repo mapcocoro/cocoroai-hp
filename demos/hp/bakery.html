@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boulangerie COCORO｜毎朝焼きたての、まちのパン屋さん。</title>
+<meta name="description" content="毎朝焼きたてのクロワッサン・バゲット・食パン。焼き上がり時間表と、店内のご案内。Boulangerie COCORO。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Zen+Antique+Soft&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F4E8D2;--paper:#FBF4E6;--crust:#5C3A21;--terra:#B4532A;--wheat:#D9A441;--chalk:#2A2420;--ink:#3A2A1E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Maru Gothic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.95;font-size:15px;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.fr{font-family:"Fraunces",serif}
+.zs{font-family:"Zen Antique Soft",serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+
+/* 上部の告知バー */
+.bar{background:var(--terra);color:#fff;font-size:12.5px;text-align:center;padding:7px 10px;letter-spacing:.14em}
+header{background:var(--paper);position:sticky;top:0;z-index:30;border-bottom:3px double var(--crust)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .seal{width:56px;height:56px;border-radius:50%;background:var(--crust);color:var(--cream);display:grid;place-items:center;font-family:"Fraunces";font-weight:700;font-size:10px;letter-spacing:.02em;line-height:1.15;text-align:center;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--crust)}
+.logo b{font-family:"Fraunces",serif;font-size:24px;letter-spacing:.06em;color:var(--crust);line-height:1.1;display:block}
+.logo small{font-size:11px;letter-spacing:.3em;color:var(--terra)}
+nav{display:flex;gap:30px;font-size:14px;font-weight:700}
+nav a{padding:6px 2px;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--terra);color:var(--terra)}
+
+/* ヒーロー：全面写真 */
+.hero{position:relative;height:700px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;object-position:50% 12%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,20,10,.82) 0%,rgba(32,20,10,.5) 45%,rgba(32,20,10,.05) 100%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero .kick{font-family:"Fraunces";font-style:italic;font-size:20px;color:var(--wheat)}
+.hero h1{font-family:"Zen Antique Soft",serif;font-weight:400;font-size:56px;line-height:1.5;letter-spacing:.08em;margin:10px 0 20px}
+.hero p{max-width:480px;font-size:15px;color:#f2e6d3}
+.hero .btns{margin-top:32px;display:flex;gap:14px}
+.b1,.b2{display:inline-block;padding:14px 32px;border-radius:4px;font-weight:700;font-size:14px;letter-spacing:.12em;transition:.25s}
+.b1{background:var(--wheat);color:var(--chalk)}.b1:hover{background:#fff}
+.b2{border:1.5px solid #fff;color:#fff}.b2:hover{background:#fff;color:var(--chalk)}
+.stamp{position:absolute;right:80px;bottom:60px;z-index:3;width:170px;height:170px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;text-align:center;font-family:"Zen Antique Soft";line-height:1.5;transform:rotate(-8deg);box-shadow:0 0 0 6px rgba(255,255,255,.18);font-size:15px}
+.stamp b{display:block;font-family:"Fraunces";font-size:38px;line-height:1}
+
+/* 流れる帯 */
+.ticker{background:var(--crust);color:var(--cream);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Fraunces";font-style:italic;letter-spacing:.2em;font-size:17px}
+.ticker span{display:inline-block;padding-left:100%;animation:tk 32s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+
+section{padding:110px 0 0}
+.sh{text-align:center;margin-bottom:56px}
+.sh .fr{font-size:15px;color:var(--terra);letter-spacing:.28em;font-style:italic}
+.sh h2{font-family:"Zen Antique Soft",serif;font-weight:400;font-size:36px;letter-spacing:.14em;color:var(--crust);margin-top:2px}
+.sh h2::after{content:"";display:block;width:64px;height:4px;margin:14px auto 0;background:repeating-linear-gradient(90deg,var(--wheat) 0 8px,transparent 8px 14px)}
+
+/* 焼き上がり時間表（黒板） */
+.board{background:var(--chalk);border:14px solid #7a5230;border-radius:6px;box-shadow:0 14px 30px rgba(60,35,15,.3);color:#f4ecdc;padding:44px 56px;position:relative}
+.board h3{font-family:"Zen Antique Soft";font-weight:400;font-size:28px;letter-spacing:.2em;text-align:center;color:#fff}
+.board .sub{text-align:center;font-size:13px;color:#cdbfa8;margin:4px 0 30px}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.tr{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px dashed rgba(244,236,220,.38)}
+.tr .tm{font-family:"Fraunces";font-weight:700;font-size:28px;color:var(--wheat);letter-spacing:.04em}
+.tr .nm{font-size:17px}
+.tr .nm small{display:block;font-size:12px;color:#bfae92}
+.tr .tag{font-size:11px;border:1px solid #c9b78f;border-radius:999px;padding:1px 12px;color:#e7d9b8;white-space:nowrap}
+.board .ft{text-align:center;font-size:12.5px;color:#cdbfa8;margin-top:26px}
+
+/* 看板商品 */
+.item{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;margin-bottom:44px}
+.item .ph{height:430px;border-radius:200px 8px 8px 8px;overflow:hidden}
+.item.rev .ph{order:2;border-radius:8px 200px 8px 8px}
+.item .tx{padding:20px 64px;display:flex;flex-direction:column;justify-content:center}
+.item .no{font-family:"Fraunces";font-style:italic;font-size:15px;color:var(--terra);letter-spacing:.2em}
+.item h3{font-family:"Zen Antique Soft";font-weight:400;font-size:30px;letter-spacing:.1em;color:var(--crust);margin:2px 0 12px}
+.item p{font-size:14.5px;color:#5a4636}
+.item .pt{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.item .pt span{font-size:12px;background:var(--cream);border-radius:999px;padding:3px 14px;color:var(--crust)}
+
+/* モザイク */
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:360px;margin-top:8px}
+.mosaic div{overflow:hidden;border-radius:8px;position:relative}
+.mosaic div:nth-child(1){grid-column:span 2}
+.mosaic span{position:absolute;left:12px;bottom:10px;background:rgba(251,244,230,.92);padding:2px 14px;border-radius:999px;font-size:12px}
+
+/* こだわり */
+.pro{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pro div{background:var(--cream);border-radius:12px;padding:38px 30px 34px;text-align:center;position:relative}
+.pro .ic{font-family:"Fraunces";font-weight:700;font-size:44px;color:var(--terra);line-height:1}
+.pro h4{font-family:"Zen Antique Soft";font-weight:400;font-size:20px;letter-spacing:.12em;color:var(--crust);margin:8px 0 8px}
+.pro p{font-size:13.5px;color:#5a4636;text-align:left}
+
+/* 店舗 */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--crust);color:var(--cream);border-radius:10px;overflow:hidden}
+.shop .ph{min-height:440px}
+.shop .tx{padding:52px 56px}
+.shop h3{font-family:"Zen Antique Soft";font-weight:400;font-size:28px;letter-spacing:.14em;margin-bottom:18px;color:#fff}
+.shop dl div{display:grid;grid-template-columns:96px 1fr;padding:12px 0;border-bottom:1px dashed rgba(244,232,210,.35);font-size:14px}
+.shop dt{font-family:"Fraunces";font-style:italic;color:var(--wheat);letter-spacing:.12em}
+.shop .note{font-size:12.5px;color:#e5d3b2;margin-top:18px}
+footer{margin-top:100px;background:var(--chalk);color:#cbbd9f;text-align:center;padding:50px 0 44px;font-size:12px;line-height:2.2;letter-spacing:.1em}
+footer .fl{font-family:"Fraunces";font-size:22px;color:#fff;letter-spacing:.12em;margin-bottom:6px}
+footer a{text-decoration:underline}
+
+@media(max-width:900px){
+  .wrap{padding:0 20px}nav{display:none}.hero{height:560px}.hero h1{font-size:34px}.stamp{display:none}
+  .tt,.item,.pro,.shop{grid-template-columns:1fr}.item .tx{padding:26px 6px}.item .ph{height:300px}.item.rev .ph{order:0}
+  .mosaic{grid-template-columns:1fr 1fr;height:auto}.mosaic div{height:200px}.board{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">毎朝 7:00 OPEN ・ 焼きたては、時間表でご確認ください</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="seal">BOUL.<br>COCORO</span><span><b>Boulangerie COCORO</b><small>まちのパン屋さん</small></span></a>
+    <nav><a href="#timetable">焼き上がり時間</a><a href="#bread">看板のパン</a><a href="#kodawari">こだわり</a><a href="#shop">お店案内</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img src="img/bakery-hero-pro.webp" alt="朝の光に照らされた焼きたてのクロワッサンとカンパーニュ、バゲット" width="1376" height="768">
+    <div class="wrap">
+      <span class="kick">Fresh from the oven, every morning.</span>
+      <h1>香ばしい朝の匂いが、<br>まちの目覚まし。</h1>
+      <p>国産小麦と天然酵母で、毎朝ていねいに焼き上げています。クロワッサン、バゲット、食パンまで、焼きたてをお届けします。</p>
+      <div class="btns"><a class="b1" href="#timetable">本日の焼き上がり時間</a><a class="b2" href="#shop">お店案内</a></div>
+    </div>
+    <div class="stamp"><div>焼きたて<b>7:00</b>から</div></div>
+  </div>
+  <div class="ticker"><span>FRESH BREAD ・ CROISSANT ・ BAGUETTE ・ SHOKUPAN ・ SOURDOUGH ・ BAKED EVERY MORNING ・ FRESH BREAD ・ CROISSANT ・ BAGUETTE ・ SHOKUPAN ・ SOURDOUGH ・ BAKED EVERY MORNING</span></div>
+
+  <div class="wrap">
+    <section id="timetable">
+      <div class="sh"><div class="fr">Baking Schedule</div><h2>焼き上がり時間表</h2></div>
+      <div class="board">
+        <h3>本日の焼きたて</h3>
+        <p class="sub">この時間に、店頭へ焼きたてが並びます。（平日の目安）</p>
+        <div class="tt">
+          <div>
+            <div class="tr"><span class="tm">07:00</span><span class="nm">クロワッサン<small>バターの香りがふわり</small></span><span class="tag">人気</span></div>
+            <div class="tr"><span class="tm">07:30</span><span class="nm">バゲット<small>パリッと、中はもっちり</small></span><span class="tag">定番</span></div>
+            <div class="tr"><span class="tm">08:30</span><span class="nm">角食パン・山食パン<small>トーストにも、サンドにも</small></span><span class="tag">定番</span></div>
+            <div class="tr"><span class="tm">10:00</span><span class="nm">カンパーニュ<small>天然酵母のやさしい酸味</small></span><span class="tag">限定数</span></div>
+          </div>
+          <div>
+            <div class="tr"><span class="tm">11:00</span><span class="nm">サンドイッチ各種<small>バゲット・食パンで</small></span><span class="tag">ランチ</span></div>
+            <div class="tr"><span class="tm">12:30</span><span class="nm">ショコラ・デニッシュ<small>焼きたてのサクサク</small></span><span class="tag">二度目</span></div>
+            <div class="tr"><span class="tm">14:00</span><span class="nm">クロワッサン（二回目）<small>午後も焼きたてを</small></span><span class="tag">二度目</span></div>
+            <div class="tr"><span class="tm">15:30</span><span class="nm">焼き菓子・ラスク<small>おやつ・手土産に</small></span><span class="tag">おやつ</span></div>
+          </div>
+        </div>
+        <p class="ft">※ 時間は目安です。天候や仕込みの状況で前後する場合があります。売り切れ次第、終了となります。</p>
+      </div>
+    </section>
+
+    <section id="bread">
+      <div class="sh"><div class="fr">Our Signature</div><h2>看板のパン</h2></div>
+      <div class="item">
+        <div class="ph"><img src="img/bakery-croissant.webp" alt="ショーケースに並ぶ焼きたてのクロワッサンとパン" width="1920" height="1280"></div>
+        <div class="tx"><span class="no">No.01</span><h3>バター香るクロワッサン</h3><p>何層にも折り込んだ生地を、じっくり焼き上げました。外はサクッ、中はしっとり。毎朝いちばん人気のパンです。</p><div class="pt"><span>国産小麦</span><span>発酵バター</span><span>1日2回焼成</span></div></div>
+      </div>
+      <div class="item rev">
+        <div class="ph"><img src="img/bakery-loaf.webp" alt="バターを添えた焼きたての食パン" width="1920" height="1280"></div>
+        <div class="tx"><span class="no">No.02</span><h3>ふんわり食パン</h3><p>そのままでも甘くて、トーストすればサクもち。毎日食べても飽きない、やさしい味わいを目指しています。</p><div class="pt"><span>角食パン</span><span>山食パン</span><span>予約承ります</span></div></div>
+      </div>
+      <div class="item">
+        <div class="ph"><img src="img/bakery-sourdough.webp" alt="焼きたてのカンパーニュを両手で持つ様子" width="1920" height="1280"></div>
+        <div class="tx"><span class="no">No.03</span><h3>天然酵母のカンパーニュ</h3><p>時間をかけて発酵させた生地は、香ばしい皮と小麦の味わいが特長です。チーズやワインにもよく合います。</p><div class="pt"><span>天然酵母</span><span>長時間発酵</span><span>数量限定</span></div></div>
+      </div>
+      <div class="mosaic">
+        <div><img src="img/bakery-shelf.webp" alt="かごに入った色々なパンが並ぶ棚" width="1920" height="1440"><span>店頭の棚</span></div>
+        <div><img src="img/bakery-baguette.webp" alt="ハムとチーズのバゲットサンド" width="1920" height="1289"><span>バゲットサンド</span></div>
+        <div><img src="img/bakery-oven.webp" alt="焼き上がったパンが並ぶ棚" width="1920" height="1278"><span>焼き上がり</span></div>
+      </div>
+    </section>
+
+    <section id="kodawari">
+      <div class="sh"><div class="fr">Our Promise</div><h2>パンづくりのこだわり</h2></div>
+      <div class="pro">
+        <div><div class="ic">01</div><h4>毎朝の仕込み</h4><p>夜明け前から生地を仕込み、その日の分だけを焼きます。焼きたてをお届けするための、毎朝の習慣です。</p></div>
+        <div><div class="ic">02</div><h4>素材をえらぶ</h4><p>国産小麦・発酵バター・天然酵母。素材の味が生きるよう、シンプルな配合を大切にしています。</p></div>
+        <div><div class="ic">03</div><h4>ご予約・取り置き</h4><p>食パンやサンドは前日までのご予約も可能です。お電話か店頭でお気軽にどうぞ。</p></div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="sh"><div class="fr">Shop Info</div><h2>お店案内</h2></div>
+      <div class="shop">
+        <div class="ph"><img src="img/bakery-latte.webp" alt="クロワッサンとラテ" width="1920" height="1446"></div>
+        <div class="tx">
+          <h3>Boulangerie COCORO</h3>
+          <dl>
+            <div><dt>Open</dt><dd>7:00 – 18:00（売り切れ次第終了）</dd></div>
+            <div><dt>Closed</dt><dd>毎週月曜日・第2火曜日</dd></div>
+            <div><dt>Address</dt><dd>〒000-0000　○○県○○市ココロ町 1-2-3</dd></div>
+            <div><dt>Tel</dt><dd>00-0000-0000</dd></div>
+            <div><dt>Eat in</dt><dd>イートイン 8席（珈琲・紅茶あり）</dd></div>
+          </dl>
+          <p class="note">※ 焼き上がり時間表はお店の入口にも掲示しています。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="fl">Boulangerie COCORO</div>
+  © Boulangerie COCORO<br>
+  ※こちらは ココロＡＩ合同会社 のホームページ制作イメージです。<br>
+  写真：Wikimedia Commons（CC0 ほか）／クレジット一覧は <a href="img/CREDITS.md">img/CREDITS.md</a>
+</footer>
+</body>
+</html>

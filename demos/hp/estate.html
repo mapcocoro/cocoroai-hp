@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ココロ不動産・住まい案内｜賃貸・売買・管理のご相談</title>
+<meta name="description" content="賃貸・売買・不動産管理まで。地域に根ざした不動産会社が、あなたに合う住まい探しをお手伝いします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap">
+<style>
+:root{--blue:#0a74c2;--blue-d:#0a4f87;--sky:#eaf4fb;--mint:#25b0a0;--ink:#1d2b38;--mute:#6a7885;--line:#dbe5ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.9 "Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.wrap{width:min(1200px,92%);margin:0 auto}
+.jost{font-family:"Jost",sans-serif}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.5}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:.02em}
+.eyebrow{font:500 13px "Jost",sans-serif;letter-spacing:.32em;color:var(--mint);text-transform:uppercase;display:block;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;padding:15px 34px;border-radius:8px;transition:.2s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--blue-d)}
+.btn.mint{background:var(--mint)}.btn.mint:hover{background:#1c9486}
+.btn.out{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.out:hover{background:var(--sky)}
+
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{font-weight:700;font-size:20px;letter-spacing:.04em;display:block;line-height:1.2;color:var(--blue-d)}
+.logo small{font:400 10.5px "Jost",sans-serif;letter-spacing:.3em;color:var(--mute)}
+nav{display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500}
+nav a{text-decoration:none;position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--blue);transform:scaleX(0);transition:.25s}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
+nav .tel{font:500 18px "Jost",sans-serif;letter-spacing:.06em;color:var(--blue-d)}
+nav .btn{padding:11px 24px;font-size:14px}
+
+/* hero */
+.hero{position:relative;height:680px;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,52,102,.82) 0,rgba(8,52,102,.66) 40%,rgba(8,52,102,0) 74%),linear-gradient(180deg,rgba(10,50,90,0) 55%,rgba(10,50,90,.5) 100%)}
+.hero .copy{position:absolute;z-index:2;left:max(4%,calc((100% - 1200px)/2));top:104px;text-shadow:0 2px 22px rgba(0,30,60,.35)}
+.hero .copy .jost{font-size:14px;letter-spacing:.4em;font-weight:500}
+.hero h1{font-size:clamp(36px,4.6vw,62px);font-weight:400;letter-spacing:.06em;line-height:1.5;margin:10px 0 8px}
+.hero h1 b{font-weight:700}
+.hero .copy p{margin:0;font-size:17px;font-weight:400}
+.search{position:absolute;z-index:3;left:50%;bottom:-62px;transform:translateX(-50%);width:min(1100px,92%);background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 26px 60px -26px rgba(10,60,110,.55)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;padding:18px 10px 14px;font:700 15.5px "Noto Sans JP",sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--blue);border-color:var(--blue)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:16px;padding:22px 26px 26px;align-items:end}
+.fields label{font-size:12.5px;font-weight:700;color:var(--mute);display:block}
+.fields select{width:100%;margin-top:4px;padding:13px 14px;border:1.5px solid var(--line);border-radius:8px;font:500 15px "Noto Sans JP",sans-serif;color:var(--ink);background:#fff}
+.fields .btn{padding:15px 40px}
+
+/* quick */
+.quick{padding:120px 0 20px}
+.quick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.quick a{display:flex;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:.2s;background:#fff}
+.quick a:hover{border-color:var(--blue);background:var(--sky);transform:translateY(-3px)}
+.quick svg{width:40px;height:40px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.quick b{display:block;font-size:16.5px;font-weight:700}
+.quick small{font-size:12.5px;color:var(--mute)}
+
+.section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:30px}
+.sec-head p{margin:0;color:var(--mute);max-width:27em;font-size:15px}
+
+/* properties */
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.prop{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:.25s;display:flex;flex-direction:column}
+.prop:hover{box-shadow:0 24px 44px -28px rgba(10,60,110,.5);transform:translateY(-4px)}
+.prop .ph{position:relative;aspect-ratio:1.45;overflow:hidden}
+.prop .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.prop:hover .ph img{transform:scale(1.05)}
+.prop .cat{position:absolute;left:14px;top:14px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:2px 14px;border-radius:999px;letter-spacing:.06em}
+.prop .cat.m{background:var(--mint)}
+.prop .info{padding:22px 24px 24px}
+.prop h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.prop .area{font-size:13.5px;color:var(--mute);margin-bottom:14px}
+.prop dl{margin:0;display:grid;grid-template-columns:5em 1fr;gap:6px 8px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.prop dt{color:var(--mute)}
+.prop dd{margin:0;font-weight:500}
+.prop .ask{margin-top:14px;display:block;text-align:center;border:1.5px solid var(--blue);color:var(--blue);border-radius:8px;padding:9px;text-decoration:none;font-weight:700;font-size:14px}
+.prop .ask:hover{background:var(--blue);color:#fff}
+.note{font-size:12.5px;color:var(--mute);margin-top:18px}
+
+/* town */
+.town{background:var(--sky)}
+.town .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:0;align-items:stretch;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(10,60,110,.5)}
+.town img{width:100%;height:100%;min-height:440px;object-fit:cover}
+.town .t{padding:56px 52px}
+.town h2{margin-bottom:16px}
+.town p{color:#445463;font-size:15.5px;margin:0 0 20px}
+.town ul{margin:0 0 28px;padding:0;list-style:none}
+.town li{padding:9px 0 9px 28px;border-bottom:1px dashed var(--line);position:relative;font-size:15px}
+.town li::before{content:"";position:absolute;left:4px;top:1.2em;width:12px;height:7px;border-left:2.5px solid var(--mint);border-bottom:2.5px solid var(--mint);transform:rotate(-45deg)}
+
+/* view */
+.view .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.view figure{margin:0;position:relative;border-radius:16px;overflow:hidden;height:420px}
+.view figure img{width:100%;height:100%;object-fit:cover}
+.view figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 26px 22px;background:linear-gradient(transparent,rgba(10,40,70,.72));color:#fff;font-size:15px}
+.view figcaption b{display:block;font-size:19px;font-weight:700}
+
+/* reasons */
+.why{background:linear-gradient(#fff,var(--sky))}
+.why .items{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.why article{background:#fff;border-radius:16px;padding:34px 30px;border:1px solid var(--line)}
+.why .num{font:300 46px/1 "Jost",sans-serif;color:var(--blue);display:block;margin-bottom:10px}
+.why h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.why p{margin:0;color:#4d5b68;font-size:14.8px;line-height:1.85}
+
+/* owner */
+.owner .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.owner img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:20px;box-shadow:24px 24px 0 var(--sky)}
+.owner h2{margin-bottom:16px}
+.owner p{color:#445463;margin:0 0 22px}
+.owner ol{margin:0 0 28px;padding:0;list-style:none;counter-reset:o}
+.owner li{counter-increment:o;display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+.owner li::before{content:counter(o);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:500 14px "Jost",sans-serif;flex:none}
+
+/* contact */
+.contact{background:var(--blue-d);color:#fff;padding:84px 0;text-align:center}
+.contact h2{margin-bottom:14px}
+.contact p{margin:0 auto 32px;max-width:34em;color:#cfe3f3}
+.contact .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact .btn.out{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.contact .btn.out:hover{background:#fff;color:var(--blue-d)}
+.contact small{display:block;margin-top:22px;color:#9fc3df;font-size:13px}
+footer{background:#08365e;color:#9fbbd3;text-align:center;font-size:13px;padding:26px 0;line-height:1.9}
+footer a{color:#cfe3f3}
+@media(max-width:900px){nav a:not(.btn):not(.tel){display:none}.hero{height:560px}.search{position:relative;left:auto;bottom:-40px;transform:none;margin:420px auto 0}.fields,.quick ul,.props,.town .grid,.view .grid,.why .items,.owner .grid{grid-template-columns:1fr}.sec-head{display:block}.quick{padding-top:90px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="ココロ不動産・住まい案内 トップへ">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0a74c2"/><path d="M8 18 18 9l10 9v10H8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 28v-7h6v7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>
+    <span><b>ココロ不動産</b><small>KOKORO REAL ESTATE</small></span>
+  </a>
+  <nav aria-label="メインメニュー"><a href="#props">物件を探す</a><a href="#town">街のこと</a><a href="#owner">オーナー様へ</a><a href="#why">選ばれる理由</a><a class="tel" href="#contact">TEL 00-0000-0000</a><a class="btn" href="#contact">お問い合わせ</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="メインビジュアル">
+  <img src="img/estate-1-exterior.jpg" width="1400" height="933" alt="青空を背景にした、窓の大きな現代的な住宅の外観">
+  <div class="copy"><span class="jost">HOUSING GUIDE</span><h1>青い空の下、<br><b>あなたらしい暮らし</b>を。</h1><p>賃貸・売買・管理まで、地域のことを知るスタッフがご案内します。</p></div>
+
+  <form class="search" onsubmit="return false" aria-label="物件検索（見本）">
+    <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true">借りたい</button><button type="button" role="tab" aria-selected="false">買いたい</button><button type="button" role="tab" aria-selected="false">貸したい・売りたい</button></div>
+    <div class="fields">
+      <div><label for="a">エリア</label><select id="a"><option>エリアを選ぶ</option><option>駅周辺</option><option>住宅街</option><option>郊外</option></select></div>
+      <div><label for="b">間取り</label><select id="b"><option>こだわらない</option><option>1R・1K</option><option>1LDK・2K</option><option>2LDK以上</option></select></div>
+      <div><label for="c">こだわり条件</label><select id="c"><option>こだわらない</option><option>日当たり良好</option><option>広いキッチン</option><option>ペット相談</option></select></div>
+      <button class="btn" type="submit">条件で探す</button>
+    </div>
+  </form>
+</section>
+
+<section class="quick"><div class="wrap"><ul>
+  <li><a href="#props"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 19 20 7l14 12v14H6z"/><path d="M16 33V24h8v9"/></svg><span><b>賃貸のお部屋</b><small>暮らしに合うお部屋探し</small></span></a></li>
+  <li><a href="#props"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V14l12-8 12 8v20z"/><path d="M15 34V22h10v12"/></svg><span><b>売買物件</b><small>はじめての購入も安心</small></span></a></li>
+  <li><a href="#owner"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="17" r="6"/><path d="M19 21l15 15M28 30l4-4"/></svg><span><b>不動産の管理</b><small>オーナー様のお手伝い</small></span></a></li>
+  <li><a href="#contact"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="8" width="26" height="24" rx="3"/><path d="M13 16h14M13 22h14M13 27h8"/></svg><span><b>査定・ご相談</b><small>お気軽にお問い合わせを</small></span></a></li>
+</ul></div></section>
+
+<section class="section" id="props"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Featured</span><h2>注目の物件（掲載例）</h2></div><p>光がたっぷり入る、人気のタイプをご紹介。賃料・価格などの詳細は、お問い合わせください。</p></div>
+  <div class="props">
+    <article class="prop"><div class="ph"><img src="img/estate-3-dining.jpg" width="1400" height="933" alt="大きな窓と白い壁の、ダイニングキッチンが広がる明るい室内"><span class="cat">賃貸</span></div><div class="info"><h3>光あふれる 2LDK</h3><p class="area">駅周辺エリア</p><dl><dt>間取り</dt><dd>2LDK</dd><dt>特徴</dt><dd>南向き・大きな窓</dd><dt>賃料</dt><dd>詳細はお問い合わせ</dd></dl><a class="ask" href="#contact">この物件について問い合わせる</a></div></article>
+    <article class="prop"><div class="ph"><img src="img/estate-6-living.jpg" width="1400" height="1750" alt="木の棚やインテリアがあり、窓の光が入る落ち着いたリビング" style="object-position:50% 55%"><span class="cat m">売買</span></div><div class="info"><h3>ゆとりのリビングの 3LDK</h3><p class="area">住宅街エリア</p><dl><dt>間取り</dt><dd>3LDK</dd><dt>特徴</dt><dd>ひと続きの開放感</dd><dt>価格</dt><dd>詳細はお問い合わせ</dd></dl><a class="ask" href="#contact">この物件について問い合わせる</a></div></article>
+    <article class="prop"><div class="ph"><img src="img/estate-7-kitchen.jpg" width="1400" height="839" alt="白を基調にした、使いやすそうなシステムキッチン"><span class="cat">賃貸</span></div><div class="info"><h3>キッチンが自慢の 1LDK</h3><p class="area">駅周辺エリア</p><dl><dt>間取り</dt><dd>1LDK</dd><dt>特徴</dt><dd>広々システムキッチン</dd><dt>賃料</dt><dd>詳細はお問い合わせ</dd></dl><a class="ask" href="#contact">この物件について問い合わせる</a></div></article>
+  </div>
+  <p class="note">※掲載内容は制作見本です。実在の物件ではありません。</p>
+</div></section>
+
+<section class="section town" id="town"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Town Guide</span><h2>住む街を、知るところから。</h2></div></div>
+  <div class="grid">
+    <img src="img/estate-2-street.jpg" width="1400" height="933" alt="青空の下、ガレージのある戸建てが並ぶ静かな住宅街の通り">
+    <div class="t"><h2 style="font-size:28px">ゆったりとした住宅街</h2><p>街並みや通り、周辺の環境は、実際に歩いて確かめるのがいちばん。地域を知るスタッフが、暮らしのイメージが湧くようにご案内します。</p><ul><li>通勤・通学ルートのご案内</li><li>スーパーや公園など、周辺環境のご紹介</li><li>夜の雰囲気・騒音など気になる点の確認</li></ul><a class="btn" href="#contact">街の案内をお願いする</a></div>
+  </div>
+</div></section>
+
+<section class="section view"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Room View</span><h2>ご内覧で見てほしい、お部屋の魅力</h2></div><p>写真だけではわからない、光の入り方や空間の広がりを、ぜひ実際にご確認ください。</p></div>
+  <div class="grid">
+    <figure><img src="img/estate-4-dining2.jpg" width="1400" height="933" alt="丸いダイニングテーブルと、テラスへ続く大きな窓のある室内"><figcaption><b>テラスへつながるダイニング</b>窓を開ければ、外の空気も一緒に。</figcaption></figure>
+    <figure><img src="img/estate-5-dining3.jpg" width="1400" height="2100" alt="白いカーテン越しに光が入る、天井の高いダイニング" style="object-position:50% 70%"><figcaption><b>光がやわらかく広がるリビング</b>時間帯で変わる表情をお楽しみください。</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="section why" id="why"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Why Us</span><h2>選ばれる3つの理由</h2></div></div>
+  <div class="items">
+    <article><span class="num">01</span><h3>じっくり聞く、ていねいな提案</h3><p>ご希望を丁寧にうかがい、押しつけない提案を心がけています。迷う気持ちにも寄り添います。</p></article>
+    <article><span class="num">02</span><h3>賃貸も売買も、ワンストップ</h3><p>住み替えのご相談から売買・管理まで、一つの窓口で対応。住まいの変化に長くお付き合いします。</p></article>
+    <article><span class="num">03</span><h3>契約後のフォローも安心</h3><p>入居後の困りごとや、お引っ越し後のご相談にも対応します。気軽にご連絡ください。</p></article>
+  </div>
+</div></section>
+
+<section class="section owner" id="owner"><div class="wrap grid">
+  <img src="img/estate-8-apartment.jpg" width="1400" height="2100" alt="青空にそびえる、バルコニーが連なる集合住宅" style="object-position:50% 25%">
+  <div>
+    <span class="eyebrow">For Owners</span>
+    <h2>大切な不動産を、<br>安心して任せられる。</h2>
+    <p>入居者募集から家賃の管理、建物のメンテナンスまで。オーナー様の負担を減らし、資産を守るお手伝いをします。</p>
+    <ol><li>お話をうかがい、状況を確認します</li><li>管理・活用方法をご提案します</li><li>入居者募集・日々の管理をお任せいただけます</li></ol>
+    <a class="btn mint" href="#contact">管理のご相談はこちら</a>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <span class="eyebrow" style="color:#7fe0d2">Contact</span>
+  <h2>住まいのご相談は、お気軽に。</h2>
+  <p>お部屋探し、売却や査定、管理のご相談まで承ります。まずはお問い合わせください。</p>
+  <div class="row"><a class="btn mint" href="#top">フォームで問い合わせる</a><a class="btn out" href="#top">電話で相談する</a></div>
+  <small>※制作見本のため、実際の受付は行っていません。</small>
+</div></section>
+</main>
+
+<footer><div class="wrap">ココロ不動産・住まい案内<br>※こちらは ココロＡＩ合同会社 のホームページ制作イメージです。<br>写真：<a href="https://unsplash.com/" rel="noopener">Unsplash</a></div></footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b,i,all){b.addEventListener('click',function(){all.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')})})});
+</script>
+</body>
+</html>

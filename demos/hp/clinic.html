@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こころ整骨院｜肩・腰・日々の疲れを、根本からやさしく整える</title>
+<meta name="description" content="こころ整骨院は、肩こり・腰痛・姿勢改善・スポーツケアに対応するまちの整骨院です。LINEからかんたんにご予約いただけます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --teal:#2A6F68; --teal-d:#1d5550; --teal-l:#e3efec;
+  --ivory:#FAFAF7; --sand:#f1ebdf; --wood:#a47a4e; --wood-l:#e8dcc8;
+  --ink:#27342f; --sub:#5d6b66; --line:#ddd6c7;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,calc(100% - 64px));margin:0 auto}
+:focus-visible{outline:3px solid var(--wood);outline-offset:4px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1.2}
+.logo b{font:800 25px/1.2 var(--serif);letter-spacing:.08em;color:var(--teal-d)}
+.logo small{font-size:10.5px;letter-spacing:.28em;color:var(--wood);font-weight:700;margin-top:2px}
+.gnav{display:flex;gap:30px;font-size:14.5px;font-weight:500}
+.gnav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.gnav a:hover{border-color:var(--wood)}
+.head-cta{display:flex;align-items:center;gap:18px}
+.tel{display:flex;flex-direction:column;line-height:1.25;text-align:right}
+.tel small{font-size:11px;color:var(--sub)}
+.tel b{font:700 21px/1.2 var(--serif);letter-spacing:.04em;color:var(--teal-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 28px;font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.06em;transition:.25s}
+.btn-line{background:var(--teal);color:#fff;box-shadow:0 6px 18px -6px rgba(42,111,104,.6)}
+.btn-line:hover{background:var(--teal-d);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid var(--teal);color:var(--teal-d);background:rgba(250,250,247,.8)}
+.btn-ghost:hover{background:var(--teal);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:clamp(600px,calc(100vh - 78px),720px);overflow:hidden;background:#d9cdb8}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,45,40,.0) 55%,rgba(30,45,40,.28) 100%)}
+.hero-card{position:absolute;z-index:2;left:max(32px,calc((100% - 1160px)/2));bottom:64px;width:min(580px,calc(100% - 64px));background:var(--ivory);padding:44px 50px 42px;border-top:6px solid var(--wood);box-shadow:0 30px 60px -28px rgba(20,30,25,.55)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.24em;color:var(--teal);font-weight:700;margin:0 0 18px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--wood)}
+.hero h1{font:800 clamp(28px,2.7vw,34px)/1.6 var(--serif);white-space:nowrap;margin:0 0 20px;letter-spacing:.04em;color:var(--teal-d)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 72%,rgba(164,122,78,.3) 72%)}
+.hero p{margin:0 0 28px;color:var(--sub);font-size:15.5px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-tag{position:absolute;z-index:2;right:max(32px,calc((100% - 1160px)/2));top:44px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.hero-tag span{background:rgba(250,250,247,.92);padding:8px 18px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal-d);border-left:4px solid var(--wood)}
+
+/* ---------- info band ---------- */
+.band{background:var(--teal);color:#fff}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.band .item{padding:26px 30px;border-left:1px solid rgba(255,255,255,.22);display:flex;flex-direction:column;gap:2px}
+.band .item:first-child{border-left:0;padding-left:0}
+.band small{font-size:11.5px;letter-spacing:.2em;opacity:.78}
+.band b{font:700 18px/1.5 var(--serif);letter-spacing:.05em}
+
+/* ---------- sections ---------- */
+section{padding:112px 0}
+.sec-head{margin-bottom:56px}
+.sec-head .en{font:500 13px/1 var(--sans);letter-spacing:.38em;color:var(--wood);font-weight:700;display:block;margin-bottom:14px}
+.sec-head h2{font:800 clamp(28px,3vw,38px)/1.4 var(--serif);margin:0;color:var(--teal-d);letter-spacing:.05em}
+.sec-head p{margin:16px 0 0;color:var(--sub);max-width:600px}
+
+/* concerns */
+.menu-grid{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.menu-photo{margin:0;position:sticky;top:110px;aspect-ratio:4/5;background:url(img/clinic-hero.webp) 64% 62%/265% no-repeat;border-radius:2px 160px 2px 2px;box-shadow:24px 24px 0 var(--wood-l)}
+.menu-photo figcaption{position:absolute;left:0;bottom:0;background:var(--ivory);padding:12px 20px;font-size:13px;letter-spacing:.1em;color:var(--teal-d);font-weight:700}
+.menu-list{display:flex;flex-direction:column}
+.menu-item{display:grid;grid-template-columns:76px 1fr;gap:6px 24px;padding:34px 0;border-top:1px solid var(--line)}
+.menu-item:last-child{border-bottom:1px solid var(--line)}
+.menu-item .no{font:500 44px/1 var(--serif);color:var(--wood);grid-row:span 3;opacity:.85}
+.menu-item h3{font:800 24px/1.4 var(--serif);margin:0;color:var(--teal-d);letter-spacing:.05em}
+.menu-item p{margin:0;color:var(--sub);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:12.5px;padding:3px 14px;border:1px solid var(--teal);color:var(--teal-d);border-radius:999px;background:var(--teal-l)}
+
+/* first visit */
+.first{background:var(--sand);position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.step{padding:0 40px 0 0;position:relative}
+.step .no{display:flex;align-items:center;gap:16px;font:500 14px var(--sans);letter-spacing:.3em;color:var(--wood);font-weight:700;margin-bottom:20px}
+.step .no b{font:500 60px/1 var(--serif);letter-spacing:0;color:var(--teal)}
+.step .no::after{content:"";flex:1;height:1px;background:var(--wood);opacity:.5;margin-right:26px}
+.step h3{font:800 23px/1.5 var(--serif);margin:0 0 10px;color:var(--teal-d)}
+.step p{margin:0;color:var(--sub);font-size:15px}
+.bring{margin-top:56px;background:var(--ivory);padding:28px 36px;display:flex;gap:44px;align-items:center;border-left:6px solid var(--teal)}
+.bring b{font:800 18px var(--serif);color:var(--teal-d);white-space:nowrap}
+.bring ul{margin:0;padding:0;list-style:none;display:flex;gap:34px;flex-wrap:wrap;font-size:15px}
+.bring li::before{content:"・";color:var(--wood);font-weight:700}
+
+/* clinic tour */
+.tour{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:18px}
+.tour figure{margin:0;position:relative;overflow:hidden;border-radius:2px;background-repeat:no-repeat}
+.tour figcaption{position:absolute;left:0;bottom:0;right:0;padding:44px 20px 14px;background:linear-gradient(transparent,rgba(24,36,32,.7));color:#fff;font-size:13.5px;letter-spacing:.08em;font-weight:500}
+.t1{grid-column:span 7;grid-row:span 2;background-image:url(img/clinic-hero.webp);background-size:cover;background-position:60% 60%}
+.t2{grid-column:span 5;background-image:url(img/clinic-hero.webp);background-size:330%;background-position:8% 34%}
+.t3{grid-column:span 5;background-image:url(img/clinic-hero.webp);background-size:300%;background-position:100% 48%}
+.tour-note{margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tour-note div{background:#fff;border:1px solid var(--line);padding:22px 26px;font-size:14.5px;color:var(--sub)}
+.tour-note b{display:block;font:800 17px var(--serif);color:var(--teal-d);margin-bottom:4px}
+
+/* hours / access */
+.access{background:#fff;border-top:1px solid var(--line)}
+.access-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px}
+.hours{width:100%;border-collapse:collapse;text-align:center;font-size:15px}
+.hours th,.hours td{padding:17px 8px;border-bottom:1px solid var(--line)}
+.hours thead th{background:var(--teal);color:#fff;font-weight:700;letter-spacing:.08em;border-bottom:0;font-size:14.5px}
+.hours thead th:first-child{text-align:left;padding-left:20px}
+.hours tbody th{text-align:left;padding-left:20px;font-weight:700;line-height:1.5}
+.hours tbody th small{display:block;font:400 12.5px var(--sans);color:var(--sub);letter-spacing:.06em}
+.hours td{font-size:20px;color:var(--teal)}
+.hours td.off{color:#aaa;font-size:16px}
+.hours .today{background:var(--teal-l)}
+.hours thead th.today{background:var(--wood)}
+.hours-note{font-size:13.5px;color:var(--sub);margin:14px 0 0}
+.info dl{margin:0;display:grid;grid-template-columns:104px 1fr;border-top:1px solid var(--line)}
+.info dt,.info dd{margin:0;padding:18px 0;border-bottom:1px solid var(--line)}
+.info dt{font-weight:700;color:var(--teal-d);font-size:14.5px;letter-spacing:.1em}
+.info dd{font-size:15px}
+.reserve{margin-top:72px;position:relative;overflow:hidden;color:#fff;padding:60px 64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;background:var(--teal-d)}
+.reserve::before{content:"";position:absolute;inset:0;background:url(img/clinic-hero.webp) 14% 36%/190% no-repeat;opacity:.34}
+.reserve::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,85,80,.96) 30%,rgba(29,85,80,.55))}
+.reserve>*{position:relative;z-index:1}
+.reserve h3{font:800 30px/1.5 var(--serif);margin:0 0 8px;letter-spacing:.05em}
+.reserve p{margin:0;opacity:.92;font-size:15px}
+.reserve .btns{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:280px}
+.btn-white{background:#fff;color:var(--teal-d);padding:17px 34px;font-size:16.5px}
+.btn-white:hover{background:var(--wood-l);transform:translateY(-2px)}
+.btn-outline-w{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-outline-w:hover{background:rgba(255,255,255,.14)}
+
+/* footer */
+footer{background:#1f2c28;color:#cfd8d4;padding:56px 0 30px;font-size:13.5px}
+footer .top{display:flex;justify-content:space-between;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.14)}
+footer .logo b{color:#fff}
+footer nav{display:flex;gap:28px;align-items:center}
+footer nav a{text-decoration:none;opacity:.85}
+.demo-note{margin:24px 0 0;font-size:12px;color:#8fa19a;text-align:center;letter-spacing:.06em}
+
+@media (max-width:960px){
+  .wrap{width:calc(100% - 40px)}
+  .gnav,.tel{display:none}
+  .hero{height:auto;min-height:560px}
+  .hero-card{position:relative;left:0;bottom:0;width:calc(100% - 32px);margin:340px 16px 0;padding:30px 26px}
+  .hero-tag{display:none}
+  .band .wrap,.menu-grid,.steps,.access-grid,.tour-note,.reserve{grid-template-columns:1fr}
+  .band .item{border-left:0;padding:16px 0;border-top:1px solid rgba(255,255,255,.2)}
+  .menu-photo{position:relative;top:0;aspect-ratio:16/10}
+  .step{padding:0 0 30px}
+  .bring{flex-direction:column;align-items:flex-start;gap:12px}
+  .tour{grid-auto-rows:150px}.t1,.t2,.t3{grid-column:span 12}
+  .reserve{padding:36px 26px}
+  footer .top{flex-direction:column}
+  section{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>こころ整骨院</b><small>KOKORO SEKKOTSUIN</small></a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <a href="#menu">お悩み別施術</a>
+      <a href="#first">はじめての方へ</a>
+      <a href="#tour">院内紹介</a>
+      <a href="#access">診療時間・アクセス</a>
+    </nav>
+    <div class="head-cta">
+      <div class="tel"><small>お電話でのご予約</small><b>00-0000-0000</b></div>
+      <a class="btn btn-line" href="#reserve">LINEで予約</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <img src="img/clinic-hero.webp" alt="木のぬくもりに包まれた、明るく清潔なこころ整骨院の施術室" width="1376" height="768" fetchpriority="high">
+  <div class="hero-tag"><span>保険施術 対応</span><span>完全予約優先制</span><span>個別カーテンで安心</span></div>
+  <div class="hero-card">
+    <p class="eyebrow">まちの整骨院</p>
+    <h1><em>肩・腰・日々の疲れを、</em><br>根本からやさしく整える。</h1>
+    <p>つらい場所だけでなく、その原因となる体のクセまでていねいに見つけて、ひとりひとりに合わせた施術をご提案します。</p>
+    <div class="btns">
+      <a class="btn btn-line" href="#reserve">LINEで予約する</a>
+      <a class="btn btn-ghost" href="#first">はじめての方へ</a>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <div class="item"><small>診療時間</small><b>午前 9:00–12:30 ／ 午後 15:00–19:30</b></div>
+    <div class="item"><small>休診日</small><b>日曜・祝日（水・土の午後）</b></div>
+    <div class="item"><small>アクセス</small><b>最寄り駅より徒歩5分 ／ 駐車場あり</b></div>
+  </div>
+</div>
+
+<!-- お悩み別施術 -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">MENU</span>
+      <h2>お悩み別施術案内</h2>
+      <p>痛みの出ている場所だけを見るのではなく、からだ全体のバランスから原因をさがします。</p>
+    </div>
+    <div class="menu-grid">
+      <figure class="menu-photo" role="img" aria-label="仕切りカーテンのある、清潔な施術ベッド"><figcaption>やわらかな自然光の施術スペース</figcaption></figure>
+      <div class="menu-list">
+        <article class="menu-item">
+          <span class="no">01</span>
+          <h3>肩こり・首のつらさ</h3>
+          <p>デスクワークやスマホで固まった肩・首まわりを、手技でゆるめて血流を促します。</p>
+          <div class="tags"><span>頭が重い</span><span>寝ても疲れが取れない</span><span>腕のしびれ</span></div>
+        </article>
+        <article class="menu-item">
+          <span class="no">02</span>
+          <h3>腰痛・ぎっくり腰</h3>
+          <p>急な痛みへの対応から、くり返す慢性的な腰の不調まで。骨盤まわりの動きを整えます。</p>
+          <div class="tags"><span>立ち上がりがつらい</span><span>朝に痛む</span><span>坐骨神経痛</span></div>
+        </article>
+        <article class="menu-item">
+          <span class="no">03</span>
+          <h3>姿勢改善・骨盤ケア</h3>
+          <p>猫背・反り腰・歪みの原因を丁寧にチェック。日常で意識できるセルフケアもお伝えします。</p>
+          <div class="tags"><span>猫背が気になる</span><span>産後の骨盤</span><span>O脚・X脚</span></div>
+        </article>
+        <article class="menu-item">
+          <span class="no">04</span>
+          <h3>スポーツケア・ケガ</h3>
+          <p>捻挫・打撲・肉離れなどの応急対応から、競技復帰までのコンディショニングをサポート。</p>
+          <div class="tags"><span>部活・クラブ活動</span><span>ランニング</span><span>テーピング</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- はじめての方へ -->
+<section id="first" class="first">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">FIRST VISIT</span>
+      <h2>はじめての方へ　施術の流れ</h2>
+      <p>初めてのご来院でも安心していただけるよう、1回ごとにしっかりご説明しながら進めます。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="no"><b>1</b>STEP</div>
+        <h3>ご予約・ご来院</h3>
+        <p>LINEまたはお電話でご予約ください。お待たせしないよう、完全予約優先制です。受付で保険証をお預かりします。</p>
+      </div>
+      <div class="step">
+        <div class="no"><b>2</b>STEP</div>
+        <h3>問診・からだのチェック</h3>
+        <p>お悩みや生活習慣をじっくり伺い、姿勢・関節の動きを確認。原因と今後の見通しをわかりやすくお伝えします。</p>
+      </div>
+      <div class="step">
+        <div class="no"><b>3</b>STEP</div>
+        <h3>施術・セルフケアのご案内</h3>
+        <p>手技を中心に、からだへの負担が少ない施術を行います。通院の目安やご自宅でのケアもご提案します。</p>
+      </div>
+    </div>
+    <div class="bring">
+      <b>ご来院時のお持ち物</b>
+      <ul><li>健康保険証</li><li>動きやすい服装（着替えもご用意しています）</li><li>お薬手帳（お持ちの方）</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 院内紹介 -->
+<section id="tour">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">CLINIC TOUR</span>
+      <h2>院内のご紹介</h2>
+      <p>無垢の木と緑に囲まれた、ほっとできる空間です。ベッドごとにカーテンで仕切り、プライバシーに配慮しています。</p>
+    </div>
+    <div class="tour">
+      <figure class="t1" role="img" aria-label="木の床とベッドが並ぶ明るい施術室"><figcaption>施術室｜ベッドごとにカーテンで仕切られた、落ち着ける空間</figcaption></figure>
+      <figure class="t2" role="img" aria-label="大きな窓と観葉植物のある待合スペース"><figcaption>窓辺の待合｜緑を眺めながらお待ちいただけます</figcaption></figure>
+      <figure class="t3" role="img" aria-label="タオルが整然と並ぶ棚"><figcaption>清潔なタオル・施術用品を毎回ご用意</figcaption></figure>
+    </div>
+    <div class="tour-note">
+      <div><b>無垢のフローリング</b>やさしい足ざわりで、どなたも歩きやすい院内です。</div>
+      <div><b>清潔への取り組み</b>ベッド・枕・タオルは患者さまごとに交換しています。</div>
+      <div><b>お子さま連れもどうぞ</b>ご家族でのご来院・お付き添いも歓迎です。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 診療時間・アクセス -->
+<section id="access" class="access">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">ACCESS</span>
+      <h2>診療時間・アクセス</h2>
+    </div>
+    <div class="access-grid">
+      <div>
+        <table class="hours" id="hours">
+          <thead><tr><th>診療時間</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日祝</th></tr></thead>
+          <tbody>
+            <tr><th>午前<small>9:00 – 12:30</small></th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td class="off">休</td></tr>
+            <tr><th>午後<small>15:00 – 19:30</small></th><td>○</td><td>○</td><td class="off">休</td><td>○</td><td>○</td><td class="off">休</td><td class="off">休</td></tr>
+          </tbody>
+        </table>
+        <p class="hours-note">※最終受付は診療終了の30分前です。急なケガ・ぎっくり腰は、お電話でご相談ください。</p>
+      </div>
+      <div class="info">
+        <dl>
+          <dt>住　所</dt><dd>〇〇県〇〇市こころ町1-2-3　こころビル1F</dd>
+          <dt>電　話</dt><dd>00-0000-0000</dd>
+          <dt>最寄り駅</dt><dd>〇〇駅 南口より徒歩5分</dd>
+          <dt>駐車場</dt><dd>院の前に3台分ございます</dd>
+          <dt>お支払い</dt><dd>各種健康保険・労災・自賠責に対応</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="reserve" id="reserve">
+      <div>
+        <h3>ご予約は、LINEでかんたんに。</h3>
+        <p>24時間いつでも予約・変更ができます。「友だち追加」から、お名前とご希望の日時をお送りください。</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-white" href="#reserve">LINEで予約する</a>
+        <a class="btn btn-outline-w" href="#access">お電話：00-0000-0000</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top"><b>こころ整骨院</b><small>KOKORO SEKKOTSUIN</small></a>
+      <nav aria-label="フッターメニュー"><a href="#menu">お悩み別施術</a><a href="#first">はじめての方へ</a><a href="#tour">院内紹介</a><a href="#access">アクセス</a></nav>
+    </div>
+    <p class="demo-note">※こちらは ココロＡＩ合同会社 のホームページ制作イメージです。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=new Date().getDay(); // 0=日
+  var map=[7,1,2,3,4,5,6][d]; // 列番号(1=月 ... 7=日祝)
+  var t=document.getElementById('hours');
+  if(!t) return;
+  t.querySelectorAll('tr').forEach(function(r){
+    var c=r.children[map]; if(c) c.classList.add('today');
+  });
+})();
+</script>
+</body>
+</html>

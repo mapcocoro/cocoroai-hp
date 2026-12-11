@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141C24"/>
+      <stop offset="55%" stop-color="#25343D"/>
+      <stop offset="100%" stop-color="#11191E"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="50%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#F7F1D8" stop-opacity=".95"/>
+      <stop offset="30%" stop-color="#E7DDBB" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="#25343D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#sky)"/>
+  <rect width="240" height="360" fill="url(#moon)"/>
+  <circle cx="120" cy="112" r="36" fill="#F6F0D6"/>
+  <path d="M0 242 Q55 212 120 226 T240 218 L240 360 L0 360 Z" fill="#182328"/>
+  <path d="M0 278 Q80 250 165 268 T240 260 L240 360 L0 360 Z" fill="#0E1519"/>
+  <g stroke="#0D1418" stroke-width="5" opacity=".78">
+    <line x1="34" y1="0" x2="26" y2="360"/>
+    <line x1="56" y1="0" x2="62" y2="360" stroke-width="3.5"/>
+    <line x1="204" y1="0" x2="212" y2="360"/>
+    <line x1="186" y1="0" x2="180" y2="360" stroke-width="3"/>
+  </g>
+  <g fill="#0D1418" opacity=".78">
+    <ellipse cx="44" cy="96" rx="18" ry="4" transform="rotate(-24 44 96)"/>
+    <ellipse cx="48" cy="112" rx="16" ry="3.5" transform="rotate(14 48 112)"/>
+    <ellipse cx="192" cy="140" rx="18" ry="4" transform="rotate(22 192 140)"/>
+    <ellipse cx="196" cy="156" rx="15" ry="3.5" transform="rotate(-16 196 156)"/>
+  </g>
+  <ellipse cx="120" cy="236" rx="95" ry="18" fill="#C9D4CE" opacity=".1"/>
+  <rect x="14" y="14" width="212" height="332" fill="none" stroke="#E7DDBB" stroke-opacity=".25" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair Atelier COCORO｜あなたらしさを、すこし軽やかに。</title>
+<meta name="description" content="骨格と毎日の暮らしに寄り添う美容室 Hair Atelier COCORO。カット・カラー・トリートメント・ヘッドスパのご案内とご予約。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Shippori+Mincho+B1:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBFAF8;--ink:#1c1a19;--mute:#76706c;--blush:#EBD9D4;--line:#1c1a19}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:var(--paper);color:var(--ink);line-height:2;font-size:15px;letter-spacing:.05em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.mn{font-family:"Shippori Mincho B1",serif}
+.cg{font-family:"Cormorant Garamond",serif;font-style:italic}
+.wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+
+/* マストヘッド */
+.top{border-bottom:1px solid var(--line)}
+.top .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.28em;padding:12px 0;border-bottom:1px solid var(--line);font-family:"Cormorant Garamond",serif;text-transform:uppercase}
+.mast{text-align:center;padding:28px 0 18px}
+.mast h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(56px,9vw,112px);letter-spacing:.14em;line-height:1;text-indent:.14em}
+.mast p{font-size:12px;letter-spacing:.5em;color:var(--mute);margin-top:6px}
+nav{display:flex;justify-content:center;gap:52px;padding:14px 0;border-top:1px solid var(--line);font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.3em;text-transform:uppercase}
+nav a:hover{font-style:italic;color:#9a5a52}
+nav .rsv{background:var(--ink);color:var(--paper);padding:0 22px;margin-left:12px}
+
+/* ヒーロー */
+.hero{display:grid;grid-template-columns:8fr 4fr;gap:0;border-bottom:1px solid var(--line)}
+.hero .img{height:640px;border-right:1px solid var(--line);position:relative}
+.hero .side{display:flex;flex-direction:column;justify-content:space-between;padding:40px 36px}
+.hero .side .issue{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.hero .side h2{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:38px;line-height:1.7;letter-spacing:.1em}
+.hero .side h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--blush) 62%)}
+.hero .side p{font-size:13px;color:#4a4542}
+.btn{display:inline-block;border:1px solid var(--ink);padding:12px 34px;font-size:12px;letter-spacing:.3em;margin-top:18px;transition:.3s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.tag{position:absolute;left:0;bottom:0;background:var(--paper);padding:14px 26px;font-size:12px;letter-spacing:.25em;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+
+/* セクション見出し */
+section{padding:110px 0 0}
+.sh{display:flex;align-items:baseline;gap:28px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:56px}
+.sh .no{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;font-style:italic;font-weight:400}
+.sh h3{font-family:"Shippori Mincho B1",serif;font-size:26px;font-weight:700;letter-spacing:.14em}
+.sh .en{margin-left:auto;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--mute)}
+
+/* コンセプト */
+.concept{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.concept .ph{height:520px}
+.concept .lead{font-family:"Shippori Mincho B1",serif;font-size:30px;line-height:1.9;font-weight:500;letter-spacing:.1em;margin-bottom:28px}
+.concept p{color:#4a4542;margin-bottom:14px}
+.concept .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;margin-top:22px}
+
+/* スタイル：マガジンコラージュ */
+.collage{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:70px;gap:22px}
+.collage figure{position:relative;overflow:hidden}
+.collage figcaption{position:absolute;left:0;bottom:0;right:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:12px;letter-spacing:.2em}
+.collage figcaption b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;font-weight:400;margin-right:10px}
+.c1{grid-column:1/6;grid-row:1/8}
+.c2{grid-column:6/10;grid-row:1/6}
+.c3{grid-column:10/13;grid-row:1/8}
+.c4{grid-column:6/10;grid-row:6/11}
+.c5{grid-column:1/6;grid-row:8/12;background:var(--blush);padding:28px;display:flex;flex-direction:column;justify-content:center}
+.c5 .cg{font-size:34px;line-height:1.3}
+.c5 p{font-size:13px;margin-top:10px;color:#4a4542}
+.c6{grid-column:10/13;grid-row:8/11}
+.c6 .tx{padding:6px 0;font-size:13px;color:#4a4542}
+
+/* メニュー */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
+.mrow{display:grid;grid-template-columns:56px 1fr auto;gap:20px;padding:30px 0;border-bottom:1px solid #cfc8c3;align-items:start}
+.mrow .n{font-family:"Cormorant Garamond",serif;font-size:28px;font-style:italic;color:#9a5a52}
+.mrow h4{font-family:"Shippori Mincho B1",serif;font-size:20px;font-weight:700;letter-spacing:.12em;line-height:1.5}
+.mrow h4 small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:14px;color:var(--mute);letter-spacing:.14em}
+.mrow p{font-size:13px;color:#4a4542;margin-top:6px;line-height:1.9}
+.mrow .t{font-size:12px;letter-spacing:.14em;color:var(--mute);white-space:nowrap;padding-top:6px}
+.note{font-size:12px;color:var(--mute);margin-top:22px}
+
+/* スタイリスト */
+.stylist{display:grid;grid-template-columns:7fr 5fr;gap:0;border:1px solid var(--line)}
+.stylist .ph{height:520px;border-right:1px solid var(--line)}
+.stylist .tx{padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.stylist .role{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.2em;color:#9a5a52;font-size:16px}
+.stylist h4{font-family:"Shippori Mincho B1",serif;font-size:30px;letter-spacing:.2em;margin:6px 0 20px}
+.stylist p{font-size:14px;color:#4a4542;margin-bottom:12px}
+.flow{display:flex;gap:0;margin-top:56px;border:1px solid var(--line)}
+.flow div{flex:1;padding:26px 24px;border-right:1px solid var(--line);font-size:13px;line-height:1.9}
+.flow div:last-child{border-right:0}
+.flow b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;font-weight:400;color:#9a5a52}
+.flow strong{font-family:"Shippori Mincho B1",serif;font-size:16px;letter-spacing:.14em;display:block;margin-bottom:4px}
+
+/* サロン情報 */
+.info{display:grid;grid-template-columns:6fr 6fr;gap:64px;align-items:stretch}
+.info .ph{min-height:480px}
+dl{border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:130px 1fr;padding:18px 0;border-bottom:1px solid #cfc8c3;font-size:14px}
+dt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;letter-spacing:.14em;color:var(--mute)}
+.cta{margin-top:56px;background:var(--ink);color:var(--paper);text-align:center;padding:80px 20px}
+.cta h4{font-family:"Shippori Mincho B1",serif;font-size:30px;letter-spacing:.16em;font-weight:500}
+.cta p{font-size:13px;color:#cfc8c3;margin:12px 0 28px}
+.cta .btn{border-color:var(--paper);margin:0}
+.cta .btn:hover{background:var(--paper);color:var(--ink)}
+footer{padding:44px 0 56px;text-align:center;font-size:11px;color:var(--mute);letter-spacing:.14em;line-height:2.2}
+footer .logo{font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.4em;color:var(--ink);margin-bottom:8px}
+
+@media(max-width:900px){
+  .wrap{padding:0 20px}.hero,.concept,.stylist,.info,.menu{grid-template-columns:1fr;gap:32px}
+  .hero .img{height:360px}.collage{display:flex;flex-direction:column}.collage figure{height:320px}.flow{flex-direction:column}
+  nav{gap:18px;flex-wrap:wrap}.concept .ph,.stylist .ph{height:340px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="meta"><span>Hair Salon &amp; Atelier</span><span>Open 10:00 – 19:00 / 火曜定休</span><span>Reservation 00-0000-0000</span></div>
+    <div class="mast">
+      <h1>COCORO</h1>
+      <p>HAIR ATELIER ― あなたらしさを、すこし軽やかに。</p>
+    </div>
+    <nav>
+      <a href="#concept">Concept</a><a href="#style">Style</a><a href="#menu">Menu</a><a href="#stylist">Stylist</a><a href="#salon">Salon</a><a class="rsv" href="#reserve">Reserve</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap" style="padding-top:0">
+  <div class="hero">
+    <div class="img">
+      <img src="img/hair-hero-pro.webp" alt="やわらかな自然光とアーチ型ミラーが並ぶヘアサロンの店内" width="1376" height="768">
+      <span class="tag">Salon COCORO ― 木の床と、やわらかな光</span>
+    </div>
+    <div class="side">
+      <div class="issue">Vol.12 ― Winter Issue</div>
+      <div>
+        <h2>髪は、<br><em>暮らしの空気</em>を<br>まとうもの。</h2>
+        <p style="margin-top:22px">骨格・髪質・毎日のスタイリング時間まで伺って、あなたの暮らしにちょうどいい一本を一緒に見つけます。</p>
+        <a class="btn" href="#reserve">ご予約はこちら</a>
+      </div>
+      <div class="cg" style="font-size:15px;color:var(--mute)">— Cut · Color · Care —</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="concept">
+  <div class="sh"><span class="no">01</span><h3>コンセプト</h3><span class="en">Concept</span></div>
+  <div class="concept">
+    <div class="ph"><img src="img/hair-interior2.webp" alt="木のスリットと丸い鏡が印象的な、ゆったりしたサロン空間" width="1920" height="1440"></div>
+    <div>
+      <p class="lead">「似合わせ」は、<br>髪だけでなく、<br>あなたの毎日にも。</p>
+      <p>撮影のときだけ素敵、では少しさみしい。Hair Atelier COCORO は、朝のスタイリングが5分で決まること、伸びてきてもきれいなことを大切にしています。</p>
+      <p>初めての方には、カットの前に丁寧なカウンセリングの時間をお取りします。お仕事、ご家族、お休みの過ごし方。ちょっとした雑談の中に、いちばんのヒントがあります。</p>
+      <p class="sig">— Stylist team, COCORO</p>
+    </div>
+  </div>
+</section>
+
+<section id="style">
+  <div class="sh"><span class="no">02</span><h3>スタイル</h3><span class="en">Style Book</span></div>
+  <div class="collage">
+    <figure class="c1"><img src="img/hair-style1.webp" style="object-position:center 20%" alt="つややかなロングストレートの女性" width="900" height="1200"><figcaption><b>No.01</b>ロング・ストレート</figcaption></figure>
+    <figure class="c2"><img src="img/hair-style4.webp" style="object-position:center 20%" alt="やわらかなミディアムウェーブの女性" width="900" height="1200"><figcaption><b>No.02</b>ミディアム・ウェーブ</figcaption></figure>
+    <figure class="c3"><img src="img/hair-style-pro.webp" alt="自然光に透ける艶やかなショートボブ" width="1376" height="768"><figcaption><b>No.03</b>ショートボブ</figcaption></figure>
+    <figure class="c4"><img src="img/hair-style2.webp" style="object-position:center 20%" alt="透明感ベージュカラーのストレートヘア" width="900" height="1200"><figcaption><b>No.04</b>透明感ベージュ</figcaption></figure>
+    <div class="c5"><span class="cg">Your style,<br>your pace.</span><p>スタイルブックはあくまでヒント。髪質と生活に合わせて、一人ひとりにアレンジします。</p></div>
+    <div class="c6"><div class="tx" style="border-top:1px solid var(--ink);padding-top:16px"><span class="cg" style="font-size:20px;color:#9a5a52">Point</span><br>毛先をひと束ずつ見ながら、切りすぎない・伸ばしすぎない長さを探ります。</div></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="sh"><span class="no">03</span><h3>メニュー</h3><span class="en">Menu</span></div>
+  <div class="menu">
+    <div>
+      <div class="mrow"><span class="n">01</span><div><h4>カット<small>Cut</small></h4><p>骨格と髪の流れを見て、乾かすだけで決まる形に。シャンプー・ブロー込み。</p></div><span class="t">約 60 分</span></div>
+      <div class="mrow"><span class="n">02</span><div><h4>カラー<small>Color</small></h4><p>白髪ぼかし、透明感、ハイライトまで。髪へのやさしさを優先してご提案します。</p></div><span class="t">約 90 分</span></div>
+      <div class="mrow"><span class="n">03</span><div><h4>パーマ・縮毛矯正<small>Perm / Straight</small></h4><p>くせを活かす、まとめる。扱いやすさを一緒に決めましょう。</p></div><span class="t">約 120 分〜</span></div>
+    </div>
+    <div>
+      <div class="mrow"><span class="n">04</span><div><h4>トリートメント<small>Treatment</small></h4><p>季節や髪のダメージに合わせて、補修成分を選びます。</p></div><span class="t">約 30 分</span></div>
+      <div class="mrow"><span class="n">05</span><div><h4>ヘッドスパ<small>Head Spa</small></h4><p>頭皮をほぐして、一日の疲れもリセット。リラックスしたい日に。</p></div><span class="t">約 40 分</span></div>
+      <div class="mrow"><span class="n">06</span><div><h4>ヘアセット<small>Hair Arrange</small></h4><p>お出かけ・式典・撮影の日のスタイリング。ご相談ください。</p></div><span class="t">約 40 分</span></div>
+    </div>
+  </div>
+  <p class="note">※ 料金は施術前にカウンセリングでお伝えします。髪の長さ・状態により所要時間は前後します。</p>
+</section>
+
+<section id="stylist">
+  <div class="sh"><span class="no">04</span><h3>スタイリスト</h3><span class="en">Stylist &amp; Flow</span></div>
+  <div class="stylist">
+    <div class="ph"><img src="img/hair-scissors.webp" alt="ハサミで毛先をカットしている施術の様子" width="1920" height="1280"></div>
+    <div class="tx">
+      <span class="role">Creative Director</span>
+      <h4>ココロ　ヒナタ</h4>
+      <p>美容師歴15年。「毎朝の5分が楽になる髪」をテーマに、ショートからロングまで幅広く担当。</p>
+      <p>初めての方も、まずはお話からで大丈夫です。ご希望をうまく言葉にできなくても、写真や普段の悩みから一緒に形にします。</p>
+    </div>
+  </div>
+  <div class="flow">
+    <div><b>01</b><strong>カウンセリング</strong>髪質・お悩み・ご希望を丁寧に伺います。</div>
+    <div><b>02</b><strong>シャンプー</strong>頭皮の状態を見ながら、やさしく。</div>
+    <div><b>03</b><strong>施術</strong>カット・カラー・ケアを、確認しながら進めます。</div>
+    <div><b>04</b><strong>仕上げ</strong>ご自宅での再現方法をお伝えします。</div>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="sh"><span class="no">05</span><h3>サロン案内</h3><span class="en">Salon Info</span></div>
+  <div class="info">
+    <div class="ph"><img src="img/hair-salon.webp" alt="革のチェアが並ぶヘアサロンの内観" width="1920" height="1080" style="object-position:12% 50%"></div>
+    <dl>
+      <div><dt>Hours</dt><dd>10:00 – 19:00（最終受付 17:30）</dd></div>
+      <div><dt>Closed</dt><dd>毎週火曜日・第3月曜日</dd></div>
+      <div><dt>Address</dt><dd>〒000-0000　○○県○○市ココロ町 1-2-3</dd></div>
+      <div><dt>Access</dt><dd>最寄り駅より徒歩5分／お車の方は近隣提携駐車場をご案内します</dd></div>
+      <div><dt>Tel</dt><dd>00-0000-0000</dd></div>
+      <div><dt>Seats</dt><dd>セット面 4席・シャンプー台 2台</dd></div>
+    </dl>
+  </div>
+  <div class="cta" id="reserve">
+    <h4>あなたのご来店をお待ちしています</h4>
+    <p>初めての方は、ご予約時に「初めてです」とお伝えください。</p>
+    <a class="btn" href="#reserve">WEB 予約へ</a>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="logo">COCORO</div>
+  © Hair Atelier COCORO<br>
+  ※こちらは ココロＡＩ合同会社 のホームページ制作イメージです。<br>
+  写真：Wikimedia Commons（CC0 ほか）／クレジット一覧は <a href="img/CREDITS.md" style="text-decoration:underline">img/CREDITS.md</a>
+</footer>
+</body>
+</html>

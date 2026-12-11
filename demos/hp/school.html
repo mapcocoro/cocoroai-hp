@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COCORO 学びの教室｜こどもも大人も、「わかった！」が育つ教室</title>
+<meta name="description" content="こどもコース・大人の学び直し・個別サポートがそろう、明るい学びの教室。まずは無料体験レッスンからどうぞ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+<style>
+:root{--green:#1d7a5f;--green-d:#14584a;--tint:#eaf6ef;--orange:#f4a53c;--orange-d:#d98617;--ink:#20332c;--soft:#fffdf7;--line:#d6e6dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--soft);color:var(--ink);font:500 17px/1.85 "Zen Maru Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1160px,92%);margin:0 auto}
+.en{font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.08em;color:var(--orange-d);font-size:14px;text-transform:uppercase;display:block;margin-bottom:6px}
+h1,h2,h3{font-weight:900;line-height:1.35;margin:0}
+h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#3a2300;font-weight:900;text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 5px 0 var(--orange-d);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--orange-d)}
+.btn.ghost{background:#fff;color:var(--green-d);box-shadow:0 5px 0 var(--line);border:2px solid var(--green)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;font-size:21px;color:var(--green-d)}
+.logo i{width:38px;height:38px;border-radius:50% 50% 50% 8px;background:var(--green);display:grid;place-items:center;color:#fff;font:900 20px "Nunito",sans-serif;font-style:normal}
+.logo small{display:block;font-size:11px;font-weight:500;letter-spacing:.14em;color:#5d786e;line-height:1.2}
+nav{display:flex;align-items:center;gap:30px;font-weight:700;font-size:15px}
+nav a{text-decoration:none}
+nav a:not(.btn):hover{color:var(--green)}
+nav .btn{padding:10px 22px;box-shadow:0 4px 0 var(--orange-d);font-size:15px}
+
+/* hero */
+.hero{padding:56px 0 80px;background:radial-gradient(900px 420px at 88% 0,#fdeccd 0,transparent 70%),var(--soft)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,4.1vw,52px);letter-spacing:-.01em;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 66%,#ffe0a3 66%)}
+.hero p.lead{font-size:19px;margin:24px 0 32px;max-width:30em}
+.hero .acts{display:flex;gap:16px;flex-wrap:wrap}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:1.12;object-fit:cover;border-radius:36px 36px 120px 36px;box-shadow:0 24px 50px -22px rgba(20,88,74,.45)}
+.hero-photo::before{content:"";position:absolute;inset:-18px 24px 30px -18px;border:3px solid var(--orange);border-radius:40px 40px 130px 40px;z-index:-1}
+.chip{position:absolute;left:-26px;bottom:34px;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 14px 30px -12px rgba(0,0,0,.25);font-weight:900;font-size:15px;line-height:1.5}
+.chip b{display:block;color:var(--green);font-size:13px;letter-spacing:.1em}
+
+/* strengths */
+.points{background:var(--green);color:#fff}
+.points .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.points div{padding:30px 34px;border-left:1px solid rgba(255,255,255,.22)}
+.points div:first-child{border-left:0}
+.points b{font:900 15px "Nunito",sans-serif;letter-spacing:.12em;color:#ffd48a;display:block}
+.points h3{font-size:21px;margin:4px 0 6px}
+.points p{margin:0;font-size:15px;opacity:.92;line-height:1.7}
+
+/* classes */
+.section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+.head p{margin:0;max-width:26em;color:#4b6258}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(20,88,74,.55);border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{aspect-ratio:1.4;width:100%;object-fit:cover}
+.card .body{padding:26px 28px 30px}
+.tag{display:inline-block;background:var(--tint);color:var(--green-d);font-weight:900;font-size:13px;padding:2px 14px;border-radius:999px;margin-bottom:10px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{margin:0;font-size:15.5px;color:#46605a}
+.card ul{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;font-weight:700}
+.card li{padding-left:22px;position:relative;margin:4px 0}
+.card li::before{content:"";position:absolute;left:0;top:.68em;width:12px;height:7px;border-left:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:rotate(-45deg) translateY(-50%)}
+
+/* scene */
+.scene{background:var(--tint)}
+.mosaic{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:260px 260px;gap:18px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:24px}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:999px;padding:3px 16px;font-weight:900;font-size:13.5px;color:var(--green-d)}
+.mosaic .note{background:var(--green);color:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:center;grid-column:span 2}
+.mosaic .note h3{font-size:24px;margin-bottom:8px}
+.mosaic .note p{margin:0;font-size:15.5px;opacity:.93}
+
+/* teacher */
+.teacher .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.teacher img{width:100%;aspect-ratio:1.05;object-fit:cover;border-radius:200px 200px 28px 28px}
+.teacher blockquote{margin:26px 0 0;padding:26px 30px;background:#fff;border-left:6px solid var(--orange);border-radius:0 20px 20px 0;font-weight:700;font-size:18.5px;line-height:1.9;box-shadow:0 14px 30px -24px rgba(0,0,0,.4)}
+.teacher cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:#5d786e}
+
+/* flow */
+.flow{background:linear-gradient(var(--soft),#fff4dc)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{background:#fff;border-radius:24px;padding:62px 24px 26px;position:relative;border:1px solid #f0dcb4;counter-increment:s}
+.steps li::before{content:"0" counter(s);position:absolute;top:-20px;left:22px;width:62px;height:62px;border-radius:50%;background:var(--orange);color:#3a2300;display:grid;place-items:center;font:900 24px "Nunito",sans-serif;box-shadow:0 5px 0 var(--orange-d)}
+.steps h3{font-size:19px;margin-bottom:6px}
+.steps p{margin:0;font-size:15px;color:#5a5340;line-height:1.75}
+.flow .cta{text-align:center;margin-top:48px}
+.flow small{display:block;margin-top:14px;color:#7a6f53;font-size:13.5px}
+
+/* faq / access */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;padding:0 24px}
+summary{cursor:pointer;font-weight:900;padding:20px 28px 20px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--green);font-size:20px}
+details[open] summary::after{content:"－"}
+details p{margin:0 0 20px;color:#46605a;font-size:15.5px}
+.access{background:var(--green-d);color:#fff;border-radius:28px;padding:36px 36px 40px;align-self:start}
+.access h2{font-size:26px}
+.access dl{margin:0;display:grid;grid-template-columns:7em 1fr;gap:12px 10px;font-size:15px}
+.access dt{font-weight:900;color:#ffd48a}
+.access dd{margin:0}
+.access .btn{margin-top:26px}
+footer{background:#10392f;color:#cfe3da;text-align:center;font-size:13.5px;padding:26px 0}
+@media(max-width:820px){nav a:not(.btn){display:none}.hero .wrap,.teacher .wrap,.two,.cards,.steps,.points .wrap,.mosaic{grid-template-columns:1fr}.mosaic{grid-template-rows:none}.mosaic figure{aspect-ratio:1.4}.mosaic figure:first-child{grid-row:auto}.mosaic .note{grid-column:auto}.head{display:block}.points div{border-left:0;border-top:1px solid rgba(255,255,255,.22)}.chip{left:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="COCORO 学びの教室 トップへ"><i>C</i><span>COCORO 学びの教室<small>MANABI NO KYOSHITSU</small></span></a>
+  <nav aria-label="メインメニュー"><a href="#class">クラス紹介</a><a href="#scene">教室の様子</a><a href="#teacher">講師より</a><a href="#faq">よくある質問</a><a class="btn" href="#trial">無料体験を予約</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="en">Bright Learning Space</span>
+    <h1>「<em>わかった！</em>」が<br>はじけるたびに、<br>学ぶのが楽しくなる。</h1>
+    <p class="lead">こどもの好奇心も、大人の学び直しも。ひとりひとりのペースに合わせて、明るい教室で、手を動かしながら学べます。</p>
+    <div class="acts"><a class="btn" href="#trial">無料体験レッスンへ</a><a class="btn ghost" href="#class">クラスを見る</a></div>
+  </div>
+  <div class="hero-photo">
+    <img src="img/school-hero-pro.webp" width="1000" height="1334" style="object-position:center 22%" alt="明るい窓辺のテーブルで、笑顔でノートに書き込む女の子">
+    <div class="chip"><b>LEARN BY DOING</b>見て、触れて、つくって学ぶ</div>
+  </div>
+</div></section>
+
+<section class="points"><div class="wrap">
+  <div><b>POINT 01</b><h3>少人数で、目が届く</h3><p>講師が一人ひとりの表情を見ながら進めるので、つまずきに早く気づけます。</p></div>
+  <div><b>POINT 02</b><h3>「できた」を積み重ねる</h3><p>小さな課題を一つずつ達成し、自信につなげていく学び方です。</p></div>
+  <div><b>POINT 03</b><h3>こどもから大人まで</h3><p>年齢や目的に合わせたクラスがあり、ご家族で通うこともできます。</p></div>
+</div></section>
+
+<section class="section" id="class"><div class="wrap">
+  <div class="head"><div><span class="en">Classes</span><h2>あなたに合うクラスが、きっと見つかります</h2></div><p>目的や年齢、通いたいペースに合わせて選べる3つのクラスです。迷ったら体験レッスンでご相談ください。</p></div>
+  <div class="cards">
+    <article class="card"><img src="img/school-2-blocks.jpg" width="1400" height="1050" alt="積み木で家の形をつくる子どもの手元"><div class="body"><span class="tag">小学生</span><h3>こどもコース</h3><p>読み書きや算数の基礎を、工作やクイズなど身近な題材で楽しく学びます。</p><ul><li>考える力・表現する力を育てる</li><li>宿題のつまずきも相談できる</li></ul></div></article>
+    <article class="card"><img src="img/school-5-studyroom.jpg" width="1400" height="933" alt="大きな窓から光が入る、本棚と広い机のある明るい学習室"><div class="body"><span class="tag">大人</span><h3>大人の学び直し</h3><p>パソコンの基本操作や文章づくりなど、暮らしや仕事に役立つことを自分のペースで。</p><ul><li>平日の夜・土曜のクラスあり</li><li>はじめての方も安心の初級から</li></ul></div></article>
+    <article class="card"><img src="img/school-4-notebook.jpg" width="1400" height="933" alt="木の机に置かれた開いたノートとペン"><div class="body"><span class="tag">マンツーマン</span><h3>個別サポート</h3><p>取り組みたい課題を持ち込み、講師と一緒に目標と学び方を決めていきます。</p><ul><li>資格・受験・自由研究にも対応</li><li>日程は相談しながら調整</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="section scene" id="scene"><div class="wrap">
+  <div class="head"><div><span class="en">Our Classroom</span><h2>光が入る教室で、のびのびと</h2></div><p>自然光が入る教室と、静かに集中できる本棚のスペース。学ぶ時間そのものを、居心地よく。</p></div>
+  <div class="mosaic">
+    <figure><img src="img/school-7-classroom.jpg" width="1400" height="933" alt="木の天井と大きな窓がある、落ち着いた雰囲気の教室"><figcaption>あたたかい教室</figcaption></figure>
+    <figure><img src="img/school-6-library.jpg" width="1400" height="2100" alt="木漏れ日が差し込む本棚の通路" style="object-position:50% 40%"><figcaption>本とであう</figcaption></figure>
+    <figure><img src="img/school-3-craft.jpg" width="1400" height="1006" alt="色紙やクレヨンを使って工作に取り組む子どもたちの手元"><figcaption>手を動かす</figcaption></figure>
+    <div class="note"><h3>教室は、いつでも見学できます</h3><p>雰囲気や講師の人柄は、実際に見ていただくのが一番。体験レッスンと合わせて、お気軽にお越しください。</p></div>
+  </div>
+</div></section>
+
+<section class="section teacher" id="teacher"><div class="wrap">
+  <img src="img/school-8-puzzle.jpg" width="1400" height="932" alt="ことば探しのワークに、鉛筆を持って取り組む子どもの手元">
+  <div>
+    <span class="en">Message</span>
+    <h2>答えを教えるより、<br>考える時間を大切に。</h2>
+    <blockquote>「どこがわからないんだろう？」と考えるところから、一緒に始めましょう。講師は、答えにたどり着くまでの道筋を一緒に探す伴走者です。<cite>— 教室長・講師より</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="section flow" id="trial"><div class="wrap">
+  <div class="head"><div><span class="en">Trial Lesson</span><h2>無料体験レッスンの流れ</h2></div><p>はじめての方も、手ぶらで気軽にお越しいただけます。</p></div>
+  <ol class="steps">
+    <li><h3>お問い合わせ</h3><p>興味のあるクラスと、希望の日時をお知らせください。</p></li>
+    <li><h3>日程のご案内</h3><p>教室から日程と当日の持ち物をご連絡します。</p></li>
+    <li><h3>体験レッスン</h3><p>教室で実際にレッスンを体験し、講師と一緒に振り返ります。</p></li>
+    <li><h3>ご相談・ご入会</h3><p>通い方を相談してから決められます。無理な勧誘はありません。</p></li>
+  </ol>
+  <div class="cta"><a class="btn" href="#access">体験レッスンを申し込む</a><small>※制作見本のため、実際の受付は行っていません。</small></div>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap two">
+  <div>
+    <span class="en">FAQ</span><h2>よくある質問</h2>
+    <details><summary>勉強が苦手でも通えますか？</summary><p>はい。苦手意識のある方こそ歓迎です。「どこでつまずいたか」を一緒に探すところから始めます。</p></details>
+    <details><summary>体験レッスンに持ち物は必要ですか？</summary><p>筆記用具があれば十分です。クラスによって必要なものがある場合は、日程のご案内時にお知らせします。</p></details>
+    <details><summary>大人と子どもで、親子一緒に通えますか？</summary><p>お時間を合わせて、ご家族それぞれのクラスに通っていただけます。ご希望をお聞かせください。</p></details>
+    <details><summary>料金や時間割はどこで確認できますか？</summary><p>最新の料金・時間割は、体験レッスンの際に資料でご案内します。お気軽にお問い合わせください。</p></details>
+  </div>
+  <aside class="access" id="access" aria-labelledby="ac">
+    <span class="en" style="color:#ffd48a">Access</span><h2 id="ac">教室へのアクセス</h2>
+    <dl><dt>最寄り駅</dt><dd>駅東口より、商店街を通って徒歩圏</dd><dt>教室</dt><dd>1階が受付、2階がレッスン室です</dd><dt>授業時間</dt><dd>平日 午後〜夜／土曜 午前〜午後</dd><dt>休校日</dt><dd>日曜・祝日</dd></dl>
+    <a class="btn" href="#trial">お問い合わせはこちら</a>
+  </aside>
+</div></section>
+</main>
+
+<footer><div class="wrap">※こちらは ココロＡＩ合同会社 のホームページ制作イメージです。<br>写真：<a href="https://unsplash.com/" rel="noopener">Unsplash</a></div></footer>
+</body>
+</html>

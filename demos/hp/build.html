@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ココロ工務店・リフォーム｜注文住宅・リフォームを、職人の手で</title>
+<meta name="description" content="注文住宅から水まわり・内装・外まわりのリフォームまで。設計から施工、引き渡し後のアフターまで、地域の職人が一貫して手がける工務店です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Oswald:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--black:#15120e;--char:#221d17;--wood:#b9793b;--wood-l:#d9a35f;--paper:#f2ece1;--paper2:#e8dfcf;--ink:#2a241c;--mute:#6f6455}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.95 "Noto Sans JP",sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--wood-l);outline-offset:4px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.oswald{font-family:"Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{font-family:"Noto Serif JP",serif;font-weight:900;margin:0;line-height:1.4}
+h2{font-size:clamp(30px,3.6vw,46px)}
+.label{display:inline-block;font:500 13px "Oswald",sans-serif;letter-spacing:.3em;color:var(--wood);text-transform:uppercase;margin-bottom:14px;padding-bottom:6px;border-bottom:2px solid var(--wood)}
+.btn{display:inline-block;background:var(--wood);color:#fff;font-weight:700;text-decoration:none;padding:17px 42px;letter-spacing:.08em;border:2px solid var(--wood);transition:.2s}
+.btn:hover{background:transparent;color:var(--wood-l)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.line:hover{background:#fff;color:var(--black)}
+
+/* top */
+.topbar{background:var(--black);color:#bfb4a2;font-size:12.5px;letter-spacing:.08em}
+.topbar .wrap{display:flex;justify-content:space-between;padding:8px 0}
+header{background:var(--char);color:#fff;position:sticky;top:0;z-index:30;border-bottom:3px solid var(--wood)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:14px}
+.logo i{width:46px;height:46px;background:var(--wood);display:grid;place-items:center;font:700 22px "Oswald",sans-serif;font-style:normal;clip-path:polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%)}
+.logo b{font:900 22px "Noto Serif JP",serif;letter-spacing:.06em;display:block;line-height:1.2}
+.logo small{font:400 10.5px "Oswald",sans-serif;letter-spacing:.34em;color:var(--wood-l)}
+nav{display:flex;align-items:center;gap:34px;font-size:14.5px;font-weight:500}
+nav a{text-decoration:none;letter-spacing:.08em}
+nav a:not(.btn):hover{color:var(--wood-l)}
+nav .btn{padding:12px 26px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:700px;color:#fff;display:flex;align-items:center;background:var(--black)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,18,14,.92) 0,rgba(21,18,14,.68) 42%,rgba(21,18,14,.1) 80%)}
+.hero .wrap{position:relative;z-index:2;padding:90px 0}
+.hero .label{color:var(--wood-l);border-color:var(--wood-l)}
+.hero h1{font-size:clamp(44px,6vw,84px);letter-spacing:.04em;line-height:1.3;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.hero h1 span{color:var(--wood-l)}
+.hero p{max-width:30em;margin:26px 0 38px;font-size:18px;color:#ede3d2}
+.hero .acts{display:flex;gap:18px;flex-wrap:wrap}
+.scroll{position:absolute;right:4%;bottom:34px;z-index:2;writing-mode:vertical-rl;font:400 12px "Oswald",sans-serif;letter-spacing:.4em;color:#ddd;display:flex;align-items:center;gap:14px}
+.scroll::after{content:"";width:1px;height:70px;background:var(--wood-l)}
+
+/* reasons */
+.reasons{background:var(--black);color:#eee}
+.reasons .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.reasons article{padding:54px 40px 56px;border-left:1px solid #3a3228;position:relative}
+.reasons article:first-child{border-left:0}
+.reasons .no{font:600 70px/1 "Oswald",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--wood);display:block;margin-bottom:12px}
+.reasons h3{font-size:23px;color:#fff;margin-bottom:10px}
+.reasons p{margin:0;font-size:15px;color:#bdb2a0;line-height:1.85}
+
+/* works */
+.section{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px}
+.sec-head p{max-width:27em;margin:0;color:var(--mute)}
+.work{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;margin-bottom:90px;position:relative}
+.work:last-child{margin-bottom:0}
+.work.rev{grid-template-columns:1fr 1.2fr}
+.work.rev .pic{order:2}
+.pic{position:relative;overflow:hidden;min-height:440px;background:var(--char)}
+.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .8s}
+.work:hover .pic img{transform:scale(1.045)}
+.txt{background:#fff;padding:56px 54px;display:flex;flex-direction:column;justify-content:center;margin:48px 0 48px -70px;position:relative;z-index:2;box-shadow:0 30px 60px -34px rgba(21,18,14,.55);border-top:6px solid var(--wood)}
+.work.rev .txt{margin:48px -70px 48px 0}
+.txt .no{font:500 14px "Oswald",sans-serif;letter-spacing:.3em;color:var(--wood)}
+.txt h3{font-size:29px;margin:8px 0 14px}
+.txt p{margin:0 0 18px;color:#4d4437;font-size:15.5px}
+.txt ul{margin:0;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.txt li{font-size:13px;font-weight:700;border:1px solid #cdbfa8;padding:2px 14px;color:var(--mute)}
+.txt .more{margin-top:22px;font-weight:700;color:var(--wood);text-decoration:none;letter-spacing:.1em;font-size:14px}
+
+/* craft */
+.craft{background:var(--char);color:#eee;position:relative;overflow:hidden}
+.craft .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.craft h2{color:#fff;margin-bottom:22px}
+.craft p{color:#cfc4b2}
+.craft .quote{margin-top:30px;padding:22px 26px;border-left:4px solid var(--wood);background:rgba(255,255,255,.05);font-family:"Noto Serif JP",serif;font-weight:700;font-size:19px;line-height:1.9}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo img{width:100%;object-fit:cover;filter:saturate(1.05)}
+.duo img:first-child{aspect-ratio:.78;margin-top:46px}
+.duo img:last-child{aspect-ratio:.78}
+
+/* flow */
+.flow .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:start}
+.flow figure{margin:0;position:sticky;top:130px}
+.flow figure img{width:100%;aspect-ratio:1.05;object-fit:cover}
+.flow figcaption{font-size:12.5px;color:var(--mute);margin-top:8px;letter-spacing:.06em}
+.tl{list-style:none;margin:0;padding:0;counter-reset:t}
+.tl li{display:grid;grid-template-columns:78px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid #cdbfa8;counter-increment:t}
+.tl li::before{content:counter(t,decimal-leading-zero);font:600 40px/1 "Oswald",sans-serif;color:var(--wood)}
+.tl h3{font-size:21px;margin-bottom:4px}
+.tl p{margin:0;font-size:15px;color:#5a5042;line-height:1.85}
+
+/* guarantee */
+.guar{background:var(--paper2);padding:0}
+.guar .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.guar article{padding:50px 36px;border-left:1px solid #cdbfa8}
+.guar article:last-child{border-right:1px solid #cdbfa8}
+.guar h3{font-size:21px;margin-bottom:8px}
+.guar p{margin:0;font-size:15px;color:#5a5042}
+.guar .oswald{font-size:12px;color:var(--wood);letter-spacing:.3em;display:block;margin-bottom:8px}
+
+/* contact */
+.contact{background:linear-gradient(rgba(21,18,14,.84),rgba(21,18,14,.84)),url("img/build-5-tools.jpg") center/cover;color:#fff;text-align:center;padding:100px 0}
+.contact h2{color:#fff;margin-bottom:16px}
+.contact p{margin:0 auto 36px;max-width:36em;color:#dcd0bd}
+.contact .row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.contact small{display:block;margin-top:26px;color:#a99c86;font-size:13px}
+footer{background:var(--black);color:#a3977f;font-size:13px;text-align:center;padding:30px 0;line-height:1.9}
+footer a{color:#d9c9ac}
+@media(max-width:860px){nav a:not(.btn){display:none}.reasons .wrap,.work,.work.rev,.craft .wrap,.flow .grid,.guar .wrap{grid-template-columns:1fr}.txt,.work.rev .txt{margin:-40px 16px 0}.work.rev .pic{order:0}.sec-head{display:block}.flow figure{position:static}.reasons article,.guar article{border-left:0;border-top:1px solid #3a3228}.scroll{display:none}.pic{min-height:300px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>地域の注文住宅・リフォーム専門 ／ 設計・施工・アフターまで一貫対応</span><span class="oswald">TEL 00-0000-0000（受付 9:00–18:00）</span></div></div>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="ココロ工務店・リフォーム トップへ"><i>K</i><span><b>ココロ工務店</b><small>KOKORO KOUMUTEN &amp; REFORM</small></span></a>
+  <nav aria-label="メインメニュー"><a href="#works">施工事例</a><a href="#craft">職人のこだわり</a><a href="#flow">家づくりの流れ</a><a href="#after">保証・アフター</a><a class="btn" href="#contact">無料相談・見積依頼</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/build-1-frame.jpg" width="1400" height="933" alt="青空にそびえる、施工中の木造住宅の骨組みと足場">
+  <div class="wrap">
+    <span class="label">Custom Homes &amp; Reform</span>
+    <h1>家は、<br><span>人の手</span>でつくる。</h1>
+    <p>設計の打ち合わせから、一本の柱を立てる日、そして暮らし始めてから先まで。顔の見える職人が、責任をもって家づくりに向き合います。</p>
+    <div class="acts"><a class="btn" href="#contact">無料相談・見積依頼</a><a class="btn line" href="#works">施工事例を見る</a></div>
+  </div>
+  <span class="scroll" aria-hidden="true">SCROLL</span>
+</section>
+
+<section class="reasons"><div class="wrap">
+  <article><span class="no" aria-hidden="true">01</span><h3>設計から施工まで一貫</h3><p>窓口が一つなので、思いが現場まできちんと伝わります。打ち合わせの手間も、行き違いも最小限に。</p></article>
+  <article><span class="no" aria-hidden="true">02</span><h3>地元の職人がつくる</h3><p>大工・設備・内装など、顔の見える職人が担当。細部まで任せられる確かな手仕事を大切にしています。</p></article>
+  <article><span class="no" aria-hidden="true">03</span><h3>建てた後も、そばに</h3><p>点検や小さな修理も、気軽に呼べる地域の工務店です。長く安心して暮らせるお手伝いをします。</p></article>
+</div></section>
+
+<section class="section" id="works"><div class="wrap">
+  <div class="sec-head"><div><span class="label">Works</span><h2>施工事例</h2></div><p>これまで手がけた住まいの一部をご紹介します。事例の詳しい内容は、ご相談時に資料でご案内します。</p></div>
+
+  <article class="work">
+    <div class="pic"><img src="img/build-2-exterior.jpg" width="1400" height="933" alt="木と金属パネルを組み合わせたモダンな注文住宅の玄関まわり"></div>
+    <div class="txt"><span class="no">CASE 01 ／ 注文住宅</span><h3>木のぬくもりを生かした<br>平屋の注文住宅</h3><p>無垢の木の外壁と、すっきりとした水平のラインが印象的な住まい。家族の動線を考えた間取りを、ゼロから一緒に設計しました。</p><ul><li>注文住宅</li><li>木造</li><li>平屋</li></ul></div>
+  </article>
+
+  <article class="work rev">
+    <div class="pic"><img src="img/build-3-kitchen.jpg" width="1400" height="933" alt="大理石調のアイランドカウンターがある、広く明るいリフォーム後のキッチン"></div>
+    <div class="txt"><span class="no">CASE 02 ／ リフォーム</span><h3>家族が自然と集まる<br>広いキッチンへ</h3><p>壁をなくして、リビングとダイニングをひと続きに。調理しながら家族の様子が見える、明るいオープンキッチンに生まれ変わりました。</p><ul><li>キッチン</li><li>間取り変更</li><li>内装</li></ul></div>
+  </article>
+
+  <article class="work">
+    <div class="pic"><img src="img/build-4-bath.jpg" width="1400" height="933" alt="木目の洗面台と大きな窓のある、明るくすっきりしたリフォーム後の浴室"></div>
+    <div class="txt"><span class="no">CASE 03 ／ 水まわり</span><h3>毎日がほっとする<br>明るい水まわりへ</h3><p>浴室と洗面を、明るく掃除しやすい空間に。窓の位置や収納も一緒に見直し、毎日の使いやすさを高めました。</p><ul><li>浴室</li><li>洗面</li><li>収納</li></ul></div>
+  </article>
+</div></section>
+
+<section class="section craft" id="craft"><div class="wrap">
+  <div>
+    <span class="label">Craftsmanship</span>
+    <h2>見えなくなる部分<br>にこそ、手をかける。</h2>
+    <p>壁の中や床下は、完成すると見えなくなります。だからこそ、一つひとつの寸法を確かめ、手でならし、納得いくまで調整する。それが、ずっと暮らせる家をつくると考えています。</p>
+    <p class="quote">道具を大事にする職人は、<br>家も大事にしてくれる。</p>
+  </div>
+  <div class="duo">
+    <img src="img/build-6-woodroom.jpg" width="1400" height="933" alt="木の床と梁、吹き抜けのある木の家のリビングを上から見た様子" style="object-position:40% 50%">
+    <img src="img/build-5-tools.jpg" width="1400" height="927" alt="木の壁に整然と掛けられた電動工具の数々" style="object-position:32% 50%">
+  </div>
+</div></section>
+
+<section class="section flow" id="flow"><div class="wrap grid">
+  <figure>
+    <img src="img/build-7-bath2.jpg" width="1400" height="933" alt="窓から光が入る、白を基調としたリフォーム後の明るい浴室">
+    <figcaption>リフォーム後のお住まいの一例</figcaption>
+  </figure>
+  <div>
+    <span class="label">Flow</span><h2>家づくりの流れ</h2>
+    <ol class="tl" style="margin-top:28px">
+      <li><div><h3>ご相談・ヒアリング</h3><p>暮らし方、ご予算の考え方、気になっていることをお聞かせください。</p></div></li>
+      <li><div><h3>現地調査・プラン提案</h3><p>敷地や建物をしっかり確認し、図面とご提案をおつくりします。</p></div></li>
+      <li><div><h3>お見積り・ご契約</h3><p>内訳をわかりやすくご説明し、納得いただいてから契約します。</p></div></li>
+      <li><div><h3>施工・現場確認</h3><p>進み具合を共有しながら、職人が丁寧に工事を進めます。</p></div></li>
+      <li><div><h3>お引き渡し・アフター</h3><p>使い方をご説明してお引き渡し。その後も定期的に点検します。</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="guar" id="after"><div class="wrap">
+  <article><span class="oswald">Warranty</span><h3>工事の保証</h3><p>工事内容に応じた保証をご用意しています。内容は契約時に書面でご説明します。</p></article>
+  <article><span class="oswald">Inspection</span><h3>定期点検</h3><p>お引き渡し後も、節目ごとに点検にうかがい、気になる点を早めに確認します。</p></article>
+  <article><span class="oswald">Support</span><h3>小さな困りごとも</h3><p>建具の調子や水まわりの不具合など、小さなことでもお電話一本で駆けつけます。</p></article>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <span class="label" style="color:var(--wood-l);border-color:var(--wood-l)">Contact</span>
+  <h2>まずは、お話を聞かせてください。</h2>
+  <p>新築のご相談もリフォームのご相談も、まずは無料でうかがいます。現地調査・お見積りの前に、気軽にお問い合わせください。</p>
+  <div class="row"><a class="btn" href="#top">無料相談・見積依頼</a><a class="btn line" href="#top">お電話でのご相談</a></div>
+  <small>※制作見本のため、実際の受付は行っていません。</small>
+</div></section>
+</main>
+
+<footer><div class="wrap">ココロ工務店・リフォーム<br>※こちらは ココロＡＩ合同会社 のホームページ制作イメージです。<br>写真：<a href="https://unsplash.com/" rel="noopener">Unsplash</a></div></footer>
+</body>
+</html>
