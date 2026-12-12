@@ -21,7 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&family=Yomogi&family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/map/island-day-m.webp" media="(max-width:760px)" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&family=Yomogi&family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&family=Yomogi&family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/map/island-day-hq.webp" type="image/webp">
 <style>
 :root{
@@ -2500,6 +2502,8 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .im-vprog i{display:block;height:100%;width:0;background:#F0B55A;transition:width .18s linear}
 .im-vrep{position:absolute;right:10px;top:10px;z-index:8;padding:5px 10px;border-radius:999px;background:rgba(20,34,42,.72);color:#fff;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.28);cursor:pointer}
 .im-vrep[hidden]{display:none}
+.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(15,36,46,.86);color:#fff;font:700 13.5px/1 var(--gothic);letter-spacing:.06em;box-shadow:0 10px 26px rgba(0,0,0,.38);cursor:pointer;backdrop-filter:blur(6px)}
+.vid-play[hidden]{display:none}
 .im-foot{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .im-acts-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
 @media (max-width:520px){.im-acts-row{grid-template-columns:1fr}.im-vcap span{font-size:13.5px;padding:0}}
@@ -2914,6 +2918,7 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   .stage{position:relative;inset:auto;width:100%;aspect-ratio:16/10;touch-action:pan-y;cursor:pointer;background:var(--sea);
     border-bottom:1px solid var(--rule)}
   body.street .stage{cursor:default}
+  .sky{display:none!important}
   .stage .pin{display:none!important}
   .clouds{position:absolute;inset:52px 0 auto 0;height:62.5vw;z-index:2}
   .clouds .cloud{width:calc(var(--w,340px)*.42);height:calc(var(--h,96px)*.42)}
@@ -3045,8 +3050,8 @@ body.street .hud-intro,body.open .hud-intro{display:none}
 <body>
 
 <div class="sky" aria-hidden="true">
-  <img src="assets/map/island-day-hq.webp" alt="">
-  <img class="n" src="assets/map/island-night-hq.webp" alt="">
+  <img src="assets/map/island-day-m.webp" loading="lazy" decoding="async" alt="">
+  <img class="n" src="assets/map/island-night-m.webp" loading="lazy" decoding="async" alt="">
 </div>
 <div class="clouds" aria-hidden="true">
   <i class="cloud" style="top:5%;--w:380px;--h:90px;--dur:58s;--del:-12s"></i>
@@ -3059,8 +3064,8 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   <h1 class="vh">ココロの島 — 触ってわかる、ココロＡＩの実験島</h1>
   <div class="world" id="world">
     <div class="map">
-      <img src="assets/map/island-day-hq.webp" width="1376" height="768" decoding="async" alt="海に浮かぶ小さな島。お店通り、しごとの現場、本屋、郵便局、案内所、時計台が並んでいる">
-      <img class="n" src="assets/map/island-night-hq.webp" width="1376" height="768" decoding="async" alt="">
+      <img src="assets/map/island-day-hq.webp" srcset="assets/map/island-day-m.webp 1200w, assets/map/island-day-hq.webp 2752w" sizes="(max-width:760px) 100vw, 1376px" width="1376" height="768" fetchpriority="high" decoding="async" alt="海に浮かぶ小さな島。お店通り、しごとの現場、本屋、郵便局、案内所、時計台が並んでいる">
+      <img class="n" src="assets/map/island-night-hq.webp" srcset="assets/map/island-night-m.webp 1200w, assets/map/island-night-hq.webp 2752w" sizes="(max-width:760px) 100vw, 1376px" width="1376" height="768" loading="lazy" decoding="async" alt="">
     </div>
     <div class="waves" aria-hidden="true">
       <i class="wave" style="left:8%;top:22%;--w:130px;--dur:7.2s;--del:0s"></i>
@@ -3347,7 +3352,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
       <div class="panel" data-panel="ba">
         <div class="biz-mv" id="bizMovie">
           <div class="bm-stage" id="bmStage" data-phase="vid">
-            <video class="bm-vid" id="bmVid" src="assets/web/biz-cm.mp4" poster="assets/web/biz-cm-poster.webp" muted playsinline preload="metadata"></video>
+            <video class="bm-vid" id="bmVid" src="assets/web/biz-cm.mp4" poster="assets/web/biz-cm-poster.webp" muted playsinline webkit-playsinline="true" preload="none"></video><button type="button" class="vid-play" id="bmPlayBtn" hidden>▶ 再生する</button>
             <div class="bm-ui" aria-hidden="true">
               <div class="bm-board">
                 <div class="bm-b-hd"><span>自社専用 業務管理ボード</span><small>1画面ですべて連動</small></div>
@@ -3416,9 +3421,9 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
           <button type="button" class="st-promo-btn" data-go="bistro">業種別の見本を見る →</button>
         </div>
         <div class="hp-pick" id="hpPick" role="group" aria-label="業種">
-          <button type="button" class="hp-pk" data-k="clinic" aria-pressed="false"><img src="assets/hp-samples/hp-clinic-pc.webp" width="112" height="70" alt=""><span><small>クリニック</small><b>さくらクリニック</b></span></button>
-          <button type="button" class="hp-pk" data-k="salon" aria-pressed="false"><img src="assets/hp-samples/hp-salon-pc.webp" width="112" height="70" alt=""><span><small>ペットサロン</small><b>わんにゃんパラダイス</b></span></button>
-          <button type="button" class="hp-pk" data-k="office" aria-pressed="false"><img src="assets/hp-samples/hp-office-pc.webp" width="112" height="70" alt=""><span><small>士業事務所</small><b>山田総合法務事務所</b></span></button>
+          <button type="button" class="hp-pk" data-k="clinic" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/hp-samples/hp-clinic-pc.webp" width="112" height="70" alt=""><span><small>クリニック</small><b>さくらクリニック</b></span></button>
+          <button type="button" class="hp-pk" data-k="salon" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/hp-samples/hp-salon-pc.webp" width="112" height="70" alt=""><span><small>ペットサロン</small><b>わんにゃんパラダイス</b></span></button>
+          <button type="button" class="hp-pk" data-k="office" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/hp-samples/hp-office-pc.webp" width="112" height="70" alt=""><span><small>士業事務所</small><b>山田総合法務事務所</b></span></button>
         </div>
         <div id="hpWork" hidden>
           <div class="hp-steps" aria-hidden="true"><span data-s="1">ヒアリング</span><span data-s="2">文章・デザイン</span><span data-s="3">完成</span></div>
@@ -3439,11 +3444,11 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
             <div class="dev-stage">
               <div class="bw" id="hpPc">
                 <div class="bw-bar"><span><i></i><i></i><i></i></span><span class="bw-url" id="hpUrl"></span><span style="width:30px"></span></div>
-                <div class="vp" id="vpPc" style="aspect-ratio:1280/800"><img class="poster" id="psPc" alt=""><span class="ld" id="ldPc">本物のページを読み込み中…</span></div>
+                <div class="vp" id="vpPc" style="aspect-ratio:1280/800"><img loading="lazy" decoding="async" class="poster" id="psPc" alt=""><span class="ld" id="ldPc">本物のページを読み込み中…</span></div>
               </div>
               <div class="sp-frame" id="hpSp" hidden>
                 <div class="ph-st sp-st"></div>
-                <div class="vp" id="vpSp" style="aspect-ratio:390/740"><img class="poster" id="psSp" alt=""><span class="ld" id="ldSp">読み込み中…</span></div>
+                <div class="vp" id="vpSp" style="aspect-ratio:390/740"><img loading="lazy" decoding="async" class="poster" id="psSp" alt=""><span class="ld" id="ldSp">読み込み中…</span></div>
               </div>
             </div>
             <div class="uchi" id="hpUchi">
@@ -3462,7 +3467,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
         <div class="sub" data-sub="est">
         <div class="tl">
           <div class="tl-bar"><b>しごとの小道具</b><small>by COCORO AI</small><span>ツール一覧</span></div>
-          <div class="tl-hero"><small>FREE TOOL</small><h4><img src="assets/apps/tools/estimate.png" width="34" height="34" alt="">かんたん見積書</h4></div>
+          <div class="tl-hero"><small>FREE TOOL</small><h4><img loading="lazy" decoding="async" src="assets/apps/tools/estimate.png" width="34" height="34" alt="">かんたん見積書</h4></div>
           <div class="tl-in">
             <div class="tl-card">
               <header>見積書の内容</header>
@@ -3503,7 +3508,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
         <div class="sub" data-sub="qr" hidden>
         <div class="tl">
           <div class="tl-bar"><b>しごとの小道具</b><small>by COCORO AI</small><span>ツール一覧</span></div>
-          <div class="tl-hero"><small>FREE TOOL</small><h4><img src="assets/apps/tools/qr.png" width="34" height="34" alt="">QRコードかんたん作成</h4></div>
+          <div class="tl-hero"><small>FREE TOOL</small><h4><img loading="lazy" decoding="async" src="assets/apps/tools/qr.png" width="34" height="34" alt="">QRコードかんたん作成</h4></div>
           <div class="tl-in qr-wrap">
             <div class="tl-card"><div>
               <label class="tl-l" for="qrIn">QRコードにしたいURL・文字</label>
@@ -3562,7 +3567,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
                   <div class="hs-sec">
                     <h5>やさしい幻想</h5><p>あたたかな夢の旅へ</p>
                     <div class="hs-row">
-                      <button type="button" class="hs-card try-on" id="hsOpen"><span class="try">ためし読み</span><img src="assets/apps/hoshimakura/cover-thumbelina.webp" width="124" height="165" alt=""><b>おやゆび姫</b><small>チューリップの花びらから生まれた小さな女の子。つばめと一緒に、花の国へ旅立つ。</small></button>
+                      <button type="button" class="hs-card try-on" id="hsOpen"><span class="try">ためし読み</span><img loading="lazy" decoding="async" src="assets/apps/hoshimakura/cover-thumbelina.webp" width="124" height="165" alt=""><b>おやゆび姫</b><small>チューリップの花びらから生まれた小さな女の子。つばめと一緒に、花の国へ旅立つ。</small></button>
                       <div class="hs-card"><img src="assets/apps/hoshimakura/cover-cinderella.webp" width="124" height="165" alt="" loading="lazy"><b>シンデレラ</b><small>魔法が解けても消えなかったもの。ガラスの靴が運んでくれた、やさしい奇跡の夜。</small></div>
                       <div class="hs-card"><img src="assets/apps/hoshimakura/cover-alice.webp" width="124" height="165" alt="" loading="lazy"><b>不思議の国のアリス</b><small>白うさぎを追いかけて穴の中へ。お茶会とトランプの庭で、少し不思議な午後を過ごす。</small></div>
                       <div class="hs-card"><img src="assets/apps/hoshimakura/cover-happy-prince.webp" width="124" height="165" alt="" loading="lazy"><b>幸福の王子</b><small>街を見下ろす金色の王子と、旅の途中のつばめ。ふたりが分かち合ったあたたかな優しさ。</small></div>
@@ -3591,14 +3596,14 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
               <!-- 本棚 -->
               <div class="sl-view" data-v="shelf">
                 <header class="sl-head">
-                  <h4 class="sl-serif"><img src="assets/apps/shiolibi/nav-light.png" width="24" height="24" alt="">栞灯</h4>
+                  <h4 class="sl-serif"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/nav-light.png" width="24" height="24" alt="">栞灯</h4>
                   <p>ほんのり灯る、読書のあと。</p>
                   <div class="sl-chips" id="slChips">
                     <button type="button" class="sl-chip st-all" data-f="all" aria-pressed="true">すべて</button>
-                    <button type="button" class="sl-chip" data-f="reading" aria-pressed="false"><img src="assets/apps/shiolibi/status-reading.png" alt="">読んでいる</button>
-                    <button type="button" class="sl-chip" data-f="interested" aria-pressed="false"><img src="assets/apps/shiolibi/status-interested.png" alt="">気になる</button>
-                    <button type="button" class="sl-chip" data-f="stacked" aria-pressed="false"><img src="assets/apps/shiolibi/status-stacked.png" alt="">積んでる</button>
-                    <button type="button" class="sl-chip" data-f="finished" aria-pressed="false"><img src="assets/apps/shiolibi/status-finished.png" alt="">読み終えた</button>
+                    <button type="button" class="sl-chip" data-f="reading" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/status-reading.png" alt="">読んでいる</button>
+                    <button type="button" class="sl-chip" data-f="interested" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/status-interested.png" alt="">気になる</button>
+                    <button type="button" class="sl-chip" data-f="stacked" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/status-stacked.png" alt="">積んでる</button>
+                    <button type="button" class="sl-chip" data-f="finished" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/status-finished.png" alt="">読み終えた</button>
                   </div>
                 </header>
                 <div class="sl-main scroll-y" id="slShelf"></div>
@@ -3611,7 +3616,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
               <!-- 私の灯 -->
               <div class="sl-view" data-v="light" hidden>
                 <header class="sl-head" style="border:0">
-                  <h4 class="sl-serif"><img src="assets/apps/shiolibi/nav-light.png" width="24" height="24" alt="">私の中の灯</h4>
+                  <h4 class="sl-serif"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/nav-light.png" width="24" height="24" alt="">私の中の灯</h4>
                   <p>今月、あなたの中に灯ったもの</p>
                 </header>
                 <div class="sl-main scroll-y">
@@ -3620,10 +3625,10 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
                 </div>
               </div>
               <nav class="sl-nav" id="slNav">
-                <button type="button" data-nav="shelf" aria-current="page"><img src="assets/apps/shiolibi/nav-bookshelf.png" alt="">本棚</button>
-                <button type="button" data-nav="search"><img src="assets/apps/shiolibi/nav-search.png" alt="">さがす</button>
-                <button type="button" data-nav="light"><img src="assets/apps/shiolibi/nav-light.png" alt="">私の灯</button>
-                <button type="button" data-nav="guide"><img src="assets/apps/shiolibi/nav-guide.svg" alt="">ガイド</button>
+                <button type="button" data-nav="shelf" aria-current="page"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/nav-bookshelf.png" alt="">本棚</button>
+                <button type="button" data-nav="search"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/nav-search.png" alt="">さがす</button>
+                <button type="button" data-nav="light"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/nav-light.png" alt="">私の灯</button>
+                <button type="button" data-nav="guide"><img loading="lazy" decoding="async" src="assets/apps/shiolibi/nav-guide.svg" alt="">ガイド</button>
               </nav>
               <p class="ph-toast" id="slToast" role="status"></p>
             </div>
@@ -3671,11 +3676,11 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
       <div class="spot-foot">
         <p>公開中の読書アプリ</p>
         <div class="links">
-          <a href="https://hoshimakura.cocoroai.co.jp/" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/hoshimakura_icon.webp" alt="">星枕（Web）</a>
-          <a href="https://apps.apple.com/us/app/%E6%98%9F%E6%9E%95/id6769673924" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/hoshimakura_icon.webp" alt="">星枕（iOSアプリ）</a>
-          <a href="https://shiolibi.super-night-76d8.workers.dev/guide" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/shiolibi_icon.webp" alt="">栞灯（Web）</a>
-          <a href="https://apps.apple.com/us/app/%E6%A0%9E%E7%81%AF-%E3%81%BB%E3%82%93%E3%81%AE%E3%82%8A%E7%81%AF%E3%82%8B%E8%AA%AD%E6%9B%B8%E3%83%8E%E3%83%BC%E3%83%88/id6799999846" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/shiolibi_icon.webp" alt="">栞灯（iOSアプリ）</a>
-          <a href="https://apps.apple.com/jp/app/id6797441987" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/bungakushi_icon.webp" alt="">文学史手帖（iOSアプリ）</a>
+          <a href="https://hoshimakura.cocoroai.co.jp/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/hoshimakura_icon.webp" alt="">星枕（Web）</a>
+          <a href="https://apps.apple.com/us/app/%E6%98%9F%E6%9E%95/id6769673924" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/hoshimakura_icon.webp" alt="">星枕（iOSアプリ）</a>
+          <a href="https://shiolibi.super-night-76d8.workers.dev/guide" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/shiolibi_icon.webp" alt="">栞灯（Web）</a>
+          <a href="https://apps.apple.com/us/app/%E6%A0%9E%E7%81%AF-%E3%81%BB%E3%82%93%E3%81%AE%E3%82%8A%E7%81%AF%E3%82%8B%E8%AA%AD%E6%9B%B8%E3%83%8E%E3%83%BC%E3%83%88/id6799999846" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/shiolibi_icon.webp" alt="">栞灯（iOSアプリ）</a>
+          <a href="https://apps.apple.com/jp/app/id6797441987" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/bungakushi_icon.webp" alt="">文学史手帖（iOSアプリ）</a>
         </div>
         <div style="margin-top:12px"><a class="strong" href="products.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--teal);border-radius:4px;color:var(--teal);font-size:12.5px;font-weight:700;text-decoration:none">プロダクト図鑑（全アプリ一覧）を見る ↗</a></div>
       </div>
@@ -3719,7 +3724,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
         <div class="facts3"><div><small>配信</small><b>毎朝8時ごろ</b></div><div><small>登録</small><b>無料</b></div><div><small>解除</small><b>いつでもOK</b></div></div>
         <div class="nl-direct" style="border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;color:#1E2B30;box-shadow:0 10px 26px -18px rgba(15,30,42,.35);margin-top:12px">
           <article class="nl" style="margin:0;border-radius:0;box-shadow:none">
-            <div class="nl-hd"><img src="assets/brand/logo.png" width="82" height="34" alt="ココロＡＩ"><h1>AIのある暮らし</h1><p id="mlDate"></p></div>
+            <div class="nl-hd"><img loading="lazy" decoding="async" src="assets/brand/logo.png" width="82" height="34" alt="ココロＡＩ"><h1>AIのある暮らし</h1><p id="mlDate"></p></div>
             <div class="nl-bd" style="display:grid;gap:12px">
               <div class="nl-box" style="margin:0">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
@@ -3760,7 +3765,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
       </div>
       <div class="panel" data-panel="ask" hidden>
         <div class="ask">
-          <img src="assets/web/cocorobot-clay.webp" width="84" height="84" alt="手をふるココロボちゃん">
+          <img loading="lazy" decoding="async" src="assets/web/cocorobot-clay.webp" width="84" height="84" alt="手をふるココロボちゃん">
           <p class="say" id="say" aria-live="polite">関東を中心に、全国オンラインで対応しています。気になることを、えらんでみてください。</p>
         </div>
         <div class="qs" id="qs">
@@ -3789,7 +3794,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
         </div>
         <div class="rep-card">
           <div class="rep-head">
-            <img src="assets/web/cocorobot-clay.webp" width="40" height="40" alt="">
+            <img loading="lazy" decoding="async" src="assets/web/cocorobot-clay.webp" width="40" height="40" alt="">
             <div><b>代表・宮崎 なつき</b><small>保育士約10年 → 法人営業・BPO管理職など約15年 → IT起業</small></div>
           </div>
           <p>法人営業として企業の課題に向き合い、BPOの管理職として業務の整理や仕組みづくりに携わるなかで、手作業の積み重なりや引き継ぎの難しさが、頑張る現場の大きな負担になっている場面を数多く見てきました。<br>一方で、保育士として約10年働いた経験から、「誰もがITに詳しいわけではない」という気持ちもよく分かります。<br>だからこそ、ITが苦手な方でも無理なく続けられる仕組みや自動化を届け、本来の仕事に集中できるお手伝いがしたい——そんな思いで立ち上げました。お見積もりまで無料、公開後の修正やサポートも窓口ひとつで対応しています。</p>
@@ -3867,14 +3872,14 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
         <p>公開中の学習・資格アプリ</p>
         <p class="note" style="margin:-4px 0 10px">App Storeでひらく（iOSアプリ）</p>
         <div class="links">
-          <a class="strong" href="https://apps.apple.com/us/app/id6752938393" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/chalk_icon.webp" alt="">サクッと復習！中学生（いちばん人気）</a>
-          <a href="https://apps.apple.com/jp/app/id6791856985" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/eiken_jun2_icon.webp" alt="">えいご準2級ドリル</a>
-          <a href="https://apps.apple.com/jp/app/id6791572456" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/eiken3_icon.webp" alt="">えいご3級ドリル</a>
-          <a href="https://apps.apple.com/us/app/id6759184650" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/takken_icon.webp" alt="">どこでもTAKKEN</a>
-          <a href="https://apps.apple.com/app/fp3-pocket/id6753855233" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/fp3_pocket_icon.webp" alt="">FP3級 Pocket</a>
-          <a href="https://apps.apple.com/us/app/id6753967720" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/fp2_pocket_icon.webp" alt="">FP2級 Pocket</a>
-          <a href="https://apps.apple.com/us/app/id6754008783" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/fp1-pocket.webp" alt="">FP1級 Pocket</a>
-          <a href="https://apps.apple.com/us/app/id6755469573" target="_blank" rel="noopener"><img class="lk-ic" src="assets/apps/icons/itpassport_icon.webp" alt="">ゼロから始めるITパスポート</a>
+          <a class="strong" href="https://apps.apple.com/us/app/id6752938393" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/chalk_icon.webp" alt="">サクッと復習！中学生（いちばん人気）</a>
+          <a href="https://apps.apple.com/jp/app/id6791856985" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/eiken_jun2_icon.webp" alt="">えいご準2級ドリル</a>
+          <a href="https://apps.apple.com/jp/app/id6791572456" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/eiken3_icon.webp" alt="">えいご3級ドリル</a>
+          <a href="https://apps.apple.com/us/app/id6759184650" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/takken_icon.webp" alt="">どこでもTAKKEN</a>
+          <a href="https://apps.apple.com/app/fp3-pocket/id6753855233" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/fp3_pocket_icon.webp" alt="">FP3級 Pocket</a>
+          <a href="https://apps.apple.com/us/app/id6753967720" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/fp2_pocket_icon.webp" alt="">FP2級 Pocket</a>
+          <a href="https://apps.apple.com/us/app/id6754008783" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/fp1-pocket.webp" alt="">FP1級 Pocket</a>
+          <a href="https://apps.apple.com/us/app/id6755469573" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="lk-ic" src="assets/apps/icons/itpassport_icon.webp" alt="">ゼロから始めるITパスポート</a>
         </div>
         <div style="margin-top:12px"><a class="strong" href="products.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--teal);border-radius:4px;color:var(--teal);font-size:12.5px;font-weight:700;text-decoration:none">プロダクト図鑑（全アプリ一覧）を見る ↗</a></div>
       </div>
@@ -3886,13 +3891,13 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
     <a class="act-cta" id="actCta" href="https://cocoroai-contact.super-night-76d8.workers.dev" target="_blank" rel="noopener">この内容を無料相談 →</a>
   </div>
   <div class="kudos" id="kudos" role="status" hidden>
-    <img src="assets/web/cocorobot-clay.webp" width="44" height="44" alt="">
+    <img loading="lazy" decoding="async" src="assets/web/cocorobot-clay.webp" width="44" height="44" alt="">
     <div><p id="kudosTx"></p><a class="kudos-go" id="kudosGo" href="https://cocoroai-contact.super-night-76d8.workers.dev" target="_blank" rel="noopener">相談する</a></div>
     <button type="button" id="kudosX" aria-label="閉じる"><svg viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
   </div>
   <div class="st-nudge" id="stNudge" role="status" hidden>
     <button type="button" class="st-nudge-go" id="stNudgeGo" aria-label="業種別の導入見本を見る">
-      <img src="assets/web/cocorobot-clay.webp" width="30" height="30" alt="">
+      <img loading="lazy" decoding="async" src="assets/web/cocorobot-clay.webp" width="30" height="30" alt="">
       <span class="st-nudge-tx"><p id="stNudgeTx">業種別の導入見本もあります</p><small>12業種の見本を見る →</small></span>
       <span class="st-nudge-mini-lbl">12業種へ</span>
     </button>
@@ -3907,7 +3912,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
       <button type="button" class="im-skip" id="imSkip">✕ とじる</button>
     </div>
     <div class="im-vid-w" id="imVidW">
-      <video id="imVid" src="assets/web/intro-cm.mp4" poster="assets/web/intro-cm-poster.webp" muted playsinline preload="metadata"></video>
+      <video id="imVid" src="assets/web/intro-cm.mp4" poster="assets/web/intro-cm-poster.webp" muted playsinline webkit-playsinline="true" preload="auto"></video><button type="button" class="vid-play" id="imPlayBtn" hidden>▶ 再生する</button>
       <div class="im-ui" aria-hidden="true">
         <div class="im-board">
           <div class="im-b-hd"><span style="display:inline-flex;align-items:center;gap:6px"><img src="assets/web/cocorobot-clay.webp" width="22" height="22" alt="" style="border-radius:50%;background:#fff;padding:1px">自社専用 業務ボード（一例：工務店）</span><small>御社仕様にカスタマイズ</small></div>
@@ -6251,16 +6256,17 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
   const ov=$('#introModal'),vid=$('#imVid'),vidW=$('#imVidW'),cap=$('#imCap'),prog=$('#imProg'),rep=$('#imReplay'),imSteps=$$('#imFlow .im-step');
   const CAPS=[
     [0,'予定も連絡も書類も、あちこちにバラバラ…'],
-    [3.8,'「ぜんぶ、まとめて管理できたらなぁ…」'],
-    [6.2,'ココロボちゃんにお任せ！']
+    [4.75,'「ぜんぶ、まとめて管理できたらなぁ…」'],
+    [7.75,'ココロボちゃんにお任せ！']
   ];
-  let open=false,imT=[];
-  const clearImT=()=>{imT.forEach(clearTimeout);imT=[]};
+  const playBtn=$('#imPlayBtn');
+  let open=false,imT=[],imWd=0,imLastT=-1;
+  const clearImT=()=>{imT.forEach(clearTimeout);imT=[];clearInterval(imWd);imWd=0};
   const mark=()=>{try{sessionStorage.setItem('cocoroIntro','1')}catch(e){}};
   const seen=()=>{try{return sessionStorage.getItem('cocoroIntro')==='1'}catch(e){return false}};
   const syncCap=()=>{
     if(!vid||vidW.classList.contains('ui-on'))return;
-    const t=vid.currentTime||0,d=vid.duration||10;
+    const t=vid.currentTime||0,d=vid.duration||12.5;
     prog.style.width=Math.min(100,(t/d)*100)+'%';
     let tx=CAPS[0][1];
     for(const [sec,s] of CAPS)if(t>=sec)tx=s;
@@ -6268,23 +6274,41 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
   };
   const showImUi=()=>{
     clearImT();
+    if(playBtn)playBtn.hidden=true;
     vidW.classList.add('ui-on');
     cap.textContent='あなたの会社仕様の専用ツールをつくります。';
-    imSteps.forEach(el=>el.classList.remove('on'));{const a=$('#imAllInd');if(a)a.classList.remove('show')}
+    imSteps.forEach(el=>el.classList.remove('on'));
     const allInd=$('#imAllInd');if(allInd)allInd.classList.remove('show');
     imSteps.forEach((el,i)=>imT.push(setTimeout(()=>el.classList.add('on'),500+i*1100)));
     imT.push(setTimeout(()=>{if(allInd)allInd.classList.add('show');cap.textContent='どのような業種の方でも、お気軽にご相談ください。'},4600));
     imT.push(setTimeout(()=>{if(open)closeIntro()},7400));
     rep.hidden=false;
   };
-  const closeIntro=()=>{open=false;mark();clearImT();if(vid)vid.pause();ov.classList.remove('on');setTimeout(()=>{if(!open)ov.hidden=true},380)};
+  const closeIntro=()=>{open=false;mark();clearImT();if(playBtn)playBtn.hidden=true;if(vid)vid.pause();ov.classList.remove('on');setTimeout(()=>{if(!open)ov.hidden=true},380)};
+  const onImBlocked=()=>{
+    if(!open||vidW.classList.contains('ui-on'))return;
+    if(playBtn)playBtn.hidden=false;
+    imT.push(setTimeout(()=>{if(open&&!vidW.classList.contains('ui-on')&&vid.paused)showImUi()},3200));
+  };
   const playIntro=()=>{
     if(!vid)return;
     clearImT();vidW.classList.remove('ui-on');
+    if(playBtn)playBtn.hidden=true;
     imSteps.forEach(el=>el.classList.remove('on'));
-    rep.hidden=true;vid.currentTime=0;vid.playbackRate=0.8;syncCap();
-    const p=vid.play();if(p&&p.catch)p.catch(()=>{});
+    rep.hidden=true;vid.muted=true;vid.defaultMuted=true;vid.playbackRate=1;
+    try{vid.currentTime=0}catch(e){}
+    syncCap();
+    let stallCnt=0;imLastT=-1;
+    imWd=setInterval(()=>{
+      if(!open||vidW.classList.contains('ui-on')){clearInterval(imWd);return}
+      const ct=vid.currentTime||0;
+      if(ct===imLastT){stallCnt++;if(stallCnt>=4){clearInterval(imWd);if(vid.paused)onImBlocked();else showImUi()}}
+      else{stallCnt=0;imLastT=ct}
+    },900);
+    const p=vid.play();
+    if(p&&p.catch)p.catch(onImBlocked);
   };
+  if(playBtn)playBtn.onclick=()=>{playBtn.hidden=true;clearImT();vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(showImUi)};
   const openIntro=()=>{
     if(open)return;open=true;ov.hidden=false;
     requestAnimationFrame(()=>ov.classList.add('on'));
@@ -6326,15 +6350,23 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
         steps.forEach((el,i)=>timers.push(setTimeout(()=>el.classList.add('on'),450+i*1050)));
         timers.push(setTimeout(()=>{stg.dataset.phase='cta'},6200));
       };
+      const bmPlay=$('#bmPlayBtn');
       const startBm=()=>{
         clearT();
+        if(bmPlay)bmPlay.hidden=true;
         stg.dataset.phase='vid';
         steps.forEach(el=>el.classList.remove('on'));
         cap.textContent=VCAPS[0][1];
-        vid.currentTime=0;
-        vid.play().catch(()=>{});
+        vid.muted=true;vid.defaultMuted=true;
+        try{vid.currentTime=0}catch(e){}
+        const p=vid.play();
+        if(p&&p.catch)p.catch(()=>{
+          if(bmPlay)bmPlay.hidden=false;
+          timers.push(setTimeout(()=>{if(stg.dataset.phase==='vid'&&vid.paused){if(bmPlay)bmPlay.hidden=true;showUi()}},3000));
+        });
         award('office');
       };
+      if(bmPlay)bmPlay.onclick=()=>{bmPlay.hidden=true;clearT();vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(showUi)};
       vid.addEventListener('timeupdate',syncVidCap);
       vid.addEventListener('ended',showUi);
       rep.onclick=startBm;
