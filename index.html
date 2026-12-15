@@ -1389,7 +1389,7 @@ textarea.tl-i{height:58px;padding:8px 10px;resize:none;line-height:1.5}
 [data-mode="night"] .ba-go{color:#0F242E}
 .gain{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .gain li{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:14px;background:rgba(31,94,99,.1);color:var(--teal);font-size:11.5px;font-weight:700;letter-spacing:.02em;
-  animation:rise .45s var(--ease) both;animation-delay:calc(.35s + var(--i) * 120ms)}
+  line-height:1.6}
 .gain li::before{content:"✓";font-size:11px}
 [data-mode="night"] .gain li{background:rgba(143,201,196,.14)}
 @media (max-width:760px){
@@ -2017,13 +2017,9 @@ body.street.open .hud-back{display:none}
 .tl-r{min-height:42px;border-bottom:1px solid #f0f3f3}
 .tl-who{display:flex;align-items:center;gap:6px;min-width:0}
 .tl-who b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fc-open{width:30px;height:30px;border-radius:50%;border:1.5px dashed #c0a060;display:grid;place-items:center;font-style:normal;color:#b07a00;flex:none}
-.tl-open{background:#FFFBEA}
 .tl-c{display:flex;flex-direction:column;gap:3px;padding:3px 0}
 .sbar{display:block;height:15px;border-radius:8px;font-size:9px;line-height:15px;color:#fff;text-align:center;white-space:nowrap;overflow:hidden}
 .sbar.s1{background:var(--tc,#2b7a80)}.sbar.s2{background:color-mix(in srgb,var(--tc,#2b7a80) 55%,#E0A62B)}
-.sbar.fresh{animation:rise .45s var(--ease);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #F2C14E}
-.cellbtn.sopen{min-height:17px;padding:0 4px;font-size:9px;border-radius:8px;width:100%;line-height:1}
 .tl-legend{display:flex;gap:12px;justify-content:flex-end;margin-top:6px;font-size:10px;color:#6a787d}
 .tl-legend i{display:inline-block;width:14px;height:7px;border-radius:4px;margin-right:4px;vertical-align:1px}
 .tl-legend i.s1{background:var(--tc,#2b7a80)}.tl-legend i.s2{background:color-mix(in srgb,var(--tc,#2b7a80) 55%,#E0A62B)}
@@ -2041,7 +2037,6 @@ body.street.open .hud-back{display:none}
 .cal-b.info{background:#EEF3FB;border-left-color:#5a83c4}.cal-b.info em{color:#3a62a8}
 .cal-b.new{background:#FFF8E1;border-left-color:#E0A62B}.cal-b.new em{color:#94660A}
 .cal-b.line{background:#E9F9EF;border-left-color:#06C755}.cal-b.line em{background:#06C755;color:#fff}
-.cal-b.ping{animation:ping 1.2s ease 2}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(6,199,85,.5)}100%{box-shadow:0 0 0 10px rgba(6,199,85,0)}}
 .cellbtn.cal-open{width:100%;min-height:40px;border-radius:8px;justify-self:stretch;font-size:11px}
 /* ③ カルテ */
@@ -2079,7 +2074,7 @@ body.street.open .hud-back{display:none}
 .pay-n b{display:block;font-size:12.5px}.pay-n small{font-size:10px;color:#6a787d}
 .pay-i{font-size:11px;color:#3c4a50;text-align:right}
 .pst{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:24px;border-radius:12px;font-size:10.5px;font-weight:700;padding:0 8px}
-.pst.ok{background:#DDF4E8;color:#1F7A4D}.pst.ok.fresh{animation:rise .4s var(--ease)}
+.pst.ok{background:#DDF4E8;color:#1F7A4D}
 .pst.ng{background:#FFEFD9;color:#B06A00;border:0}
 .cellbtn.pst.ng{border:1.5px dashed #E0A62B;background:#FFF7E8;color:#B06A00;min-height:24px}
 @media (max-width:760px){.tl{font-size:10.5px}.tl-who b{font-size:10.5px}.np-sticky{width:100px;font-size:11.5px}.np-lines{font-size:14.5px}}
@@ -2304,9 +2299,8 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .bd-b.s1.line em,.bd-b.s1.new em{display:inline-block;position:absolute;right:3px;top:3px;margin:0}
 .bd-b.info{background:#EEF3FB;border-left-color:#5a83c4}.bd-b.info em{color:#3a62a8}
 .bd-b.col{background:#F8EDE6;border-left-color:#C08A63}.bd-b.col em{color:#9A6238}
-.bd-b.new{background:#FFF8E1;border-left-color:#E0A62B;animation:rise .35s var(--ease)}.bd-b.new em{background:#E0A62B;color:#fff}
+.bd-b.new{background:#FFF8E1;border-left-color:#E0A62B}.bd-b.new em{background:#E0A62B;color:#fff}
 .bd-b.line{background:#E4F8EC;border-left-color:#06C755}.bd-b.line em{background:#06C755;color:#fff}
-.bd-b.ping{animation:ping 1.2s ease 3}
 .bd-b.sel{outline:2px solid var(--th,var(--tc,#2b7a80));outline-offset:-2px;box-shadow:0 6px 14px -8px rgba(0,0,0,.55)}
 .bd-b.line.sel{outline-color:#06C755}
 .bd-br{display:grid;place-items:center;font-size:9px;color:#93a0a5;background:repeating-linear-gradient(135deg,#f3f5f5 0 5px,#e9eded 5px 10px)}
@@ -2423,7 +2417,7 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .bx-opts.bx-staff{grid-template-columns:repeat(3,1fr)}
 .bx-sync{margin-top:8px;font-size:10px;line-height:1.5;text-align:right;color:var(--bx-mute,#9a948b)}
 .bx-sync::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#06C755}
-@media (prefers-reduced-motion:reduce){.bd-live i,.bd-b.ping,.st-tabs button.has-new::after{animation:none}.bd-b.ping{box-shadow:0 0 0 3px rgba(6,199,85,.5)}}
+@media (prefers-reduced-motion:reduce){.bd-live i,.st-tabs button.has-new::after{animation:none}}
 
 /* ───────── v10.31 ココロボちゃん：駒のホップ移動・足元の接地影・夜のなじみ ───────── */
 .robot .rb{transform-origin:42% 95%}
@@ -3114,6 +3108,54 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   #stPane .ba-replay{padding:6px 8px}
   #stPane .sy-skip{padding-inline:7px}
 }
+/* 担当と操作結果を同じ位置に表示。予定表では、いま追加した枠だけに短い印を付ける。 */
+.assign{padding:10px 10px 0;color:#263940}
+.assign-head,.assign-tip{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.assign-head{font-size:13px;line-height:1.5;margin-bottom:7px}
+.assign-count{flex:none;font-size:12px;font-weight:700;color:#126852;background:#e2f4ec;padding:2px 9px;border-radius:16px}
+.ba .assign .assignment{display:grid;grid-template-columns:52px 1fr 24px;align-items:center;gap:10px;width:100%;min-height:39px;padding:5px 10px;margin:5px 0;border-radius:8px;text-align:left;font-size:13px;line-height:1.45;letter-spacing:0;color:#173f49;border:1px solid #9abdbd;background:#f6fbfc}
+.assign .assignment b{font-size:12px;font-variant-numeric:tabular-nums;border-right:1px solid #aec7cb}
+.assign .assignment i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#17675f;color:white;font:700 15px/1 var(--gothic)}
+.ba .assign .assignment:hover{background:#dfefed;border-color:#26736c}
+.ba .assign .assigned,.ba .assign .assigned:hover{color:#256556;background:#f1f8f4;border-color:#d7e7df;font-weight:500}
+.assign .assigned i{background:transparent;color:#1b7054}
+.assign-tip{font-size:11px;color:#536670;min-height:28px;line-height:1.45}
+.assign-tip button{flex:none;font-size:12px;font-weight:700;min-height:28px;text-decoration:underline;text-underline-offset:3px;color:#18635e}
+.tl.schedule{border:none;background:white}
+.schedule .tl-h,.schedule .tl-r{grid-template-columns:var(--cols)}
+.schedule .tl-r{min-height:37px}
+.schedule .tl-h,.schedule .tl-c .sbar{font-size:11px}
+.schedule .tl-c .sbar{padding:4px 2px;line-height:1.35;border-radius:5px;overflow-wrap:anywhere}
+.schedule .tl-c .s2,.schedule .tl-legend i.s2{background:#856020}
+.schedule .tl-c .s3,.schedule .tl-legend i.s3{background:#316781}
+.schedule .tl-legend{gap:10px}
+#baBody .pay-r .pst{min-height:32px;height:auto;line-height:1.4;padding:5px 9px}
+#baBody .pay-r button.pst{font-size:11.5px;color:#804009;border:1px solid #d59340;background:#ffefd4}
+#baBody .pay-r button.pst:hover{background:#ffe3ad}
+#baBody .cal-b.new em{color:#84500b;top:5px}
+#baBody .cal-b.new b{padding-right:74px}
+.ba-confirm{font-size:12px;font-weight:700;line-height:1.55;color:#16604d;background:#e9f7ef;padding:6px 10px}
+@keyframes mark-change{0%,45%{box-shadow:0 0 0 1px white,0 0 0 3px #e39619}100%{box-shadow:0 0 0 0 transparent}}
+#baBody .just-changed{animation:mark-change 1.35s ease-out}
+.ba-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){
+  .assign{padding:8px 7px 0}
+  .assign-head{font-size:12.5px}
+  .assign-count{padding:2px 6px;font-size:11px}
+  .ba .assign .assignment{grid-template-columns:40px 1fr 21px;gap:7px;padding:6px 7px;min-height:44px;font-size:12px}
+  .assign .assignment b{font-size:11px}
+  .assign .assignment i{width:21px;height:21px}
+  .assign-tip{font-size:10.5px;min-height:36px}
+  .assign-tip button{min-height:36px}
+  .tl.schedule{padding:6px}
+  .schedule .tl-h,.schedule .tl-r{gap:3px}
+  .schedule .tl-who .fc{display:none}
+  .schedule .tl-c .sbar{font-size:10.5px}
+  #baBody .pay-r{grid-template-columns:minmax(0,1fr) auto;gap:3px 7px}
+  #baBody .pay-r .pst{grid-column:2;grid-row:1/3;min-height:38px}
+  #baBody .pay-r .pay-i{grid-column:1;white-space:normal;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){#baBody .just-changed{animation:none}}
 .bm-stage{position:relative;aspect-ratio:16/9;min-height:230px;background:#141E22;overflow:hidden;user-select:none}
 .bm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease}
 .bm-stage[data-phase="ui"] .bm-vid,.bm-stage[data-phase="cta"] .bm-vid{opacity:0;pointer-events:none}
@@ -3693,6 +3735,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
             <div class="ba-tog" id="baTog" role="group" aria-label="表示の切り替え"><button type="button" data-v="before">いまの表</button><button type="button" data-v="after">専用ツール<i class="tog-hint" aria-hidden="true"></i></button></div>
           </div>
           <div class="ba-body" id="baBody"></div>
+          <span class="ba-live" id="baLive" role="status" aria-atomic="true"></span>
           <div class="ba-pop" id="baPop" hidden><p>✨ 専用ツールを作ったら…？</p><button type="button">画面を見てみる →</button></div>
           <div class="ba-intro" id="baIntro" hidden>
             <div class="bi-bar" aria-hidden="true"><i class="a"><b></b></i><i class="b"><b></b></i></div>
@@ -4615,9 +4658,11 @@ const ST_NUDGE_MSG={
   post:'業種別の導入見本もあります'
 };
 function hideStreetNudge(){clearTimeout(stNudgeT);clearTimeout(stNudgeShrinkT);const n=$('#stNudge');if(!n)return;n.classList.remove('show','mini');n.hidden=true}
+// 操作中の見本に案内を重ねない。常設の業種案内と相談ボタンはそのまま使える。
+const usingWorkDemo=id=>id==='office'&&!$('[data-panel="ba"]').hidden;
 function scheduleStreetNudge(id){
   hideStreetNudge();
-  if(!ST_NUDGE_MSG[id]||scene==='street'||actionFor(id)===hpAct)return;
+  if(!ST_NUDGE_MSG[id]||scene==='street'||actionFor(id)===hpAct||usingWorkDemo(id))return;
   stNudgeT=setTimeout(()=>{
     if(!drawerOpen||current!==id||scene==='street')return;
     const n=$('#stNudge');if(!n)return;
@@ -4788,7 +4833,7 @@ $('#actReal').addEventListener('click',e=>{
 });
 const kudosShown=new Set();let kudosT=0;
 function kudos(id){
-  if(kudosShown.has(id)||current!==id)return;kudosShown.add(id);
+  if(kudosShown.has(id)||current!==id||usingWorkDemo(id))return;kudosShown.add(id);
   const a=ACT[id],k=$('#kudos');
   $('#kudosTx').textContent=a.kudos;const b=$('#kudosGo');b.textContent=a.kbtn||'相談する';b.href=a.ctaHref||CONTACT;
   clearTimeout(kudosT);kudosT=setTimeout(()=>{k.hidden=false;requestAnimationFrame(()=>k.classList.add('on'));kudosT=setTimeout(()=>{k.classList.remove('on');kudosT=setTimeout(()=>k.hidden=true,400)},9000)},reduce?0:900);
@@ -5118,28 +5163,28 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       cols:'46px 1fr 66px',head:['時間','お客さま','状態'],
       rows:[['10:00',{t:'佐藤さま',s:'カット・担当 山田'},{b:'確定',c:'ok'}],['11:00',{a:'空き枠 ＋予約',to:[{t:'鈴木さま',s:'カット（見本）'},{b:'新規',c:'new'}]}],['13:00',{t:'田中さま',s:'カラー・11時から変更'},{b:'変更済',c:'info'}],['14:00',{t:'高橋さま',s:'カット'},{b:'確定',c:'ok'}],['15:00',{a:'空き枠 ＋予約',to:[{t:'伊藤さま',s:'カット（見本）'},{b:'新規',c:'new'}]}]],
       k:d=>[['本日の予約',3+d,'件'],['空き枠',2-d,'',2-d?'warn':'good'],['書き写し',0,'回','good']],
-      done:'予約の変更も空き枠も、すぐ最新に',ind:'美容院・エステ・医院など',gain:['書き写し 2回 → 0回','予約の変更も空き枠も、すぐ最新に','空き枠がひと目で分かる'],hint:'「空き枠 ＋予約」を押すと、予約が入ります。',uchi:'予約の空き枠を、みんなが同じ画面で見られるようにしたい。'},
-    shift:{file:'シフト_12月_最新.xlsx',app:'シフト管理',memo:['山田さん 木曜 ×','火の午後 だれか入れる？','返事まち…'],
+      done:'予約の変更も空き枠も、すぐ最新に',ind:'美容院・エステ・医院など',gain:['書き写し 2回 → 0回','予約の変更も空き枠も、すぐ最新に','空き枠がひと目で分かる'],hint:'空き枠に仮予約を入れてみましょう。',uchi:'予約の空き枠を、みんなが同じ画面で見られるようにしたい。'},
+    shift:{prompt:'空き時間の担当を決める',file:'シフト_12月_最新.xlsx',app:'シフト管理',memo:['山田さん 木曜 ×','火の午後 だれか入れる？','返事まち…'],
       worry:'聞いて回って、表を何度も書き直し。',fx:['C3','？'],tabs:['11月','12月','12月_修正'],
       xl:[['曜日','午前','午後','備考'],['月','山田','佐々木',''],['火','佐々木','？','要確認'],['水','山田','山田',''],['木','','佐々木','山田×']],bad:'2-2',hl:'2-3',sel:'2-2',
       cols:'30px 1fr 1fr',head:['曜日','午前','午後'],
-      rows:[['月',{p:'山田'},{p:'佐々木'}],['火',{p:'佐々木'},{a:'未定 ＋割当',to:[{p:'中村',f:1}]}],['水',{p:'山田'},{p:'中村'}],['木',{a:'未定 ＋割当',to:[{p:'佐々木',f:1}]},{p:'佐々木'}]],
+      rows:[['月曜',{p:'山田'},{p:'佐々木'}],['火曜',{p:'佐々木'},{a:'午後を中村さんに任せる',to:[{p:'中村'}]}],['水曜',{p:'山田'},{p:'中村'}],['木曜',{a:'午前を佐々木さんに任せる',to:[{p:'佐々木'}]},{p:'佐々木'}]],
       k:d=>[['確定',6+d,'/ 8'],['未定',2-d,'枠',2-d?'warn':'good'],['重なり',0,'件','good']],
-      done:'空きと重なりがひと目でわかる',ind:'電気工事・介護・店舗スタッフなど',gain:['聞いて回る手間がなくなる','空き・重なりを自動で表示','スマホからも確認できる'],hint:'「未定 ＋割当」を押すと、担当が入ります。',uchi:'シフトの空きと重なりを、ひと目で分かるようにしたい。'},
+      done:'空きと重なりがひと目でわかる',ind:'電気工事・介護・店舗スタッフなど',gain:['聞いて回る手間がなくなる','空き・重なりを自動で表示','スマホからも確認できる'],hint:'担当を選ぶと、勤務表に反映されます。',uchi:'シフトの空きと重なりを、ひと目で分かるようにしたい。'},
     memo:{file:'顧客リスト（コピー）.xlsx',app:'お客さまカルテ',memo:['佐藤さま 前回なに話した？','ノート 3冊目のどこか','鈴木さま 好み 要確認'],
       worry:'前回のメモ、どこに書いたっけ。',fx:['C3','？'],tabs:['顧客','顧客(旧)','コピー'],
       xl:[['お名前','前回','メモ','電話'],['佐藤','10/2','ノート③参照','090-…'],['鈴木','9/18','？',''],['高橋','8/30','別ファイル','']],bad:'2-2',hl:'1-2',sel:'2-2',
       cols:'1fr auto',head:['お客さま','前回のメモ'],
       rows:[[{t:'<span class="av" style="background:#2b7a80">佐</span>佐藤さま',s:'前回 11/12'},{a:'メモをひらく',m:'肩まわり中心。次回は1か月後'}],[{t:'<span class="av" style="background:#7a5bb0">鈴</span>鈴木さま',s:'前回 11/05'},{a:'メモをひらく',m:'やさしめがお好み。午前を希望'}],[{t:'<span class="av" style="background:#d9822b">高</span>高橋さま',s:'前回 10/28'},{a:'メモをひらく',m:'お子さま連れ。短めのコース'}]],
       k:d=>[['お客さま',3,'名'],['メモを確認',d,'/ 3'],['探す時間',0,'分','good']],
-      done:'前回の記録が、名前からすぐ開く',ind:'訪問介護・工務店・営業など',gain:['ノートを探す時間 0分','名前から前回の記録が開く','スタッフ間で引き継げる'],hint:'「メモをひらく」で、前回の記録が出ます。',uchi:'お客さまごとの前回のメモを、すぐ開けるようにしたい。'},
+      done:'前回の記録が、名前からすぐ開く',ind:'訪問介護・工務店・営業など',gain:['ノートを探す時間 0分','名前から前回の記録が開く','スタッフ間で引き継げる'],hint:'名前を押すと、前回の記録が開きます。',uchi:'お客さまごとの前回のメモを、すぐ開けるようにしたい。'},
     pay:{file:'請求管理_2026.xlsx',app:'入金確認',memo:['A商店 振込まだ？','通帳と見くらべる','控え どこに置いた'],
       worry:'通帳と見くらべて、ひとつずつ確認。',fx:['C4',''],tabs:['10月','11月','12月'],
       xl:[['請求先','金額','入金','期日'],['A商店','33,000','未？','11/30'],['B工房','12,100','済','11/30'],['C事務所','55,000','','12/10']],bad:'3-2',hl:'1-2',sel:'3-2',
       cols:'1fr 78px 70px',head:['請求先','<span style="display:block;text-align:right">金額</span>','入金'],
       rows:[[{t:'A商店',s:'期日 11/30'},{r:'11月分 ご請求'},{a:'未確認',amber:1,to:[{b:'入金済',c:'new'}]}],[{t:'B工房',s:'期日 11/30'},{r:'看板制作'},{b:'入金済',c:'ok'}],[{t:'C事務所',s:'期日 12/10'},{r:'12月分 ご請求'},{a:'未確認',amber:1,to:[{b:'入金済',c:'new'}]}]],
       k:d=>[['入金済',1+d,'/ 3'],['未確認',2-d,'件',2-d?'warn':'good'],['照合',d===2?'完了':'—','',d===2?'good':'']],
-      done:'入金の状況を、一覧で確かめられる',ind:'工務店・制作・各種事業者など',gain:['通帳との見くらべは一覧で','未入金がすぐ分かる','請求と入金をまとめて管理'],hint:'「未確認」を押すと、入金済になります。',uchi:'請求と入金の状況を、一覧で確かめられるようにしたい。'}
+      done:'入金の状況を、一覧で確かめられる',ind:'工務店・制作・各種事業者など',gain:['通帳との見くらべは一覧で','未入金がすぐ分かる','請求と入金をまとめて管理'],hint:'「入金済みにする」で、未確認の件数が減ります。',uchi:'請求と入金の状況を、一覧で確かめられるようにしたい。'}
   };
   const st={rsv:null,shift:null,memo:null,pay:null};
   let cur='rsv',timer=0,OV=null,pendG=null;const inj={rsv:[],shift:[],memo:[],pay:[]};
@@ -5208,20 +5253,41 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       <div class="wb-sticky">${g.memo[1]}</div><div class="wb-sticky y">${g.memo[0]}</div>
       <div class="wb-tray"><i></i><i></i><i></i></div></div></div>`};
   /* ── AFTER ①：シフト（スタッフ×日付のタイムライン） ── */
+  // 操作の履歴と、いま押した一件の強調を分ける。再描画だけでは点灯させない。
+  const showChange=(el,message)=>{
+    if(!el)return;
+    if(!reduce){
+      el.classList.add('just-changed');
+      el.addEventListener('animationend',()=>el.classList.remove('just-changed'),{once:true});
+    }
+    $('#baLive').textContent=message;
+  };
   const afterShift=(g,done)=>{
-    const days=g.rows.map(r=>strip(typeof r[0]==='string'?r[0]:r[0].t||''));
-    const staff=[];const add=n=>{if(n&&!staff.includes(n))staff.push(n)};
-    g.rows.forEach(r=>[1,2].forEach(j=>{const c=r[j];if(c&&c.p)add(c.p);if(c&&c.a)add(c.to[0].p)}));
-    const slotN=[strip(g.head[1]),strip(g.head[2])];
-    const who=(i,j)=>{const c=g.rows[i][j];if(!c)return null;if(c.p)return {n:c.p};if(c.a)return done.includes(i+'-'+j)?{n:c.to[0].p,fresh:1}:{open:1,key:i+'-'+j,to:c.to[0].p};return null};
-    const cols=`92px repeat(${days.length},1fr)`;
-    const lbl=(i,j)=>{const c=g.rows[i][j];return c&&(c.l||(c.a&&c.to[0].l))||slotN[j-1]};
-    const bar=(j,fresh,i)=>`<span class="sbar s${j}${fresh?' fresh':''}" title="${lbl(i,j)}">${lbl(i,j)}</span>`;
-    const openRow=days.map((d,i)=>{const cells=[1,2].map(j=>{const w=who(i,j);return w&&w.open?`<button type="button" class="cellbtn sopen s${j}" data-key="${w.key}" title="${w.to}を割り当て">${g.rows[i][j].a.replace(/^未定\s*/,'')}</button>`:''}).join('');return `<div class="tl-c">${cells}</div>`}).join('');
-    return `${g.alert?`<p class="ba-alert">${g.alert}</p>`:''}<div class="tl"><div class="tl-h" style="grid-template-columns:${cols}"><span>${g.who||'スタッフ'}</span>${days.map(d=>`<span>${d}</span>`).join('')}</div>
-      ${openRow.replace(/<div class="tl-c"><\/div>/g,'').length?`<div class="tl-r tl-open" style="grid-template-columns:${cols}"><span class="tl-who"><i class="fc-open">？</i>未定の枠</span>${openRow}</div>`:''}
-      ${staff.map(n=>`<div class="tl-r" style="grid-template-columns:${cols}"><span class="tl-who">${face(n)}<b>${n}</b></span>${days.map((d,i)=>`<div class="tl-c">${[1,2].map(j=>{const w=who(i,j);return w&&w.n===n?bar(j,w.fresh,i):''}).join('')}</div>`).join('')}</div>`).join('')}
-      <div class="tl-legend"><span><i class="s1"></i>${slotN[0]}</span><span><i class="s2"></i>${slotN[1]}</span></div></div>`};
+    const days=g.rows.map(r=>r[0]);
+    const work=g.rows.flatMap(([day,...slots],i)=>slots.flatMap((task,j)=>{
+      if(!task)return [];
+      const entry=task.a?task.to[0]:task, key=i+'-'+(j+1);
+      const label=entry.l||g.head[j+1],person=entry.p;
+      return [{day,i,key,person,label,kind:j+1,action:task.a,assigned:!task.a||done.includes(key),
+        result:task.result||person+'さんを'+label+'に割り当てました'}];
+    }));
+    const staff=[...new Set(work.map(w=>w.person))],tasks=work.filter(w=>w.action);
+    const left=tasks.filter(w=>!w.assigned).length;
+    const status=left?'残り'+left+'件':'すべて反映済み';
+    const cols='minmax(60px, .95fr) repeat('+days.length+', minmax(0,1fr))';
+    return `<div class="assign">
+      <div class="assign-head"><strong>${g.prompt}</strong><span class="assign-count">${status}</span></div>
+      ${tasks.map(w=>w.assigned
+        ?`<div class="assignment assigned" data-done="${w.key}"><b>${w.day}</b><span>${w.result}</span><i aria-hidden="true">✓</i></div>`
+        :`<button type="button" class="cellbtn assignment" data-key="${w.key}"><b>${w.day}</b><span>${w.action}</span><i aria-hidden="true">＋</i></button>`).join('')}
+      <div class="assign-tip"><span>見本です。実際の連絡は送られません。</span>${done.length?'<button type="button" data-reset-shift>やり直す</button>':''}</div>
+    </div>
+    <div class="tl schedule" style="--cols:${cols}">
+      <div class="tl-h"><span>${g.who||'担当'}</span>${days.map(d=>`<span>${d}</span>`).join('')}</div>
+      ${staff.map(n=>`<div class="tl-r"><span class="tl-who">${face(n)}<b>${n}</b></span>${days.map((d,i)=>`<div class="tl-c">${work.filter(w=>w.i===i&&w.person===n&&w.assigned).map(w=>`<span class="sbar s${w.kind}" data-change="${w.key}">${w.label}</span>`).join('')}</div>`).join('')}</div>`).join('')}
+      <div class="tl-legend">${g.head.slice(1).map((h,j)=>`<span><i class="s${j+1}"></i>${h}</span>`).join('')}</div>
+    </div>`;
+  };
   /* ── AFTER ②：予約台帳（時間軸＋予約カード） ── */
   const tmin=t=>{const m=String(t).match(/(\d+):(\d+)/);return m?+m[1]*60+ +m[2]:9999};
   const wk=(()=>{const t=new Date(),mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7));return [0,1,2,3,4].map(i=>new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i))})();
@@ -5232,20 +5298,23 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     const pool=g.rows.filter(r=>!r[1].a).map(r=>r[1]);
     const items=g.rows.map((r,i)=>{const c=r[1];
       if(!today){ /* 日によって、予約と空き枠を入れかえる */
-        if(!c.a&&(i+D)%3===0){const k=`D${D}-${i}`;return done.includes(k)?{t:r[0],n:c.t,s:c.s,tag:'仮予約',cls:'new'}:{t:r[0],open:1,key:k}}
+        if(!c.a&&(i+D)%3===0){const k=`D${D}-${i}`;return done.includes(k)?{t:r[0],n:c.t,s:c.s,tag:g.reserveAction==='取り置き'?'取り置き':'仮予約',cls:'new',key:k}:{t:r[0],open:1,key:k}}
         if(c.a&&(i+D)%2===0){const o=pool[(i+D)%pool.length];return {t:r[0],n:o.t,s:o.s,tag:'確定',cls:'ok'}}
       }
-      if(c.a){const k=(today?'':`D${D}`)+i+'-1';return done.includes(k)?{t:r[0],n:c.to[0].t,s:c.to[0].s,x:c.to[0].x,tag:'仮予約',cls:'new'}:{t:r[0],open:1,key:k}}
+      if(c.a){const k=(today?'':`D${D}`)+i+'-1';return done.includes(k)?{t:r[0],n:c.to[0].t,s:c.to[0].s,x:c.to[0].x,tag:g.reserveAction==='取り置き'?'取り置き':'仮予約',cls:'new',key:k}:{t:r[0],open:1,key:k}}
       return {t:r[0],n:c.t,s:c.s,x:c.x,tag:r[2]&&r[2].b,cls:r[2]&&r[2].c}});
     const md=`${wk[D].getMonth()+1}/${wk[D].getDate()}`;
     const wkMD=wk.map(d=>`${d.getMonth()+1}/${d.getDate()}`),dOf=r=>String(r[1].s||'').split('・')[0];
-    (inj[cur]||[]).forEach(r=>{if(dOf(r)===md||today&&!wkMD.includes(dOf(r)))items.push({t:r[0],n:r[1].t,s:r[1].s,tag:'LINE予約',cls:'line',line:1})});
+    (inj[cur]||[]).forEach(r=>{if(dOf(r)===md||today&&!wkMD.includes(dOf(r)))items.push({t:r[0],n:r[1].t,s:r[1].s,tag:'LINE予約',cls:'line',incoming:r===inj[cur][0]})});
     items.sort((a,b)=>tmin(a.t)-tmin(b.t));
     const n=items.filter(x=>!x.open).length;
+    const last=items.find(it=>it.key&&it.key===done[done.length-1]&&!it.open);
+    const action=g.reserveAction==='取り置き'?'取り置きを入れる':g.reserveAction?g.reserveAction+'を仮予約する':'仮予約を入れる';
     return `${g.alert?`<p class="ba-alert">${g.alert}</p>`:''}<div class="cal"><div class="cal-days" role="group" aria-label="曜日">${wk.map((d,i)=>`<button type="button" data-day="${i}" class="${i===D?'on':''}" aria-pressed="${i===D}">${WDJ[d.getDay()]}<small>${d.getDate()}</small></button>`).join('')}</div>
       <p class="cal-n">${dayLabel(wk[D])}　予約 <b>${n}</b> 件／空き <b>${items.length-n}</b> 枠</p>
-      ${items.map(it=>`<div class="cal-r"><span class="cal-t">${it.t}</span>${it.open?`<button type="button" class="cellbtn cal-open" data-key="${it.key}">＋ 空き枠に予約を入れる</button>`
-        :`<div class="cal-b ${it.cls||''}${it.line?' ping':''}"><b>${it.n}</b><small>${it.s||''}</small>${it.x?`<small class="x">${it.x}</small>`:''}${it.tag?`<em>${it.tag}</em>`:''}</div>`}</div>`).join('')}</div>`};
+      ${last?`<p class="ba-confirm">${last.t} の${g.reserveAction==='取り置き'?'取り置きを登録しました':(g.reserveAction||'枠')+'を仮予約しました'}。</p>`:''}
+      ${items.map(it=>`<div class="cal-r"><span class="cal-t">${it.t}</span>${it.open?`<button type="button" class="cellbtn cal-open" data-key="${it.key}">＋ ${action}</button>`
+        :`<div class="cal-b ${it.cls||''}" ${it.key?`data-change="${it.key}"`:''}${it.incoming?' data-incoming':''}><b>${it.n}</b><small>${it.s||''}</small>${it.x?`<small class="x">${it.x}</small>`:''}${it.tag?`<em>${it.tag}</em>`:''}</div>`}</div>`).join('')}</div>`};
   /* ── AFTER ③：カルテ（プロフィールカード→詳細） ── */
   let openCard=-1;
   const afterMemo=(g,done)=>{
@@ -5259,11 +5328,14 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
         <p class="kt-share">スタッフ共有：次回も同じ担当で対応します</p></div>`:''}`}).join('')}</div></div>`};
   /* ── AFTER ④：請求・入金（進捗バー＋消込） ── */
   const afterPay=(g,done)=>{
-    const list=[...(inj[cur]||[]).map(r=>({n:r[0].t,s:r[0].s,item:r[1].r,ok:0,line:1})),...g.rows.map((r,i)=>{const c=r[2];return {n:r[0].t,s:r[0].s,item:r[1].r,ok:!c.a||done.includes(i+'-2'),okT:c.a?c.to[0].b:c.b,ngT:c.a,fresh:c.a&&done.includes(i+'-2'),key:c.a?i+'-2':null}})];
+    const list=[...(inj[cur]||[]).map(r=>({n:r[0].t,s:r[0].s,item:r[1].r,ok:0,line:1})),...g.rows.map((r,i)=>{const c=r[2];return {n:r[0].t,s:r[0].s,item:r[1].r,ok:!c.a||done.includes(i+'-2'),okT:c.a?c.to[0].b:c.b,ngT:c.a,key:c.a?i+'-2':null}})];
     const ok=list.filter(x=>x.ok).length,pct=Math.round(ok/list.length*100);
-    return `${g.alert?`<p class="ba-alert">${g.alert}</p>`:''}<div class="pay"><div class="pay-sum"><div><small>${g.payH||'入金の確認'}</small><b>${ok}<span> / ${list.length} 件</span></b></div><div class="pay-bar"><i style="width:${pct}%"></i></div>
+    const last=list.find(x=>x.key&&x.key===done[done.length-1]);
+    const feedback=last?`<p class="ba-confirm">${last.n}を「${last.okT}」にしました。${list.length===ok?'すべて確認できました。':'残り'+(list.length-ok)+'件です。'}</p>`:'';
+    const pending=g.alert&&!done.includes('0-2');
+    return `${pending?`<p class="ba-alert">${g.alert}</p>`:''}<div class="pay"><div class="pay-sum"><div><small>${g.payH||'入金の確認'}</small><b>${ok}<span> / ${list.length} 件</span></b></div><div class="pay-bar"><i style="width:${pct}%"></i></div>
       <p><span class="ok">● ${g.okL||'入金済'} ${ok}</span><span class="ng">● ${g.ngL||'未確認'} ${list.length-ok}</span></p></div>
-      <div class="pay-l">${list.map(x=>`<div class="pay-r${x.line?' line':''}"><span class="pay-n"><b>${x.n}</b><small>${x.s}</small></span><span class="pay-i">${x.item||''}</span>${x.ok?`<span class="pst ok${x.fresh?' fresh':''}">${x.okT||'入金済'} ✓</span>`:x.key?`<button type="button" class="cellbtn pst ng" data-key="${x.key}">${x.ngT||'未確認'}</button>`:`<span class="pst ng">未確認</span>`}</div>`).join('')}</div></div>`};
+      ${feedback}<div class="pay-l">${list.map(x=>`<div class="pay-r${x.line?' line':''}"><span class="pay-n"><b>${x.n}</b><small>${x.s}</small></span><span class="pay-i">${x.item||''}</span>${x.ok?`<span class="pst ok" ${x.key?`data-change="${x.key}"`:''}>${x.okT||'入金済'} ✓</span>`:x.key?`<button type="button" class="cellbtn pst ng" data-key="${x.key}">${x.ngT==='未確認'?'入金済みにする':x.ngT}</button>`:`<span class="pst ng">未確認</span>`}</div>`).join('')}</div></div>`};
   /* ── BEFORE D：予約サイトの管理画面＋電話メモ＋紙カルテ（二重管理） ── */
   const beforeDual=g=>{const d=g.dual;return `<div class="dual" aria-label="いまの予約とカルテの管理">
       <div class="du-win"><div class="du-bar"><i></i><i></i><i></i><b>${d.pt}</b><span class="du-fee">${d.fee}</span></div>
@@ -5273,7 +5345,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       <p class="du-red hand">${d.red}</p>
       ${d.pains?`<ul class="du-pains">${d.pains.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}</div>`};
   /* ── AFTER ⑤：予約・カルテボード（担当者×時間のマトリクス。空きはLINE予約と共有） ── */
-  const BD={ex:{},sel:null,day:0,fresh:null,note:null,ping:0,seq:0,flag:{}};
+  const BD={ex:{},sel:null,day:0,fresh:null,note:null,seq:0,flag:{}};
   const hm2=t=>{const m=String(t).match(/^(\d+):(\d+)$/);return m?+m[1]*60+ +m[2]:null};
   const mh=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
   const bdDays=[0,1,2,3,4,5,6].map(i=>new Date(today.getFullYear(),today.getMonth(),today.getDate()+i));
@@ -5303,7 +5375,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     const when=`<p class="bd-when"><span>${dayLabel(bdDays[BD.day])} ${mh(b.t)}〜${mh(b.t+b.d)}</span><span>${b.m}</span><span>${s.free?s.n:'担当 '+s.n}</span>${b.line?'<span class="g">LINEから予約</span>':b.tmp?'<span>仮予約</span>':''}</p>`;
     const dl=rows=>`<dl class="bd-dl">${rows.map(([a,v])=>`<dt>${a}</dt><dd>${v}</dd>`).join('')}</dl>`;
     if(b.line||b.tmp){const K=b.line?B.line:B.tmp;
-      return `<div class="bd-k ${b.line?'line':'new'}" id="bdK" role="region" aria-label="予約の詳細"><div class="bd-kh">${b.line?'<i class="lc" aria-hidden="true">LINE</i>':face(K.n,isPet(K.n))}<div><b>${K.n}</b><small>${K.sub}</small></div>${x}</div>
+      return `<div class="bd-k ${b.line?'line':'new'}" id="bdK" role="region" aria-label="予約の詳細">${b.tmp?`<p class="ba-confirm">${mh(b.t)} の枠に仮予約が入りました。</p>`:''}<div class="bd-kh">${b.line?'<i class="lc" aria-hidden="true">LINE</i>':face(K.n,isPet(K.n))}<div><b>${K.n}</b><small>${K.sub}</small></div>${x}</div>
         <div class="bd-kb">${when}<div class="bd-sec"><h6>${K.h}</h6>${dl(K.rows)}</div>${bdActs(B,b,null)}</div></div>`}
     return `<div class="bd-k" id="bdK" role="region" aria-label="${strip(P.n)}のカルテ"><div class="bd-kh">${face(P.n,isPet(P.n))}<div><b>${P.n}</b><small>${P.id}・${P.sub}</small></div>${x}</div>
       <div class="bd-kb">${when}
@@ -5315,7 +5387,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
           <div class="bd-sec"><h6>来店履歴<span>前回 ${vOff(-P.ago)}（${P.ago}日前）</span></h6><ol class="bd-log">${P.log.map(([n,t])=>`<li><time>${vOff(-n)}</time>${t}</li>`).join('')}</ol>${P.photo?`<p class="bd-ph" style="margin-top:6px"><img src="demos/hp/img/${P.photo}.webp" alt="" loading="lazy"><span>前回の仕上がり写真<br><small style="color:#6a787d">担当の端末ではなく、カルテに保存</small></span></p>`:''}</div></div>
         ${bdActs(B,b,P)}</div></div>`};
   const afterBoard=(g,mini)=>{
-    const B=g.board,D=BD.day,off=bdClosed(B,D),list=bdList(B,D),R=(B.close-B.open)/30,row=t=>2+(t-B.open)/30,pingOn=Date.now()<BD.ping;
+    const B=g.board,D=BD.day,off=bdClosed(B,D),list=bdList(B,D),R=(B.close-B.open)/30,row=t=>2+(t-B.open)/30;
     const head=`<span class="bd-corner">時間</span>`+B.staff.map((s,i)=>`<div class="bd-st" style="grid-column:${i+2}">${s.free?'<i class="fo" aria-hidden="true">＋</i>':face(s.n+B.unit)}<span><small>${s.r||B.unit}</small><b>${s.n}</b></span></div>`).join('');
     let cells='';
     for(let r=0;r<R;r++){const t=B.open+r*30,h=t%60!==0;
@@ -5325,9 +5397,9 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       if(b.br)return `<span class="bd-br" style="${pos}">休憩</span>`;
       const P=b.p&&bdP(B,b.p,D),nm=b.line?B.line.short:b.tmp?B.tmp.short:P.n,al0=bdAlert(P),al=al0&&span<2?'⚠':al0;
       const cls=b.line?'line':b.tmp?'new':(b.cls||'ok'),tag=b.line?(span<2?'LINE':'LINE予約'):b.tmp?(span<2?'仮':'仮予約'):b.tag;
-      return `<button type="button" class="bd-b ${cls} s${Math.min(span,3)}${BD.sel===b.id&&!mini?' sel':''}${b.line&&pingOn&&BD.fresh===b.id?' ping':''}" style="${pos}" data-bk="${b.id}" aria-expanded="${BD.sel===b.id}" aria-label="${mh(b.t)} ${B.staff[b.s].n} ${strip(nm)} ${b.m}${b.line?' LINE予約':b.tmp?' 仮予約':''}${al0?' ワクチン証明の確認あり':''}。押すとカルテがひらきます"><b>${nm}</b><small>${b.m}</small>${tag?`<em>${tag}</em>`:''}${al?`<em class="al">${al}</em>`:''}</button>`}).join('');
+      return `<button type="button" class="bd-b ${cls} s${Math.min(span,3)}${BD.sel===b.id&&!mini?' sel':''}" style="${pos}" data-bk="${b.id}" aria-expanded="${BD.sel===b.id}" aria-label="${mh(b.t)} ${B.staff[b.s].n} ${strip(nm)} ${b.m}${b.line?' LINE予約':b.tmp?' 仮予約':''}${al0?' ワクチン証明の確認あり':''}。押すとカルテがひらきます"><b>${nm}</b><small>${b.m}</small>${tag?`<em>${tag}</em>`:''}${al?`<em class="al">${al}</em>`:''}</button>`}).join('');
     let nF=0;
-    const frees=off?'':B.staff.map((s,i)=>bdGaps(B,list,i).map(([t,d])=>{nF++;return `<button type="button" class="bd-f" style="grid-column:${i+2};grid-row:${row(t)}/span ${d/30}" data-free="${i}|${t}|${d}" aria-label="${s.n} ${mh(t)} の空き枠に仮予約を入れる">＋<span>予約</span></button>`}).join('')).join('');
+    const frees=off?'':B.staff.map((s,i)=>bdGaps(B,list,i).map(([t,d])=>{nF++;return `<button type="button" class="bd-f" style="grid-column:${i+2};grid-row:${row(t)}/span ${d/30}" data-free="${i}|${t}|${d}" aria-label="${s.n} ${mh(t)} の空き枠に仮予約を入れる">＋<span>仮予約</span></button>`}).join('')).join('');
     const nB=list.filter(b=>!b.br).length,nL=list.filter(b=>b.line).length,sel=!mini&&BD.sel&&list.find(b=>b.id===BD.sel);
     return `<div class="bd" style="--n:${B.staff.length}">
       <div class="bd-days" role="group" aria-label="日付">${bdDays.map((d,i)=>{const c=bdClosed(B,i),n=(BD.ex[i]||[]).filter(b=>b.line).length;return `<button type="button" data-bday="${i}" class="${i===D?'on':''}" aria-pressed="${i===D}" aria-label="${i===0?'今日 ':''}${d.getMonth()+1}月${d.getDate()}日（${WDJ[d.getDay()]}）${c?' 定休日':''}"${c?' disabled':''}>${i===0?'今日':WDJ[d.getDay()]}<small>${c?'休':d.getDate()}</small>${n?`<i class="dot">${n}</i>`:''}</button>`}).join('')}</div>
@@ -5338,6 +5410,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       ${sel?bdKarte(B,sel):''}</div>`};
   const draw=()=>{
     const g=GG(cur),done=st[cur];
+    $('#baLive').textContent='';
     ba.classList.toggle('after',!!done);ba.classList.toggle('bdm',cur==='rsv'&&!!g.board);
     ba.dataset.type=done?cur:beforeType(g);
     $('#baFace').innerHTML=done?SMILE:WORRY;
@@ -5352,7 +5425,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     const bHTML=()=>{const t=beforeType(g);return t==='dual'?beforeDual(g):t==='xl'?beforeXL(g):t==='wb'?beforeWB(g):beforeNote(g)};
     const brd=cur==='rsv'&&g.board;
     const aHTML=(dn,mini)=>{const v=cur==='shift'?afterShift(g,dn):brd?afterBoard(g,mini):cur==='rsv'?afterRsv(g,dn):cur==='memo'?afterMemo(g,dn):afterPay(g,dn);
-      return `<div class="app app-${cur}"><div class="app-top"><b><i>C</i>${g.app}</b><span class="app-d">‹　${brd?dayLabel(bdDays[BD.day]):cur==='rsv'?dayLabel(wk[rsvDay]):dstr}　›</span></div>${v}</div>`};
+      return `<div class="app app-${cur}"><div class="app-top"><b><i>C</i>${g.app}</b><span class="app-d">${cur==='shift'?'体験用':brd?dayLabel(bdDays[BD.day]):cur==='rsv'?dayLabel(wk[rsvDay]):dstr}</span></div>${v}</div>`};
     const cmp=cmpOK()&&baView==='cmp';
     ba.classList.toggle('cmp',cmp);
     if(cmp){
@@ -5373,7 +5446,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     }
     hidePop();
     bodyEl.innerHTML=`${back}${aHTML(done)}
-      <ul class="gain">${g.gain.map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul>
+      <ul class="gain">${g.gain.map(x=>`<li>${x}</li>`).join('')}</ul>
       <div class="ba-foot"><p class="note">${g.hint}</p>${foot}</div>`;
     uchiEl.querySelector('.uchi-t').textContent=g.uchi;uchiEl.hidden=false;
   };
@@ -5541,6 +5614,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       if(bk){const id=bk.dataset.bk;keep(()=>{BD.sel=BD.sel===id?null:id},`[data-bk="${id}"]`);showK();return}
       if(bf){const [s,t,d]=bf.dataset.free.split('|').map(Number),id='T'+(++BD.seq);
         keep(()=>{(BD.ex[BD.day]=BD.ex[BD.day]||[]).push({id,s,t,d,m:d<60?B.tmp.m30:B.tmp.m,tmp:1});BD.sel=id;if(!st.rsv.includes(id))st.rsv.push(id)},`[data-bk="${id}"]`);
+        showChange($(`[data-bk="${id}"]`,bodyEl),mh(t)+' の枠に仮予約が入りました。');
         if(window.__lineRedraw)window.__lineRedraw();showK();return}
       if(bx){const a=bx.dataset.bdx,id=BD.sel;
         keep(()=>{if(a==='close')BD.sel=null;
@@ -5552,13 +5626,27 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     if(dy){rsvDay=+dy.dataset.day;const top=$('#dBody').scrollTop;draw();$('#dBody').scrollTop=top;return}
     const kc=e.target.closest('.kt-card[data-card]');
     if(kc){const i=+kc.dataset.card;openCard=openCard===i?-1:i;if(!st[cur].includes(kc.dataset.key))st[cur].push(kc.dataset.key);const top=$('#dBody').scrollTop;draw();$('#dBody').scrollTop=top;return}
+    if(e.target.closest('[data-reset-shift]')){
+      st.shift=[];draw();
+      $('.assignment',bodyEl).focus({preventScroll:true});
+      $('#baLive').textContent='見本を最初の状態に戻しました。';return;
+    }
     const c=e.target.closest('.cellbtn');
-    if(c){st[cur].push(c.dataset.key);const top=$('#dBody').scrollTop;draw();$('#dBody').scrollTop=top;
-      $$('.ar',bodyEl).forEach(tr=>tr.style.animation='none')}
+    if(c&&c.dataset.key&&st[cur]&&!st[cur].includes(c.dataset.key)){
+      const key=c.dataset.key,scroll=toolScroll(),top=scroll.scrollTop;
+      st[cur].push(key);draw();scroll.scrollTop=top;
+      const target=$(`[data-change="${key}"]`,bodyEl);
+      const message=cur==='shift'
+        ? $(`[data-done="${key}"]`,bodyEl).innerText+' '+$('.assign-count',bodyEl).textContent
+        : $('.ba-confirm',bodyEl)?.textContent;
+      showChange(target,message);
+      const next=$('.cellbtn,[data-reset-shift]',bodyEl)||target;
+      if(next){if(next===target)next.tabIndex=-1;next.focus({preventScroll:true})}
+    }
   });
   draw();
   window.__ba={
-    set(ov){stopIntro();clearTimeout(timer);pendG=null;swapBusy=false;bodyEl.classList.remove('swap');introDone={};OV=ov;openCard=-1;baView=ov?'one':'cmp';for(const k in st)st[k]=null;for(const k in inj)inj[k]=[];Object.assign(BD,{ex:{},sel:null,day:0,fresh:null,note:null,ping:0,flag:{}});{const B=bdB();if(B&&bdClosed(B,0))BD.day=1}draw()},
+    set(ov){stopIntro();clearTimeout(timer);pendG=null;swapBusy=false;bodyEl.classList.remove('swap');introDone={};OV=ov;openCard=-1;baView=ov?'one':'cmp';for(const k in st)st[k]=null;for(const k in inj)inj[k]=[];Object.assign(BD,{ex:{},sel:null,day:0,fresh:null,note:null,flag:{}});{const B=bdB();if(B&&bdClosed(B,0))BD.day=1}draw()},
     /* LINEで確定した予約を、ボードの空いている担当の列へ入れる */
     book(d){const B=bdB();if(!B)return null;
       const D=Math.min(6,(d.di|0)+1),t=hm2(d.time)??B.open,dur=B.menus[d.opt]||60,list=bdList(B,D),all=B.staff.map((_,i)=>i);
@@ -5572,9 +5660,12 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       stopIntro();introDone.rsv=1;if(!st.rsv)st.rsv=[];baView='one';draw();
       return {where,day:dayLabel(bdDays[D]),time:d.time}},
     /* ボードのタブを開いた瞬間に、届いたLINE予約を光らせて見える位置へ */
-    arrive(){const B=bdB();if(!B||!BD.fresh||cur!=='rsv')return false;
-      stopIntro();introDone.rsv=1;BD.day=BD.note?BD.note.day:BD.day;BD.ping=Date.now()+4200;if(!st.rsv)st.rsv=[];baView='one';draw();
-      const el=$('#baBody .bd-b.line.ping')||$('#baBody .bd-b.line');if(el)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return true},
+    arrive(){
+      const target=bdB()&&cur==='rsv'?$(`.bd-b[data-bk="${BD.fresh}"]`,bodyEl):$('[data-incoming],.kt-card.line,.pay-r.line',bodyEl);
+      if(!target)return;
+      showChange(target,'LINEからの予約が入りました。');
+      target.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+    },
     inject(g,row){stopIntro();introDone[g]=1;inj[g].unshift(row);if(!st[g])st[g]=[];baView='one';if(g==='rsv'){const md=String(row[1]&&row[1].s||'').split('・')[0],i=wk.findIndex(d=>`${d.getMonth()+1}/${d.getDate()}`===md);if(i>=0)rsvDay=i}draw()},
     themed:()=>!!OV,redraw:draw,showAfter(){stopIntro();introDone[cur]=1;baView='one';if(!st[cur])st[cur]=[];draw()},
     // お店の切り替えは同期的に行い、前の業種の遅延処理を残さない。
@@ -6201,10 +6292,10 @@ const S12T={
   clinic:[['患者さまメモ',{k:'ba',g:'memo'}],['HP見本',{k:'hp',m:'clinic'}],['LINE予約',{k:'line',v:'clinic'}]],
   care:[['シフト表',{k:'ba',g:'shift'}],['引き継ぎメモ',{k:'ba',g:'memo'}],['HP見本',{k:'hp',m:'care'}]],
   school:[['予約・空き枠',{k:'ba',g:'rsv'}],['月謝・入金',{k:'ba',g:'pay'}],['HP見本',{k:'hp',m:'school'}]],
-  farm:[['入金確認',{k:'ba',g:'pay'}],['LINEクーポン',{k:'line',v:'farm',open:'card'}],['HP見本',{k:'hp',m:'farm'}]],
-  build:[['シフト表',{k:'ba',g:'shift'}],['請求・見積',{k:'ba',g:'pay',link:['現場帳デモで工事の見積を試す','https://mapcocoro.github.io/genbacho-0d2a02/']}],['HP見本',{k:'hp',m:'build'}]],
+  farm:[['出荷・検品',{k:'ba',g:'pay'}],['LINEクーポン',{k:'line',v:'farm',open:'card'}],['HP見本',{k:'hp',m:'farm'}]],
+  build:[['工程表',{k:'ba',g:'shift'}],['請求・見積',{k:'ba',g:'pay',link:['現場帳デモで工事の見積を試す','https://mapcocoro.github.io/genbacho-0d2a02/']}],['HP見本',{k:'hp',m:'build'}]],
   estate:[['内見予約',{k:'ba',g:'rsv'}],['部屋・鍵の状況',{k:'ba',g:'memo'}],['HP見本',{k:'hp',m:'estate'}]],
-  office_pro:[['請求・入金',{k:'ba',g:'pay'}],['HP見本',{k:'hp',real:'office'}],['見積・QR',{k:'tool'}]]
+  office_pro:[['資料回収・確認',{k:'ba',g:'pay'}],['HP見本',{k:'hp',real:'office'}],['見積・QR',{k:'tool'}]]
 };
 const REAL_HP={salon:['https://cocoroai.github.io/pet-salon-website/','hp-salon-sp','わんにゃんパラダイス'],clinic:['https://cocoroai.github.io/clinic-website-template/','hp-clinic-sp','さくらクリニック'],office:['https://cocoroai.github.io/profession-office-template/','hp-office-sp','山田総合法務事務所']};
 function hpPane(o){
@@ -6264,7 +6355,7 @@ const IND={
         cards:[['tel','レジ横のメモ','食パン 2斤','山田さま・夕方'],['line','LINE','クロワッサン 4個','取り置きできますか？'],['nb','店頭の約束','「あとで寄るね」','常連さん']],
         ev:{t:'tiles',tone:'soft',title:'夕方の棚',tiles:[['🥐','em','残り 6'],['🥖','em','残り 2'],['食パン','gone','売り切れ']],warn:'売っちゃった…'},
         rows:[['夕方','山田さま','食パン 2斤','電話'],['16:00','LINEの方','クロワッサン 4個','LINE'],['閉店前','常連さん','バゲット 1本','店頭'],['店頭','食パン','残り 3斤','在庫']],
-        steps:['受付','確保','共有','お渡し']},app:'Boulangerie｜焼成便・取り置き',noteT:'成形台の紙',lines:['山食２便　ホイロ遅れ',{s:'11時の札',q:'外す'},'塩パン６　サトウ様17時','２袋に分ける','苺タルト　箱詰め済３'],red:'冷蔵の分はショーケース補充に回さない',sticky:['紙袋に詰めた分','棚の数に入ってない？'],
+        steps:['受付','確保','共有','お渡し']},reserveAction:'取り置き',app:'Boulangerie｜焼成便・取り置き',noteT:'成形台の紙',lines:['山食２便　ホイロ遅れ',{s:'11時の札',q:'外す'},'塩パン６　サトウ様17時','２袋に分ける','苺タルト　箱詰め済３'],red:'冷蔵の分はショーケース補充に回さない',sticky:['紙袋に詰めた分','棚の数に入ってない？'],
       worry:'取り置き分と店頭の残り数が、合わなくなりがち。',done:'取り置きも店頭の残りも、ひと目でわかる！',
       rows:[RX('9:30','B02 塩パン1便（9:35焼上）','販売可24／確保6／引渡し済4','17:00 サトウさま・確保6を3個ずつ包装',['確保済','ok']),RX('10:00','B03 苺タルト1便（10:15焼上）','販売可8／確保3／引渡し済2','15:00受取・箱詰済・冷蔵棚B',['引渡し待ち','info']),RX('11:00','B01 山食2便（焼上 未確定）','販売可0／確保0','再案内は窯出し確認後',['ホイロ延長','warn']),EX('13:00','カンパーニュ 取り置き（見本）','販売可10／確保1')],
       gain:['焼成便ごとに販売可・確保・引渡しを分ける','箱詰めを二重に引かない','便が遅れたら受取時刻を承認後に再案内'],hint:'空き枠を押すと取り置きが入ります。',uchi:'焼成便ごとの取り置きと、今売れる数を一緒に見たい。'}},
@@ -6436,15 +6527,20 @@ const IND={
         MX('J02 鈴木さま','#5a6290','前回から3日',{tags:['左足関節','階段下降'],dl:[['主訴・部位','階段下降で違和感・左足関節'],['区分','療養費対象 確認済（設定例）'],['当日の記録','電気・手技、実施者S02'],['状態','記録確定']]}),
         MX('J03 高橋さま','#d9822b','前回から14日',{tags:['腰背部','自費'],al:'経過 追記待ち',dl:[['主訴・部位','座位で張り・腰背部'],['区分','自費'],['当日の記録','手技のみ、実施者S01']]})],
       gain:['主訴・左右・部位・発生日を分けて記録','受付入力と施術者の署名欄を分ける','区分の判断は担当者が確定'],share:'区分の判断は担当者が行います',hint:'カードを押すと、施術録が開きます。',uchi:'前回どの動きで痛かったかを、受付ですぐ開けるようにしたい。'}},
-  care:{c:'#E08A4F',s:'#FCEBDD',n:'デイサービス こころ',
+  care:{c:'#A8511C',s:'#FCEBDD',n:'デイサービス こころ',
     shift:{story:{id:'care',fast:1,board:'勤務・送迎',badge:'全員に共有',
         cap:['急なお休み、代わりは誰？','紙のシフト表・電話・ホワイトボード','変更が、伝わってない…！','シフト変更、スタッフのスマホにすぐ届く。','シフトも引き継ぎもスマホで共有','本業に、もっと集中できる'],
         cards:[['doc','紙のシフト表','水曜・遅番','書き直し…'],['tel','電話','「明日、お休みします」','朝7時'],['wb','ホワイトボード','送迎 9:00','担当：？']],
         ev:{t:'tiles',title:'水曜のシフト',tiles:[['早番','','佐藤'],['遅番','gone','？'],['送迎','gone','？']],warn:'伝わってない！'},
         rows:[['早番','佐藤','8:30〜','確定'],['遅番','中村','交代','変更'],['送迎','佐々木','9:00 発','確定'],['連絡','全員のスマホへ','','共有']],
-        steps:['変更','代わり','送迎','共有']},app:'デイサービス こころ｜勤務・送迎',head:['職員','早番','遅番'],xl:[['曜日','早番','遅番','送迎'],['月','山田','佐々木','2便'],['火','佐々木','？','C02 入浴見送り'],['水','山田','山田','連勤'],['木','','佐々木','山田休み']],
-      memo:['送迎ボード：C02さま 入浴見送り','火の遅番 だれか…','玄関で娘さんにお伝え'],worry:'急なお休みで、勤務表も送迎も組み直しに。',done:'シフトも送迎の空きも、ひと目でわかる！',
-      alert:'🚐 送迎：C02さま 本日入浴見送り → 玄関でご家族にお伝えする',uchi:'勤務表と送迎の連絡を、ひとつの画面で共有したい。'},
+        steps:['変更','代わり','送迎','共有']},app:'デイサービス こころ｜勤務・送迎',
+      prompt:'水曜の遅番と送迎を決める',head:['職員','早番','遅番','送迎'],
+      xl:[['曜日','早番','遅番','送迎'],['月','山田','佐々木','中村'],['火','佐々木','佐藤','山田'],['水','佐藤','？','？'],['木','中村','佐々木','佐藤']],
+      memo:['送迎は朝9時に出発','水曜の遅番 だれか…','送迎の代わりも必要'],worry:'急なお休みで、勤務表も送迎も組み直しに。',done:'勤務と送迎の担当が、ひと目でわかる！',
+      rows:[['月曜',{p:'山田'},{p:'佐々木'},{p:'中村'}],['火曜',{p:'佐々木'},{p:'佐藤'},{p:'山田'}],
+        ['水曜',{p:'佐藤'},{a:'遅番を中村さんに任せる',to:[{p:'中村'}]},{a:'朝9時の送迎を佐々木さんに任せる',result:'佐々木さんが朝9時の送迎を担当します',to:[{p:'佐々木',l:'送迎 9時'}]}],
+        ['木曜',{p:'中村'},{p:'佐々木'},{p:'佐藤'}]],
+      gain:['急な欠勤でも空きがわかる','送迎と勤務を一緒に確認','担当の決まっていない枠を集計'],hint:'「＋」を押すと、水曜の勤務表が変わります。',uchi:'勤務表と送迎の連絡を、ひとつの画面で共有したい。'},
     memo:{app:'デイサービス こころ｜記録・連絡帳',noteT:'水分表・配膳メモ',lines:['10時 180出し　残50','午後ゼリーは別欄',{s:'お茶１杯',q:'提供量？飲んだ量？'},'昼食　主７　副10'],red:'ご飯とおかず 逆に書かない',sticky:['入浴見送り','玄関で娘さんにお伝え'],
       worry:'水分量や食事のメモ、連絡帳への書き写しが大変。',done:'日々の記録から、ご家族の連絡帳までスムーズに！',
       rows:[MX('C01 田中さま','#E08A4F','128/74 mmHg・36.4℃',{tags:['水分 260ml','主7割／副10割'],dl:[['水分実績','10:00 180−50 ＋ 14:00 150−20 ＝ 260ml'],['昼食 主／副','7割／10割'],['入浴・連絡帳','実施・下書き']]}),
@@ -6457,7 +6553,7 @@ const IND={
         cards:[['nb','出席簿','火曜 17時','欠席：ゆいさん'],['line','欠席連絡','「いつ振替できます？」','保護者さまより'],['doc','月謝袋','12月分','未確認 2名']],
         ev:{t:'list',tone:'soft',title:'今週の振替・空き枠',items:[['水曜 17時','満席'],['木曜 17時','満席'],['金曜 17時','確認中']],warn:'調整が大変…'},
         rows:[['火17時','ゆいさん','欠席','LINE'],['金17時','ゆいさん','振替','名簿'],['空き','金17時','残り 1席','空席'],['月謝','12月分','未確認 2名','確認']],
-        steps:['欠席','振替','名簿','月謝']},app:'学びの教室｜振替・空席',noteT:'出席簿',lines:['火17時 欠席　今月1回残','分数p.42は未配布',{s:'金曜は分数から',q:'小数から'},'兄と同時刻希望'],red:'仮押さえは返事まで',sticky:['同じ学年の空席でも','単元違いだと教材が合わない'],
+        steps:['欠席','振替','名簿','月謝']},reserveAction:'体験レッスン',app:'学びの教室｜振替・空席',noteT:'出席簿',lines:['火17時 欠席　今月1回残','分数p.42は未配布',{s:'金曜は分数から',q:'小数から'},'兄と同時刻希望'],red:'仮押さえは返事まで',sticky:['同じ学年の空席でも','単元違いだと教材が合わない'],
       worry:'振替できる空き枠と教材の確認、毎回やりとりが大変。',done:'空き枠・振替・月謝の確認まで、まとめて管理！',
       rows:[RX('16:00','L03 小4 面積 → 12/10 16:00','同単元・残席0・振替残1','空き待ち・兄も同時刻希望',['空き待ち','warn']),RX('17:00','L01 小5 分数 → 12/10 17:00','同単元・残席2・振替残1','教材p.42未配布 → 提示可',['振替提示可','ok']),RX('18:00','L02 小5 分数 → 12/11 17:00','単元違い（小数）・残席1','講師確認が必要',['講師確認','info']),EX('19:00','体験レッスン（見本）','小6・算数')],
       gain:['空席があっても単元違いは理由つきで表示','確定で振替残を消し込み','講師に当日の教材・宿題の変更を通知'],hint:'空き枠を押すと仮押さえが入ります。',uchi:'振替の候補を、単元と教材まで見て出せるようにしたい。'},
@@ -6470,23 +6566,26 @@ const IND={
         cards:[['tel','電話メモ','みかん 5箱','贈答用・発送'],['nb','直売ノート','店頭で 3箱','きょう販売'],['doc','送り状','4枚は記入済み','あと1枚は…？']],
         ev:{t:'tiles',title:'発送ぶん　5箱のはずが…',tiles:[['📦','em'],['📦','em'],['📦','em'],['📦','em'],['？','gone']],warn:'1箱足りない！'},
         rows:[['発送','贈答用 5箱','みかん','電話'],['店頭','本日 3箱','販売済み','直売'],['取寄','お取り寄せ 2箱','','HP'],['在庫','みかん 残り 12箱','','集計']],
-        steps:['注文','在庫','発送','店頭']},app:'こころ農園｜ロット・販路',payH:'店頭に出せるロット',okL:'販売可',ngL:'確認待ち',file:'収穫ノート_12月.xlsx',xl:[['ロット','品目','見込','メモ'],['A2','小松菜','20袋','葉折れ多し'],['B1','にんじん','？','曲がり多め'],['A3','かぶ','委託戻り3','再陳列は選別後']],
+        steps:['注文','在庫','発送','店頭']},app:'こころ農園｜ロット・販路',payH:'出荷前の検品',okL:'確認済み',ngL:'確認待ち',file:'収穫ノート_12月.xlsx',xl:[['ロット','品目','見込','メモ'],['A2','小松菜','20袋','葉折れ多し'],['B1','にんじん','？','曲がり多め'],['A3','かぶ','委託戻り3','再陳列は選別後']],
       memo:['東口棚へ８、店受取４を先に抜く','店頭分とお取り寄せ分がごちゃまぜ','予約分 確認待ち'],worry:'店頭分とお取り寄せ分、在庫と予約の確認がバラバラ。',done:'店頭もお取り寄せも、在庫と予約をひとつで管理！',
-      rows:[[{t:'A2-1208 小松菜',s:'12/8・200g袋'},{r:'選別16／委託8／取置4 → 店頭4袋'},{b:'販売可',c:'ok'}],[{t:'B1-1208 にんじん',s:'12/8・曲がり500g袋'},{r:'選別9／委託0／取置2 → 店頭7袋'},{a:'選別確認',amber:1,to:[{b:'販売可',c:'new'}]}],[{t:'A3-1207 かぶ',s:'12/7・3玉束'},{r:'委託戻り3束 → 再検品'},{a:'再検品待ち',amber:1,to:[{b:'再検品済',c:'new'}]}]],
-      gain:['収穫見込・選別後・委託・取置を分けて記録','委託戻りは再検品の行へ','公開する店頭数は選別済みの未配分だけ'],hint:'オレンジのボタンを押すと、確認済みになります。',uchi:'圃場ロットごとに、選別と販路を記録したい。'}},
+      rows:[[{t:'A2-1208 小松菜',s:'12/8・200g袋'},{r:'選別16／委託8／取置4 → 店頭4袋'},{b:'販売可',c:'ok'}],[{t:'B1-1208 にんじん',s:'12/8・曲がり500g袋'},{r:'選別9／委託0／取置2 → 店頭7袋'},{a:'選別を完了する',amber:1,to:[{b:'販売可',c:'new'}]}],[{t:'A3-1207 かぶ',s:'12/7・3玉束'},{r:'委託先から戻った3束'},{a:'再検品を完了する',amber:1,to:[{b:'再検品済',c:'new'}]}]],
+      gain:['収穫見込・選別後・委託・取置を分けて記録','委託戻りは再検品の行へ','公開する店頭数は選別済みの未配分だけ'],hint:'ボタンを押すと、残りの件数が減ります。',uchi:'圃場ロットごとに、選別と販路を記録したい。'}},
   build:{c:'#3E4A56',s:'#FFF3C4',h:'#2F2F2F',n:'ココロ工務店・リフォーム',
     shift:{story:{id:'build',fast:1,board:'工程・段取り',badge:'全員に共有',
-        cap:['明日の現場、担当だれ？','ホワイトボード・電話・見積書','ボードと電話で、話が違う…','予定も担当も、現場からスマホで確認。','現場の段取りを全員で共有','本業に、もっと集中できる'],
-        cards:[['wb','ホワイトボード','A邸：佐藤班','明日 8:00'],['tel','電話','「A邸は鈴木班で」','昨日の夕方'],['doc','見積書','A邸 内装','工程は別紙']],
-        ev:{t:'vs',tone:'soft',title:'明日 8:00　A邸',l:['ボードでは','佐藤班'],r:['電話では','鈴木班'],sym:'≠',warn:'話が違う…'},
-        rows:[['8:00','A邸 内装','鈴木班','確定'],['8:30','B邸 水まわり','佐藤班','確定'],['手配','資材','午前着','連絡済'],['見積','A邸 内装','工程つき','書類']],
-        steps:['予定','担当','手配','共有']},app:'ココロ工務店｜工程表（K01 A邸）',who:'班',head:['班','工程','連絡・手配'],file:'工程_ホワイトボード.xlsx',
+        cap:['明日は雨。洗浄を延期したら？','電話とホワイトボードで予定変更','誰にどこまで伝えたっけ？','新しい候補日と担当を工程表に。','施主への連絡も忘れずに','本業に、もっと集中できる'],
+        cards:[['wb','ホワイトボード','8日 高圧洗浄','雨予報'],['tel','電話','「9日なら空いてます」','洗浄班'],['doc','メモ','施主に連絡','車の移動も確認']],
+        ev:{t:'vs',tone:'soft',title:'A邸の高圧洗浄',l:['工程表','12/8'],r:['電話では','12/9'],sym:'≠',warn:'予定が違う…'},
+        rows:[['12/8','施主へ再連絡','職長','予定'],['12/9','高圧洗浄','洗浄班','仮予定'],['12/10','下塗り','塗装班','乾燥後'],['12/15','足場解体','足場班','仮予定']],
+        steps:['予定','担当','手配','共有']},app:'ココロ工務店｜A邸の工程表',who:'班',head:['班','工程','連絡・手配'],file:'工程_ホワイトボード.xlsx',
       xl:[['工程','A邸','B邸','メモ'],['足場','済','',''],['洗浄','×','','雨'],['下塗り','鉛筆に戻す','？',''],['解体','','','写真OK後']],
       memo:['玄関前は朝だけ車移動　施主返事まだ','足場解体は完了写真OKが出てから','洗浄ずれたら全部動く'],
       worry:'雨で1日ずれると、職人の手配もお客さま連絡も大慌て。',done:'工程の変更と職人手配を、ひと画面でまとめて調整！',
-      alert:'☔ 12/8 雨予報：高圧洗浄 → 12/9 候補（現場責任者の判断待ち）。下塗り・足場解体・施主の車移動にも波及します。',
-      rows:[['12/7',{p:'足場班',l:'K01 足場・完了'},{p:'職長',l:'施主へ車移動依頼'}],['12/8',{p:'洗浄班',l:'高圧洗浄 → 順延候補'},{a:'未定 ＋連絡',to:[{p:'職長',l:'施主へ再連絡'}]}],['12/9',{a:'未定 ＋手配',to:[{p:'洗浄班',l:'高圧洗浄（候補日）'}]},{p:'職長',l:'車移動 再確認'}],['12/10',{p:'塗装班',l:'下塗り（乾燥確認後）'},{a:'未定 ＋手配',to:[{p:'足場班',l:'解体 12/15へ再手配'}]}]],
-      gain:['後続工程・協力業者・施主連絡を差分で表示','雨天情報は「要判断」として確定前に止める','施主には車移動が必要な日だけLINEで案内'],hint:'点線のボタンを押すと、手配が入ります。',uchi:'雨で一日ずれたときの波及を、工程表で一度に見たい。'},
+      prompt:'雨で延期。A邸の予定を組み直す',
+      rows:[['12/8',{p:'洗浄班',l:'雨で延期'},{a:'施主への再連絡を職長に任せる',result:'職長の予定に「施主へ再連絡」を追加しました',to:[{p:'職長',l:'施主へ再連絡'}]}],
+        ['12/9',{a:'高圧洗浄を洗浄班の仮予定に入れる',result:'洗浄班に高圧洗浄の仮予定を入れました',to:[{p:'洗浄班',l:'高圧洗浄（仮）'}]},{p:'職長',l:'車移動を確認'}],
+        ['12/10',{p:'塗装班',l:'乾燥後に下塗り'},null],
+        ['12/15',{a:'足場班に解体の仮予定を入れる',result:'足場班に解体の仮予定を入れました',to:[{p:'足場班',l:'足場解体（仮）'}]},null]],
+      gain:['作業と連絡を同じ表で確認','仮予定と確定を区別','担当ごとの予定を共有'],hint:'「＋」で担当ごとの予定を追加できます。',uchi:'雨で一日ずれたときの波及を、工程表で一度に見たい。'},
     pay:{app:'ココロ工務店｜請求・出来高',payH:'請求・入金の確認',file:'工事請求_2026.xlsx',
       xl:[['現場','内容','入金','期日'],['K01 A邸','外壁塗装 着手分','未？','11/30'],['K02 B邸','内装工事','済','11/30'],['K03 C邸','浴室入替','','12/10']],
       rows:[Y('K01 A邸さま','11/30','外壁塗装・着手分',0),Y('K02 B邸さま','11/30','内装工事',1),Y('K03 C邸さま','12/10','浴室の入れかえ',0)]}},
@@ -6496,7 +6595,7 @@ const IND={
         cards:[['web','物件サイト','203号室','空室のまま'],['doc','FAX控え','203号室','さっき申込あり'],['tel','内見予約','14:00 ご案内','確認待ち']],
         ev:{t:'vs',title:'203号室（14:00 内見）',l:['サイトでは','空室'],r:['FAXでは','申込済み'],sym:'≠',warn:'行き違い…！'},
         rows:[['203号室','申込あり','審査中','最新'],['305号室','15:30 内見','空室・OK','予約'],['101号室','清掃済み','案内OK','空室'],['105号室','工事中','木曜完了','予定']],
-        steps:['空室','申込','内見','共有']},before:'xl',app:'ココロ不動産｜内見予約',file:'物件台帳.xlsx',xl:[['部屋','状態','鍵','メモ'],['203','空室','？','清掃終わるまで案内止め'],['105','工事中','工事用鍵貸出','戻り木曜夕方'],['302','申込あり','管理店','二番手に審査中と連絡']],
+        steps:['空室','申込','内見','共有']},before:'xl',reserveAction:'内見',app:'ココロ不動産｜内見予約',file:'物件台帳.xlsx',xl:[['部屋','状態','鍵','メモ'],['203','空室','？','清掃終わるまで案内止め'],['105','工事中','工事用鍵貸出','戻り木曜夕方'],['302','申込あり','管理店','二番手に審査中と連絡']],
       memo:['FAX控え：302申込あり','鍵ノート：105 戻り木曜','203 清掃12/10'],worry:'申込状況や清掃完了を確認してからじゃないと案内できない。',done:'空室・申込・清掃状況と内見枠が、ひと目でわかる！',
       rows:[RX('10:00','M302 内見（佐藤さま）','空室・清掃完了・鍵 管理店','担当確認制・一番手 審査中',['担当確認','info']),RX('11:30','M203 内見希望（伊藤さま）','退去済・清掃12/10予定','清掃完了まで内見停止 → 12/10以降を提示',['内見停止','warn']),EX('13:00','内見枠（見本）','M302・空室'),RX('15:00','M105 内見希望（田中さま）','クロス張替中・鍵 工事会社','12/10 鍵返却予定 → 返却後に再提示',['鍵返却待ち','warn'])],
       gain:['退去・原状回復・鍵所在・内見可否を別々に管理','工事完了の連絡だけでは公開しない','申込順位を一覧で確認'],hint:'空き枠を押すと内見が入ります。',uchi:'鍵の所在と内見の可否を、部屋ごとにすぐ確認したい。'},
@@ -6516,8 +6615,8 @@ const IND={
       xl:[['顧問先','資料','状態','メモ'],['T01','通帳','10月分なし','9月末残からつながらない'],['T02','棚卸表','単価欄空欄','担当へ返す'],['T03','公文書','待ち','別列']],
       memo:['e-Tax送信済、受信通知も確認','社保の公文書待ちは別列','不足書類の連絡わすれ注意'],worry:'どの顧問先から何の書類が足りないか、確認が大変。',done:'未回収の資料も申告の進捗も、ひと目でわかる！',
       alert:'⚠ T01：回収予定 12/7 を過ぎています（通帳10月分・末日残高が未確認）',
-      rows:[[{t:'T01 税務（10月決算）',s:'回収予定 12/7・試算表 保留'},{r:'通帳10月・末日残高 未確認'},{a:'未回収',amber:1,to:[{b:'回収済',c:'new'}]}],[{t:'T02 税務（9月期）',s:'申告書承認済'},{r:'電子申告の受信通知'},{a:'受信通知 確認待ち',amber:1,to:[{b:'受信通知 確認済',c:'new'}]}],[{t:'T03 労務（11月入社）',s:'資格取得届 到達確認済・公文書待ち'},{r:'入社書類一式'},{b:'確認済',c:'ok'}]],
-      gain:['資料ごとに未受領・不足・確認済を設定','税務は試算表→申告書→電子申告→受信通知','労務は提出→到達→審査→公文書を別に追う'],hint:'オレンジのボタンを押すと、確認済みになります。',uchi:'顧問先ごとの資料回収と締切を、一枚で追いかけたい。'}}
+      rows:[[{t:'T01 税務（10月決算）',s:'回収予定 12/7'},{r:'10月分の通帳・末日の残高'},{a:'回収済みにする',amber:1,to:[{b:'回収済',c:'new'}]}],[{t:'T02 税務（9月期）',s:'申告書承認済'},{r:'電子申告の受信通知'},{a:'受信通知を確認する',amber:1,to:[{b:'受信通知 確認済',c:'new'}]}],[{t:'T03 労務（11月入社）',s:'資格取得届 到達確認済・公文書待ち'},{r:'入社書類一式'},{b:'確認済',c:'ok'}]],
+      gain:['資料ごとに未受領・不足・確認済を設定','税務は試算表→申告書→電子申告→受信通知','労務は提出→到達→審査→公文書を別に追う'],hint:'ボタンを押すと、残りの件数が減ります。',uchi:'顧問先ごとの資料回収と締切を、一枚で追いかけたい。'}}
 };
 /* LINEの店名・色を業種に合わせる（サロン系の着せ替えを流用する業種） */
 const LINE_NAME={hair:'Hair Atelier COCORO',esthetic:'Salon de Luxe COCORO',pet:'ペットサロン もふもふ',cafe:'Bistro & Cafe COCORO'};
@@ -6584,7 +6683,10 @@ function mountTab(i){
     window.__ba.openGenre(o.g);
     /* LINE予約が届いていたら、ボードを開いた瞬間にその予約を光らせる */
     const tb=$(`#stTabs button[data-st="${i}"]`);
-    if(tb&&tb.classList.contains('has-new')){tb.classList.remove('has-new');delete tb.dataset.new;setTimeout(()=>{if(streetKey===key&&stTab===i&&window.__ba)window.__ba.arrive()},reduce?40:340)}
+    if(tb&&tb.classList.contains('has-new')){
+      tb.classList.remove('has-new');delete tb.dataset.new;
+      requestAnimationFrame(()=>{if(drawerOpen&&streetKey===key&&stTab===i&&tb.isConnected)window.__ba.arrive()});
+    }
   }
   if(o.k==='tool')borrow('tool',$('.spot[data-spot="office"] [data-panel="tool"]'),pane);
   if(o.k==='hp'){
@@ -6631,10 +6733,11 @@ addEventListener('linebooked',e=>{
     :g==='pay'?[{t:nm,s:`${d.date} 受け取り`},{r:d.sum},bd]
     :[d.date,{t:`ご予約 ${d.time}`,s:d.sum},bd];
   window.__ba.inject(g,row);
+  $(`#stTabs button[data-st="${ti}"]`).classList.add('has-new');
   const pane=$('#stPane');if(!pane||$('.st-sync',pane))return;
   pane.insertAdjacentHTML('afterbegin',`<div class="st-sync"><p>✨ LINEの予約が、お店の管理画面（${tabs[ti][0]}）に自動反映されました！</p><button type="button" data-goba="${ti}">管理画面で確認する →</button></div>`);
 });
-$('#stCard').addEventListener('click',e=>{const b=e.target.closest('[data-goba]');if(b){const brd=(IND[streetKey][S12T[streetKey][+b.dataset.goba][1].g]||{}).board;mountTab(+b.dataset.goba);if(brd)return;setTimeout(()=>{window.__ba.showAfter();const l=$('#baBody .cal-b.line,#baBody .line');if(l)l.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})},360)}});
+$('#stCard').addEventListener('click',e=>{const b=e.target.closest('[data-goba]');if(b)mountTab(+b.dataset.goba)});
 
 function openShopCard(key){
   const s=S12[key];
