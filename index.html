@@ -7,10 +7,10 @@
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=3">
 <link rel="icon" href="images/favicon.ico?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-<meta name="description" content="小さな会社とお店の、やさしいIT屋さん。ホームページ制作・専用業務ツール・LINEミニアプリ・AI研修まで、ちょうどいい大きさで全国に伴走します。">
+<meta name="description" content="小さな会社とお店の、やさしいIT屋さん。ホームページ制作・専用業務ツール・LINEミニアプリ・ITやAIの講演・研修まで、ちょうどいい大きさで全国に伴走します。">
 <link rel="canonical" href="https://cocoroai.co.jp/">
 <meta property="og:title" content="ココロＡＩ合同会社｜小さな会社の、やさしいＩＴ屋さん。">
-<meta property="og:description" content="12業種の体験ができる「ココロの島」。ホームページ制作・専用業務ツール・LINEミニアプリ・AI研修まで、全国オンラインで伴走します。">
+<meta property="og:description" content="12業種の体験ができる「ココロの島」。ホームページ制作・専用業務ツール・LINEミニアプリ・ITやAIの講演・研修まで、全国オンラインで伴走します。">
 <meta property="og:url" content="https://cocoroai.co.jp/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ココロＡＩ合同会社">
@@ -499,18 +499,50 @@ table.est{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixe
 .hp .sk.s{width:60%}
 .hp-ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
 .hp-ctl .seg{margin:0;width:150px}
-/* ⑥ 講演会・AI研修 */
+/* ② HP制作と⑥講演の案内 */
+.offer-title{display:block;font:800 clamp(17px,2vw,21px)/1.55 var(--mincho);letter-spacing:.025em;margin-bottom:8px}
+.offer-title span{display:inline-block}
+@media(max-width:420px){
+  [data-spot="office"] > .tabs{padding-inline:8px;gap:4px;justify-content:space-between}
+  [data-spot="office"] > .tabs button{flex:1 0 auto;padding-inline:4px;letter-spacing:0}
+}
+@media(max-width:345px){
+  [data-spot="office"] > .tabs{display:grid;grid-template-columns:1fr 1fr}
+  #hpPick .hp-pk{grid-template-columns:80px 1fr}
+  #hpPick .hp-pk img{width:80px;height:50px}
+}
+#hpWork{scroll-margin-top:60px}
+.hp-try{margin:16px 0 8px;font-size:13px;font-weight:700}
+.lecturer{margin:12px 0 18px;padding-left:12px;border-left:3px solid var(--teal);font-size:13px;line-height:1.8}
+.lecturer b{display:block;font-size:14px}
+.lecture-label{font-size:14px;letter-spacing:.04em;margin-bottom:4px}
+#svc > button[data-u]{position:relative;padding-right:22px}
+#svc > button[data-u]::after{content:"";position:absolute;right:7px;top:20px;width:6px;height:6px;border:solid var(--teal);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#svc > button[data-u][aria-pressed=true]::after{transform:rotate(225deg)}
+#svc > button[data-u] span{font-size:13px}
+#svc .individual{display:flex;padding:12px 22px 12px 2px;font-size:13px;font-weight:700;color:var(--teal);justify-content:center}
+#svc .individual::after{top:17px}
+#lecUchi{scroll-margin-block:12px}
+#lecUchi .uchi-k{font-size:12px;letter-spacing:.06em;color:var(--teal)}
+#lecUchi .row{flex-wrap:wrap;gap:10px}
+#dAct.specific .act-cta{white-space:nowrap;letter-spacing:.02em}
+@media(max-width:380px){
+  .lec .offer-title{font-size:clamp(15px,4.3vw,16px);letter-spacing:0}
+  #dAct.specific{gap:6px;padding-inline:10px}
+  #dAct.specific a{padding-inline:7px;font-size:11.5px;letter-spacing:0}
+}
+
 .lec{display:grid;grid-template-columns:1fr 112px;gap:6px;align-items:center;margin-bottom:10px}
 .lec img{width:112px;height:112px}
-.lec p{font:600 15px/1.85 var(--mincho);letter-spacing:.04em}
+.lec p{font-size:13.5px;line-height:1.75}
 .svc{display:grid;border-top:1px solid var(--ink)}
-.svc button{display:grid;grid-template-columns:26px 1fr;gap:2px 8px;text-align:left;padding:13px 6px 12px 2px;border-bottom:1px solid var(--rule);transition:background .25s}
-.svc button i{font:800 13px/1.6 var(--mincho);font-style:normal;color:var(--accent)}
-.svc button b{font:800 15.5px/1.5 var(--mincho);letter-spacing:.06em}
-.svc button span{grid-column:2;font-size:12.5px;line-height:1.7;color:var(--ink2)}
-.svc button:hover{background:var(--paper2)}
-.svc button[aria-pressed="true"]{background:var(--paper2);box-shadow:inset 3px 0 0 var(--accent)}
-.svc button[aria-pressed="true"] i{padding-left:6px}
+.svc > button{display:grid;grid-template-columns:26px 1fr;gap:2px 8px;text-align:left;padding:13px 6px 12px 2px;border-bottom:1px solid var(--rule);transition:background .25s}
+.svc > button i{font:800 13px/1.6 var(--mincho);font-style:normal;color:var(--accent)}
+.svc > button b{font:800 15.5px/1.5 var(--mincho);letter-spacing:.06em}
+.svc > button span{grid-column:2;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.svc > button:hover{background:var(--paper2)}
+.svc > button[aria-pressed="true"]{background:var(--paper2);box-shadow:inset 3px 0 0 var(--accent)}
+.svc > button[aria-pressed="true"] i{padding-left:6px}
 .acts{list-style:none;margin-top:16px;font-size:12px;line-height:1.9;color:var(--ink2)}
 .acts li{padding-left:12px;position:relative}
 .acts li::before{content:"";position:absolute;left:0;top:.9em;width:6px;height:1px;background:currentColor}
@@ -2452,15 +2484,16 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .sy-stage[data-bg="estate"]{--b1:#EDF4FC;--b2:#C9DCF2;--fl:#6E86B5;--fl2:#2C3E63;--ps:30cqw 30cqw;--po:.28;--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%235D7FB5' stroke-width='1.3'%3E%3Cpath d='M6 8h28v24H6zM6 20h12M20 8v8M22 32v-8M26 20h8'/%3E%3Cpath d='M20 16a4 4 0 0 1-4 4M22 24a4 4 0 0 1 4-4'/%3E%3C/g%3E%3C/svg%3E")}
 .sy-stage[data-bg="office_pro"]{--b1:#F5F1EA;--b2:#E3DACB;--fl:#BDAF99;--fl2:#8F826E;--po:1;--ps:auto;--pt:repeating-linear-gradient(90deg,rgba(30,58,95,.15) 0 .3cqw,transparent .3cqw 5cqw)}
 /* 島トップ：初回10秒紹介ミニシアター */
-.im-ov{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px;background:rgba(15,32,42,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+.im-ov{grid-template-rows:minmax(0,1fr);position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px;background:rgba(15,32,42,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .im-ov.on{opacity:1;pointer-events:auto}
 .im-ov[hidden]{display:none}
 .im-card{position:relative;width:min(560px,100%);border-radius:20px;padding:14px 16px 16px;background:linear-gradient(180deg,#FFFDF9 0%,#F5EFE2 100%);color:#1E2B30;
-  border:1.5px solid rgba(42,122,126,.28);box-shadow:0 24px 56px -16px rgba(15,32,42,.52);text-align:center;overflow:hidden;
+  border:1.5px solid rgba(42,122,126,.28);box-shadow:0 24px 56px -16px rgba(15,32,42,.52);text-align:center;max-height:100%;overflow-y:auto;
   transform:translateY(14px) scale(.97);transition:transform .4s var(--ease)}
 .im-ov.on .im-card{transform:none}
 [data-mode="night"] .im-card{background:linear-gradient(180deg,#152C37 0%,#0F222B 100%);color:#F4EFE3;border-color:rgba(240,181,90,.42)}
+.im-services{font-size:clamp(11px,3.2vw,13px);font-weight:700;line-height:1.5;margin-bottom:10px;color:var(--ink)}
 .im-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .im-brand{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--gothic);color:var(--teal);letter-spacing:.05em}
 [data-mode="night"] .im-brand{color:#9EE0DA}
@@ -2480,13 +2513,29 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .im-robo.magic .im-spark{opacity:1;animation:imSpark 1.1s ease-out forwards}
 @keyframes imBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(-2deg)}}
 @keyframes imSpark{0%{transform:scale(.4);opacity:.95}60%{transform:scale(1.35);opacity:.75}100%{transform:scale(1.65);opacity:0}}
-.im-ui{position:absolute;inset:0;background:linear-gradient(145deg,#F7FAF9 0%,#EAF1F0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 16px 56px;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:5}
-.im-all-ind{width:100%;max-width:520px;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .55s ease,transform .55s var(--ease)}
-.im-all-ind.show{opacity:1;transform:translateY(0)}
-.im-all-ind p{margin:0;font-size:11.5px;font-weight:700;color:#2A7A7E;letter-spacing:.03em;background:rgba(42,122,126,.09);padding:6px 12px;border-radius:999px;display:inline-block}
+.im-ui{position:absolute;inset:0;background:linear-gradient(145deg,#F7FAF9 0%,#EAF1F0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 10px 40px;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:5}
+.im-outro{position:absolute;inset:0;z-index:8;background:linear-gradient(150deg,#fffcf5,#e3f4f1);color:#17494e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2vw,15px);opacity:0;visibility:hidden;pointer-events:none}
+.im-outro.show{opacity:1;visibility:visible;transition:opacity .38s}
+.im-outro strong{font:800 clamp(14px,4.3vw,23px)/1.35 var(--mincho)}
+.im-outro p{font-weight:700;font-size:clamp(12px,3.6vw,16px)}
+.im-offers{display:flex;width:96%;justify-content:center}
+.im-offers span{flex:1;font-size:clamp(11px,3.1vw,14px);font-weight:700;line-height:1.5}
+.im-offers img{display:block;margin:0 auto 3px;width:clamp(46px,16vw,104px);height:clamp(46px,16vw,104px);object-fit:contain}
+@media(max-width:520px){
+ .im-vid-w{min-height:224px}
+ .im-vid-w video{position:absolute;inset:0;object-fit:contain}
+ .im-offers{width:100%;display:grid;grid-template-columns:36% 32% 32%}
+ .im-offers span{letter-spacing:-.025em;white-space:nowrap}
+ .im-offers img{width:clamp(58px,18vw,92px);height:clamp(58px,18vw,92px)}
+ .im-b-hd small{display:none}
+ .im-board .im-b-hd{font-size:11px;padding:4px 8px}
+ .im-board .im-step{padding:3px 1px;transform:none}
+ .im-board .im-step i{display:none}
+ .im-board .im-step b{margin-bottom:0}
+}
 .im-vid-w.ui-on .im-ui{opacity:1;pointer-events:auto}
 .im-vid-w.ui-on .im-robo{opacity:0}
-.im-vid-w.ui-on .im-vcap{background:linear-gradient(180deg,transparent 0%,rgba(24,38,44,.88) 100%)}
+.im-vid-w.ui-on .im-vcap{padding:6px 8px;background:#245659}
 .im-board{width:100%;max-width:520px;border-radius:12px;background:#fff;border:1px solid rgba(30,43,48,.14);box-shadow:0 16px 34px -18px rgba(15,35,45,.32);overflow:hidden}
 .im-b-hd{background:#D46D5E;color:#fff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.03em}
 .im-b-hd small{font-size:10.5px;opacity:.92;font-weight:600}
@@ -2500,8 +2549,7 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .im-step.on em{background:#2E8B57;color:#fff}
 @media (max-width:520px){.im-robo{right:5%;bottom:15%;width:24%}.im-flow{grid-template-columns:repeat(2,1fr);gap:6px;padding:8px}.im-step{padding:6px 5px}.im-step b{font-size:11px}}
 .im-vprog i{display:block;height:100%;width:0;background:#F0B55A;transition:width .18s linear}
-.im-vrep{position:absolute;right:10px;top:10px;z-index:8;padding:5px 10px;border-radius:999px;background:rgba(20,34,42,.72);color:#fff;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.28);cursor:pointer}
-.im-vrep[hidden]{display:none}
+.im-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
 .vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(15,36,46,.86);color:#fff;font:700 13.5px/1 var(--gothic);letter-spacing:.06em;box-shadow:0 10px 26px rgba(0,0,0,.38);cursor:pointer;backdrop-filter:blur(6px)}
 .vid-play[hidden]{display:none}
 .im-foot{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -3095,7 +3143,7 @@ body.street .hud-intro,body.open .hud-intro{display:none}
     <button class="pin" data-go="books" style="left:26%;top:47%" aria-label="3 自社アプリ・著書を見る"><i>3</i><b>自社アプリ・著書</b></button>
     <button class="pin" data-go="post" style="left:62%;top:50%" aria-label="4 お知らせ・メルマガを見る"><i>4</i><b>お知らせ・メルマガ</b></button>
     <button class="pin key" data-go="info" style="left:41%;top:68%" aria-label="5 会社案内・ご相談を見る"><i>5</i><b>会社案内・ご相談</b></button>
-    <button class="pin" data-go="quiz" style="left:75%;top:57%" aria-label="6 講演・AI研修・学習を見る"><i>6</i><b>講演・AI研修・学習</b></button>
+    <button class="pin" data-go="quiz" style="left:75%;top:57%" aria-label="6 講演・研修・学習を見る"><i>6</i><b>講演・研修・学習</b></button>
 
     <div class="life" aria-hidden="true">
       <i class="glint" style="left:14%;top:30%"></i><i class="glint" style="left:86%;top:24%;--d:-2s"></i>
@@ -3150,7 +3198,7 @@ body.street .hud-intro,body.open .hud-intro{display:none}
       <button type="button" class="m-card m-one" data-go="books"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><b>自社アプリ・著書</b><i aria-hidden="true">→</i></button>
       <button type="button" class="m-card m-one" data-go="post"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>お知らせ・メルマガ</b><i aria-hidden="true">→</i></button>
       <button type="button" class="m-card m-one" data-go="info"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>会社案内・ご相談</b><i aria-hidden="true">→</i></button>
-      <button type="button" class="m-card m-one" data-go="quiz"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>講演・AI研修・学習</b><i aria-hidden="true">→</i></button>
+      <button type="button" class="m-card m-one" data-go="quiz"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>講演・研修・学習</b><i aria-hidden="true">→</i></button>
     </div>
     <p class="m-foot"><a href="company/" target="_blank" rel="noopener">会社サイトへ ↗</a><a href="https://cocoroai-contact.super-night-76d8.workers.dev" target="_blank" rel="noopener">無料相談フォーム</a></p>
   </section>
@@ -3209,11 +3257,11 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   </ol>
   <ol class="jump jump-is">
     <li><button type="button" data-go="bistro"><span>1</span>業種別の導入見本（12業種）→</button></li>
-    <li><button type="button" data-go="office"><span>2</span>業務管理ツール・小道具</button></li>
+    <li><button type="button" data-go="office"><span>2</span>業務ツール・HP制作</button></li>
     <li><button type="button" data-go="books"><span>3</span>アプリ・書籍（星枕・栞灯）</button></li>
     <li><button type="button" data-go="post"><span>4</span>お知らせ・メルマガ</button></li>
-    <li><button type="button" data-go="info"><span>5</span>ホームページ制作・会社概要</button></li>
-    <li><button type="button" data-go="quiz"><span>6</span>講演会・AI研修・学習/資格アプリ</button></li>
+    <li><button type="button" data-go="info"><span>5</span>会社案内・ご相談</button></li>
+    <li><button type="button" data-go="quiz"><span>6</span>講演・研修・学習／資格アプリ</button></li>
   </ol>
 </nav>
 
@@ -3412,14 +3460,9 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
         </div>
       </div>
       <div class="panel" data-panel="hp" hidden>
-        <p class="lead" id="hpLead">業種をえらぶと、ヒアリングから完成までの流れを体験できます。<br>完成イメージも、その場でご覧いただけます。</p>
-        <div class="st-promo" style="margin:0 0 12px">
-          <div class="st-promo-t">
-            <b>12業種のHP見本をまとめて見比べる</b>
-            <span>美容室・カフェ・パン屋・整骨院・工務店など、12業種のHP見本をご用意しています。</span>
-          </div>
-          <button type="button" class="st-promo-btn" data-go="bistro">業種別の見本を見る →</button>
-        </div>
+        <h3 class="offer-title">この島のように、<span>あなたらしいホームページを。</span></h3>
+        <p class="lead" id="hpLead">伝えたいことが、まだまとまっていなくても大丈夫。お話を伺いながら、文章づくりからデザイン、公開後の更新方法まで一緒に考えます。</p>
+        <p class="hp-try">業種を選んで、ヒアリングから完成までを体験</p>
         <div class="hp-pick" id="hpPick" role="group" aria-label="業種">
           <button type="button" class="hp-pk" data-k="clinic" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/hp-samples/hp-clinic-pc.webp" width="112" height="70" alt=""><span><small>クリニック</small><b>さくらクリニック</b></span></button>
           <button type="button" class="hp-pk" data-k="salon" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/hp-samples/hp-salon-pc.webp" width="112" height="70" alt=""><span><small>ペットサロン</small><b>わんにゃんパラダイス</b></span></button>
@@ -3783,7 +3826,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
           <dt>代表</dt><dd>宮崎 なつき</dd>
           <dt>設立</dt><dd>2025年2月</dd>
           <dt>拠点</dt><dd>本店：東京都中央区銀座1丁目12番4号 N&amp;E BLD.6F<br>対応エリア：関東を中心に、全国オンライン対応</dd>
-          <dt>事業</dt><dd>業務ツール・アプリ開発／ホームページ制作／LINE公式・ミニアプリ／AI研修・セミナー</dd>
+          <dt>事業</dt><dd>業務ツール・アプリ開発／ホームページ制作／LINE公式・ミニアプリ／IT・AIの講演・研修</dd>
         </dl>
         <ol class="flow" aria-label="ご依頼の流れ">
           <li><b>1</b>ご相談<br>（無料）</li><li><b>2</b>ヒアリング</li><li><b>3</b>お見積もり<br>ご契約</li><li><b>4</b>制作・公開<br>サポート</li>
@@ -3833,23 +3876,31 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
     <!-- ⑥ 学びの時計台 -->
     <section class="spot" data-spot="quiz" hidden>
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" data-tab="lec" aria-selected="true">講演会・AI研修</button>
+        <button type="button" role="tab" data-tab="lec" aria-selected="true">IT・AIの講演・研修</button>
         <button type="button" role="tab" data-tab="q" aria-selected="false">学習・資格アプリ体験</button>
       </div>
       <div class="panel" data-panel="lec">
         <div class="lec">
-          <p>明日の仕事ですぐ使える、<br>実践的なAI研修・講演。</p>
-          <img src="assets/web/28-ai-hands-on-560.webp" width="112" height="112" alt="ココロボちゃんと一緒にパソコンでAIを試す二人" loading="lazy">
+          <div>
+            <h3 class="offer-title">パソコンが苦手な方も、<span>一緒に学べる講演を。</span></h3>
+            <p>自治体・商工会の講演から企業研修まで、参加者の身近な疑問を取り上げ、一つずつ実演します。</p>
+          </div>
+          <img src="assets/web/28-ai-hands-on-560.webp" width="112" height="112" alt="" loading="lazy">
         </div>
-        <div class="svc" id="svc" role="group" aria-label="ご相談の内容">
-          <button type="button" aria-pressed="false" data-u="自治体・商工会・企業向けに、AIの実演セミナーや講演をお願いしたい。"><i>一</i><b>実演セミナー・講演</b><span>自治体・商工会・企業さま向け。専門用語を使わず、その日から使える状態を目指して実演中心でお話しします。</span></button>
-          <button type="button" aria-pressed="false" data-u="社員・スタッフ向けに、実務で使えるAI研修をお願いしたい。"><i>二</i><b>企業・チーム向けAI研修</b><span>日々の業務テーマに合わせ、実際に手を動かしながらAIの使い方を身につける実践研修を行います。</span></button>
-          <button type="button" aria-pressed="false" data-u="創業や業務改善に向けて、AIやITの活用を相談したい。"><i>三</i><b>創業・IT活用の個別相談</b><span>起業スクール講師・創業支援センター専門アドバイザーの経験を活かし、AIやIT活用の最初の一歩を一緒に整理します。</span></button>
+        <p class="lecturer"><b>講師　宮崎 なつき（代表）</b>保育士約10年、営業職ほか約15年を経てIT起業。現場での経験を交え、専門用語を身近な言葉に置き換えてお話しします。</p>
+        <h4 class="lecture-label">講演・研修のテーマ例</h4>
+        <p class="note">テーマを選ぶと、主催者向けの相談文が表示されます。</p>
+        <div class="svc" id="svc" role="group" aria-label="講演・研修と個別相談">
+          <button type="button" aria-pressed="false" data-u="ITに不慣れな方を対象に、パソコンの持参なしで参加できる「仕事に役立つパソコン入門」の講演をお願いしたいです。"><i>一</i><b>仕事に役立つパソコン入門</b><span>「保存した資料はどこ？」「スマホの写真をパソコンで使うには？」に、画面を見ながらお答えします。パソコンの持参は不要です。</span></button>
+          <button type="button" aria-pressed="false" data-u="創業予定の方やお店の方向けに、ホームページやSNSでの発信と、身近なAI活用を学べる講演を相談したいです。"><i>二</i><b>小さなお店の集客と情報発信</b><span>ホームページとSNSに何を載せる？　お店の紹介や予約の案内を例に、AIと一緒に文章を整えるところまでお見せします。</span></button>
+          <button type="button" aria-pressed="false" data-u="社員やスタッフ向けに、メールや会議メモを題材にした生成AIの実演・研修をお願いしたいです。"><i>三</i><b>メールと会議メモで学ぶ生成AI</b><span>企業・チーム向けの実践研修。メールの下書きや会議メモの整理を通して、AIへの頼み方と、回答を確かめるコツを学びます。</span></button>
+          <button type="button" class="individual" aria-pressed="false" data-u="創業や業務改善に向けて、ITやAIの活用を個別に相談したいです。">創業・IT活用の個別相談をご希望の方へ</button>
         </div>
         <div class="uchi" id="lecUchi" hidden>
-          <p class="uchi-k">うちなら？</p>
-          <p class="uchi-t"></p>
+          <p class="uchi-k">相談文の例</p>
+          <p class="uchi-t" aria-live="polite"></p>
           <div class="row"><button type="button" class="txt" data-copy>ひとことをコピー</button><a class="btn" href="https://cocoroai-contact.super-night-76d8.workers.dev" target="_blank" rel="noopener">無料で相談する</a></div>
+          <p class="note">コピーした文は、相談フォームに貼り付けてお使いください。</p>
         </div>
         <ul class="acts" aria-label="これまでの活動">
           <li>品川区立武蔵小山創業支援センター 専門アドバイザー</li>
@@ -3911,21 +3962,29 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
       <span class="im-brand"><img src="assets/web/cocorobot-clay.webp" width="22" height="22" alt="">ココロＡＩ合同会社</span>
       <button type="button" class="im-skip" id="imSkip">✕ とじる</button>
     </div>
+    <p class="im-services">ホームページ制作・業務管理・ITとAIの講演</p>
     <div class="im-vid-w" id="imVidW">
       <video id="imVid" src="assets/web/intro-cm.mp4" poster="assets/web/intro-cm-poster.webp" muted playsinline webkit-playsinline="true" preload="auto"></video><button type="button" class="vid-play" id="imPlayBtn" hidden>▶ 再生する</button>
       <div class="im-ui" aria-hidden="true">
         <div class="im-board">
-          <div class="im-b-hd"><span style="display:inline-flex;align-items:center;gap:6px"><img src="assets/web/cocorobot-clay.webp" width="22" height="22" alt="" style="border-radius:50%;background:#fff;padding:1px">自社専用 業務ボード（一例：工務店）</span><small>御社仕様にカスタマイズ</small></div>
+          <div class="im-b-hd"><span style="display:inline-flex;align-items:center;gap:6px"><img src="assets/web/cocorobot-clay.webp" width="22" height="22" alt="" style="border-radius:50%;background:#fff;padding:1px">工務店の業務ボード例</span><small>御社仕様にカスタマイズ</small></div>
           <div class="im-flow" id="imFlow">
             <div class="im-step"><i>STEP 1</i><b>現場・工程<br>ひと目で共有</b><em>スマホOK ✓</em></div>
-            <div class="im-step"><i>STEP 2</i><b>職人・担当<br>手配もれゼロ</b><em>確定済 ✓</em></div>
+            <div class="im-step"><i>STEP 2</i><b>職人・担当<br>手配状況を確認</b><em>確定済 ✓</em></div>
             <div class="im-step"><i>STEP 3</i><b>写真・メモ<br>案件ごとに保存</b><em>自動整理 ✓</em></div>
             <div class="im-step"><i>STEP 4</i><b>見積・請求<br>そのまま連動</b><em>準備OK ✓</em></div>
           </div>
         </div>
-        <div class="im-all-ind" id="imAllInd"><p>飲食・美容室・整骨院・介護・教室・不動産・士業など、どんな業種でも対応します</p></div>
       </div>
-      <button type="button" class="im-vrep" id="imReplay" hidden>↻ もういちど見る</button>
+      <div class="im-outro" id="imOutro" aria-hidden="true">
+        <strong>あなたの会社に、ちょうどいいITを。</strong>
+        <div class="im-offers">
+          <span><img loading="lazy" src="assets/web/17-show-website-tablet-560.webp" alt="">ホームページ制作</span>
+          <span><img loading="lazy" src="assets/web/21-review-existing-systems-560.webp" alt="">業務管理ツール</span>
+          <span><img loading="lazy" src="assets/web/28-ai-hands-on-560.webp" alt="">IT・AIの講演</span>
+        </div>
+        <p>ココロＡＩにお任せください。</p>
+      </div>
       <div class="im-vcap"><span id="imCap">予定も連絡も書類も、あちこちにバラバラ…</span></div>
       <div class="im-vprog" aria-hidden="true"><i id="imProg"></i></div>
     </div>
@@ -3934,7 +3993,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
         <button type="button" class="im-btn1" id="imGoSt">業種別の導入見本を見る →</button>
         <a class="im-btn-sub" href="https://cocoroai-contact.super-night-76d8.workers.dev" target="_blank" rel="noopener">困りごとを相談する ↗</a>
       </div>
-      <button type="button" class="im-link" id="imClose">島を自由に見て回る</button>
+      <div class="im-links"><button type="button" class="im-link" id="imClose">島を自由に見て回る</button><button type="button" class="im-link" id="imReplay" hidden>↻ もういちど見る</button></div>
     </div>
   </div>
 </div>
@@ -4071,7 +4130,7 @@ const SPOTS={
   books:{no:3,pin:[26,47],stand:[33.6,61.4],title:'自社アプリ・著書',sub:'読書・くらし・学習'},
   post:{no:4,pin:[62,50],stand:[53.6,59.4],title:'お知らせ・メルマガ',sub:'最新情報・無料配信'},
   info:{no:5,pin:[41,68],stand:[51.8,81.2],title:'会社案内・ご相談',sub:'インフォメーション'},
-  quiz:{no:6,pin:[75,57],stand:[70.4,76],title:'講演・AI研修・学習',sub:'セミナー・資格アプリ'}
+  quiz:{no:6,pin:[75,57],stand:[70.4,76],title:'講演・研修・学習',sub:'IT・AIの講演と研修、資格アプリ'}
 };
 const HUB=[51,54];
 let scene='island',streetKey=null;
@@ -4244,7 +4303,7 @@ function walk(path,token){
     requestAnimationFrame(step);
   });
 }
-async function go(id){
+async function go(id,hpFirst=false){
   if(!SPOTS[id]||id==='street')return;
   if(scene==='street')await exitStreet(true);
   if(current===id&&drawerOpen)return;
@@ -4253,7 +4312,7 @@ async function go(id){
   if(id==='bistro'){
     $$('.pin').forEach(p=>p.classList.remove('on'));
     current=null;
-    enterStreet();
+    enterStreet(hpFirst);
     return;
   }
   $$('.pin').forEach(p=>p.classList.toggle('on',p.dataset.go===id));
@@ -4278,6 +4337,7 @@ function showDrawer(id){
   $('#dTitle').textContent=s.title;
   const seal=$('#seal');seal.classList.remove('stamp');seal.classList.toggle('show',got.has(id));
   $('#dBody').scrollTop=0;
+  if(isMobile())drawer.scrollTop=0;
   drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');
   body.classList.add('open');drawerOpen=true;
   setTimeout(()=>$('#dTitle').focus({preventScroll:true}),80);
@@ -4291,13 +4351,12 @@ const ST_NUDGE_MSG={
   office:'12業種の専用ボードがあるよ！',
   info:'12業種のHP見本も並べてるよ！',
   books:'12業種のストーリーも見られるよ！',
-  post:'業種別の導入見本もあります',
-  quiz:'業種別の導入見本もあります'
+  post:'業種別の導入見本もあります'
 };
 function hideStreetNudge(){clearTimeout(stNudgeT);clearTimeout(stNudgeShrinkT);const n=$('#stNudge');if(!n)return;n.classList.remove('show','mini');n.hidden=true}
 function scheduleStreetNudge(id){
   hideStreetNudge();
-  if(!ST_NUDGE_MSG[id]||scene==='street')return;
+  if(!ST_NUDGE_MSG[id]||scene==='street'||actionFor(id)===hpAct)return;
   stNudgeT=setTimeout(()=>{
     if(!drawerOpen||current!==id||scene==='street')return;
     const n=$('#stNudge');if(!n)return;
@@ -4345,6 +4404,11 @@ $$('.spot').forEach(sec=>{
     tabs.forEach(o=>o.setAttribute('aria-selected',o===t));
     $$('.panel',sec).forEach(p=>p.hidden=p.dataset.panel!==t.dataset.tab);
     $('#dBody').scrollTop=0;fitPhones();
+    if(sec.dataset.spot==='office'||sec.dataset.spot==='quiz'){
+      if(isMobile())drawer.scrollTop=0;
+      setAct(sec.dataset.spot);
+      if(sec.dataset.spot==='office')scheduleStreetNudge('office');
+    }
   }));
 });
 /* 図書室：星枕 / 栞灯 のサブ切替 & 時計台へのジャンプ */
@@ -4369,10 +4433,17 @@ const ACT={
   books:{real:'読書・物語アプリ ↓',cta:'アプリづくりを無料相談',kudos:'こんなアプリも、ココロＡＩでつくっています。'},
   post:{real:'メルマガの見本を見る',tab:'mail',to:'.spot[data-spot="post"] [data-panel="mail"]',altReal:'お知らせ一覧を見る',altTab:'news',altTo:'#newsList',cta:'メルマガに無料登録',ctaHref:'https://forms.gle/UHa9Uf4ezKq27iVg9',kudos:'毎朝のメルマガ、メールアドレスだけで登録できます。',kbtn:'登録する'},
   info:{real:'よくある質問を見る',tab:'ask',to:'.spot[data-spot="info"] [data-panel="ask"]',cta:'無料相談フォームへ',kudos:'小さなご相談から、お気軽にどうぞ。'},
-  quiz:{real:'学習・資格アプリ一覧 ↓',cta:'講演会・AI研修を無料相談',kudos:'学習・資格アプリも、講演会・研修も、お気軽にご相談ください。'}
+  quiz:{real:'学習・資格アプリ一覧 ↓',cta:'講演・研修を無料相談',kudos:'学習・資格アプリも、講演会・研修も、お気軽にご相談ください。'}
 };
+const hpAct={real:'12業種のHP見本',fn:()=>go('bistro',true),cta:'HP制作を相談する'};
+const lectureAct={real:'講演テーマを見る',to:'#svc',cta:'講演・研修を相談する'};
+function actionFor(id){
+  if(id==='office'&&!$('[data-panel="hp"]').hidden)return hpAct;
+  if(id==='quiz'&&!$('[data-panel="lec"]').hidden)return lectureAct;
+  return ACT[id];
+}
 function syncAct(){
-  const r=$('#actReal'),id=r.dataset.spot,a=ACT[id];
+  const r=$('#actReal'),id=r.dataset.spot,a=actionFor(id);
   if(!a){r.hidden=true;return}
   if(a.fn||a.href){r.hidden=false;return}
   if(a.altTab){
@@ -4396,7 +4467,9 @@ function syncAct(){
   r.hidden=visible||atBottom;
 }
 function setAct(id){
-  const a=ACT[id],r=$('#actReal'),c=$('#actCta');
+  const a=actionFor(id),r=$('#actReal'),c=$('#actCta');
+  $('#dAct').classList.toggle('specific',a===hpAct||a===lectureAct);
+  r.dataset.actTab='';r.dataset.actTo='';
   r.textContent=a.real;r.dataset.spot=id;r.hidden=false;
   if(a.href){r.href=a.href;r.target='_blank';r.rel='noopener'}else{r.href='#';r.removeAttribute('target')}
   c.innerHTML=a.cta.replace(/^(.*?)(無料相談|無料登録)$/,'<span class="act-l">$1</span>$2')+' →';c.href=a.ctaHref||CONTACT;
@@ -4406,8 +4479,10 @@ function setAct(id){
 $('#dBody').addEventListener('scroll',syncAct,{passive:true});
 document.addEventListener('click',e=>{if(e.target.closest('[role="tab"]'))requestAnimationFrame(syncAct)});
 $('#actReal').addEventListener('click',e=>{
-  const id=e.currentTarget.dataset.spot;if(ACT[id].fn){e.preventDefault();ACT[id].fn();return}if(ACT[id].href)return;
-  e.preventDefault();const a=ACT[id];
+  const id=e.currentTarget.dataset.spot,a=actionFor(id);
+  if(a.href)return;
+  e.preventDefault();
+  if(a.fn){a.fn();return}
   const tab=e.currentTarget.dataset.actTab||a.tab;
   const to=e.currentTarget.dataset.actTo||a.to;
   if(tab){const t=$(`.spot[data-spot="${id}"] [data-tab="${tab}"]`);if(t&&t.getAttribute('aria-selected')!=='true')t.click()}
@@ -5411,7 +5486,7 @@ $('#kb').addEventListener('click',e=>{if(e.target.closest('a'))award('books')});
   if($('#mlDate'))$('#mlDate').textContent=`${f(d0)}(${WDJ[d0.getDay()]})`;
 })();
 
-/* ───────── ⑤ HPをつくる：ヒアリング → 本物のHPをその場で表示 ───────── */
+/* ───────── ② HPをつくる：ヒアリング → 本物のHPをその場で表示 ───────── */
 (()=>{
   const K={
     clinic:{url:'https://cocoroai.github.io/clinic-website-template/',name:'さくらクリニック',
@@ -5471,7 +5546,11 @@ $('#kb').addEventListener('click',e=>{if(e.target.closest('a'))award('books')});
     steps(4);
     $('#hpUrl').textContent=k.url.replace('https://','');$('#hpReal').href=k.url;
     done.hidden=false;showDev();award('office');kudos('office');
-    setTimeout(()=>{const db=$('#dBody'),c=$('#hpDone');if(c)db.scrollTo({top:db.scrollTop+c.getBoundingClientRect().top-db.getBoundingClientRect().top-64,behavior:reduce?'auto':'smooth'})},120);
+    setTimeout(()=>{
+      if(tk!==token||!drawerOpen||current!=='office'||!done.offsetParent)return;
+      const db=isMobile()?drawer:$('#dBody');
+      db.scrollTo({top:db.scrollTop+done.getBoundingClientRect().top-db.getBoundingClientRect().top-64,behavior:reduce?'auto':'smooth'});
+    },120);
   };
   $$('#hpPick .hp-pk').forEach(b=>b.onclick=()=>{
     $$('#hpPick .hp-pk').forEach(o=>o.setAttribute('aria-pressed',o===b));
@@ -5497,12 +5576,17 @@ $('#kb').addEventListener('click',e=>{if(e.target.closest('a'))award('books')});
   }
 })();
 
-/* ───────── ⑥ 講演会・AI研修 ───────── */
+/* ───────── ⑥ IT・AIの講演・研修 ───────── */
 (()=>{
-  const u=$('#lecUchi');
-  $$('#svc button').forEach(b=>b.onclick=()=>{
-    $$('#svc button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-    u.querySelector('.uchi-t').textContent=b.dataset.u;u.hidden=true;void u.offsetWidth;u.hidden=false;
+  const u=$('#lecUchi'),choices=$$('#svc > button[data-u]');
+  choices.forEach(b=>b.onclick=()=>{
+    const wasOpen=b.getAttribute('aria-pressed')==='true';
+    if(wasOpen){b.setAttribute('aria-pressed','false');u.hidden=true;return}
+    b.after(u);
+    $('#lecUchi .uchi-k').textContent=b.classList.contains('individual')?'個別相談の文例':'主催者向けの相談文';
+    choices.forEach(o=>o.setAttribute('aria-pressed',o===b));
+    u.querySelector('.uchi-t').textContent=b.dataset.u;u.hidden=false;
+    u.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
     award('quiz');
   });
 })();
@@ -5768,8 +5852,9 @@ function setScene(sc){
 }
 let sceneBusy=false;
 const zoomed=(f,r)=>{const a=area(false),cx=a.l+a.w/2,cy=a.t+a.h/2,k=f.k*r;return {k,x:cx-(cx-f.x)/f.k*k,y:cy-(cy-f.y)/f.k*k}};
-async function enterStreet(){
-  if(scene==='street'||sceneBusy)return;sceneBusy=true;
+let streetHpFirst=false;
+async function enterStreet(hpFirst=false){
+  if(scene==='street'||sceneBusy)return;sceneBusy=true;streetHpFirst=hpFirst;
   walkToken++;robot.classList.remove('walking');if(drawerOpen)hideDrawer();current=null;streetKey=null;
   world.classList.add('scene-out');await sleep(420);
   setScene('street');pos=px(ST_HUB);pose(0,0);placeRobot();limits();
@@ -6230,7 +6315,8 @@ function openShopCard(key){
   ACT.street={real:'他の業種をえらぶ',fn:()=>closeDrawer(),cta:(key==='esthetic'?s.name:s.short)+'向けの無料相談へ',kudos:''};
   current='street';showDrawer('street');
   if(window.__ba){const ov={};for(const g of ['rsv','shift','memo','pay'])if(IND[key][g])ov[g]={...IND[key][g],ind:s.name};window.__ba.set(Object.keys(ov).length?ov:null)}
-  mountTab(0);
+  const first=streetHpFirst?S12T[key].findIndex(t=>t[1].k==='hp'):0;
+  mountTab(Math.max(0,first));
 }
 async function goShop(key){
   if(!S12[key]||scene!=='street')return;
@@ -6272,17 +6358,24 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
     for(const [sec,s] of CAPS)if(t>=sec)tx=s;
     if(cap.textContent!==tx)cap.textContent=tx;
   };
+  const outro=$('#imOutro');
+  function resetOutro(){
+    outro.classList.remove('show');outro.setAttribute('aria-hidden','true');
+    rep.hidden=true;
+  }
   const showImUi=()=>{
     clearImT();
     if(playBtn)playBtn.hidden=true;
     vidW.classList.add('ui-on');
-    cap.textContent='あなたの会社仕様の専用ツールをつくります。';
+    cap.textContent='現場に合わせた専用ツールを。';
     imSteps.forEach(el=>el.classList.remove('on'));
-    const allInd=$('#imAllInd');if(allInd)allInd.classList.remove('show');
-    imSteps.forEach((el,i)=>imT.push(setTimeout(()=>el.classList.add('on'),500+i*1100)));
-    imT.push(setTimeout(()=>{if(allInd)allInd.classList.add('show');cap.textContent='どのような業種の方でも、お気軽にご相談ください。'},4600));
+    resetOutro();
+    imSteps.forEach((el,i)=>imT.push(setTimeout(()=>el.classList.add('on'),250+i*800)));
+    imT.push(setTimeout(()=>{
+      outro.classList.add('show');outro.setAttribute('aria-hidden','false');
+      rep.hidden=false;
+    },4000));
     imT.push(setTimeout(()=>{if(open)closeIntro()},7400));
-    rep.hidden=false;
   };
   const closeIntro=()=>{open=false;mark();clearImT();if(playBtn)playBtn.hidden=true;if(vid)vid.pause();ov.classList.remove('on');setTimeout(()=>{if(!open)ov.hidden=true},380)};
   const onImBlocked=()=>{
@@ -6295,7 +6388,7 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
     clearImT();vidW.classList.remove('ui-on');
     if(playBtn)playBtn.hidden=true;
     imSteps.forEach(el=>el.classList.remove('on'));
-    rep.hidden=true;vid.muted=true;vid.defaultMuted=true;vid.playbackRate=1;
+    resetOutro();vid.muted=true;vid.defaultMuted=true;vid.playbackRate=1;
     try{vid.currentTime=0}catch(e){}
     syncCap();
     let stallCnt=0;imLastT=-1;
