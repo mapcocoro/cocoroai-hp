@@ -3113,12 +3113,53 @@ body.street .hud-intro,body.open .hud-intro{display:none}
 .assign-head,.assign-tip{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .assign-head{font-size:13px;line-height:1.5;margin-bottom:7px}
 .assign-count{flex:none;font-size:12px;font-weight:700;color:#126852;background:#e2f4ec;padding:2px 9px;border-radius:16px}
-.ba .assign .assignment{display:grid;grid-template-columns:52px 1fr 24px;align-items:center;gap:10px;width:100%;min-height:39px;padding:5px 10px;margin:5px 0;border-radius:8px;text-align:left;font-size:13px;line-height:1.45;letter-spacing:0;color:#173f49;border:1px solid #9abdbd;background:#f6fbfc}
-.assign .assignment b{font-size:12px;font-variant-numeric:tabular-nums;border-right:1px solid #aec7cb}
-.assign .assignment i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#17675f;color:white;font:700 15px/1 var(--gothic)}
-.ba .assign .assignment:hover{background:#dfefed;border-color:#26736c}
-.ba .assign .assigned,.ba .assign .assigned:hover{color:#256556;background:#f1f8f4;border-color:#d7e7df;font-weight:500}
-.assign .assigned i{background:transparent;color:#1b7054}
+.planner{font-size:13px;line-height:1.5;letter-spacing:0}
+.planner button{font:inherit;letter-spacing:0;font-weight:700}
+.planner .plan-row,.planner .plan-editor button,.planner .roster button{border-radius:8px;min-height:42px;color:#173f49;background:white;border:1px solid #a1bbbc;padding:5px}
+.planner .plan-row{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;margin:5px 0;padding:6px 10px;text-align:left}
+#baBody .planner button.cellbtn.plan-row,#baBody .planner button.cellbtn.vacant{min-height:44px;font-size:13px;justify-self:stretch}
+#baBody .planner button.cellbtn.plan-row{background:#f5faf9;border-color:#a1bdb9;color:#173f49;padding-inline:10px}
+.planner .plan-row b{font-size:12px;color:#12675d}
+.planner .plan-row.assigned{background:#eff8f4;border-color:#c9e1d7}
+.plan-row.assigned span{margin-right:auto;font-weight:500}
+.plan-row.assigned strong:before{content:'✓ ';color:#157665}
+.planner .assign-tip button{font-size:12px}
+.planner .roster{display:grid;grid-template-columns:40px repeat(var(--duties),minmax(0,1fr));align-items:center;gap:5px;text-align:center;font-weight:bold}
+.roster small,.plan-group small{display:block;font-size:11px;font-weight:500}
+.planner .roster .filled{background:#edf5f4;border-color:transparent}
+#stPane .ba .planner .roster .vacant,.ba .planner .roster .vacant{color:#84450d;background:#fff4d7;border:1px dashed #b27530;font-size:13px}
+.plan-editor{scroll-margin-block:100px 80px;background:#f3f8f7;border:1px solid #b4d1ca;border-radius:10px;padding:10px}
+.plan-editor strong{font-size:14px}
+.plan-group,.plan-actions{display:flex;align-items:stretch;gap:5px;margin-top:8px}
+.plan-group b{flex:none;width:46px;align-self:center}
+.plan-group button{flex:1;line-height:1.4}
+.plan-editor p{font-size:12px;color:#4a5c63;margin:8px 0}
+.plan-actions{justify-content:flex-end}
+.plan-editor .plan-actions button{padding:5px 16px}
+.planner .plan-editor button[aria-pressed=true],.planner button[data-plan-save]{color:white;background:#12665d;border-color:#12665d}
+.plan-editor [aria-pressed=true]:before{content:'✓ '}
+.planner .plan-editor button:disabled{background:#e5ebeb;border-color:transparent;color:#576665;cursor:default}
+.planner button:not(:disabled):hover{border-color:#237d76;box-shadow:inset 0 0 0 1px #237d76}
+.schedule .tl-c .needs-date{background:#fff0cf;color:#8b4106;border:1px dashed #ae6422}
+@media(max-width:760px){
+  .planner,.planner .plan-row,.planner .roster button,.planner .plan-editor button{font-size:12px}
+  .planner .roster{gap:4px;grid-template-columns:32px repeat(var(--duties),minmax(0,1fr))}
+  .planner .roster small{font-size:10px}
+  .schedule .sbar,.roster button{scroll-margin-block:66px}
+  .planner .plan-row,.planner .roster button,.planner .plan-editor button{min-height:44px;padding:5px 3px}
+  .planner .plan-row{padding-inline:7px;gap:4px;flex-wrap:wrap}
+  .plan-row.assigned span{order:3;width:100%}
+  .plan-editor{padding:8px}
+  .plan-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .plan-group b{grid-column:1/-1}
+  .plan-group[aria-label="日付"]{display:flex;align-items:center}
+  .plan-group[aria-label="日付"] b{width:30px}
+  .plan-group [data-date][aria-pressed=true]:before{content:none}
+  .plan-group [data-date] small{display:block;margin:0}
+  .plan-group button:nth-child(2n):last-child{grid-column:1/-1}
+  .plan-group small{display:inline;margin-left:4px;font-size:10px}
+  .plan-editor .plan-actions button{flex:1;padding-inline:4px}
+}
 .assign-tip{font-size:11px;color:#536670;min-height:28px;line-height:1.45}
 .assign-tip button{flex:none;font-size:12px;font-weight:700;min-height:28px;text-decoration:underline;text-underline-offset:3px;color:#18635e}
 .tl.schedule{border:none;background:white}
@@ -3142,9 +3183,6 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   .assign{padding:8px 7px 0}
   .assign-head{font-size:12.5px}
   .assign-count{padding:2px 6px;font-size:11px}
-  .ba .assign .assignment{grid-template-columns:40px 1fr 21px;gap:7px;padding:6px 7px;min-height:44px;font-size:12px}
-  .assign .assignment b{font-size:11px}
-  .assign .assignment i{width:21px;height:21px}
   .assign-tip{font-size:10.5px;min-height:36px}
   .assign-tip button{min-height:36px}
   .tl.schedule{padding:6px}
@@ -5164,13 +5202,12 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       rows:[['10:00',{t:'佐藤さま',s:'カット・担当 山田'},{b:'確定',c:'ok'}],['11:00',{a:'空き枠 ＋予約',to:[{t:'鈴木さま',s:'カット（見本）'},{b:'新規',c:'new'}]}],['13:00',{t:'田中さま',s:'カラー・11時から変更'},{b:'変更済',c:'info'}],['14:00',{t:'高橋さま',s:'カット'},{b:'確定',c:'ok'}],['15:00',{a:'空き枠 ＋予約',to:[{t:'伊藤さま',s:'カット（見本）'},{b:'新規',c:'new'}]}]],
       k:d=>[['本日の予約',3+d,'件'],['空き枠',2-d,'',2-d?'warn':'good'],['書き写し',0,'回','good']],
       done:'予約の変更も空き枠も、すぐ最新に',ind:'美容院・エステ・医院など',gain:['書き写し 2回 → 0回','予約の変更も空き枠も、すぐ最新に','空き枠がひと目で分かる'],hint:'空き枠に仮予約を入れてみましょう。',uchi:'予約の空き枠を、みんなが同じ画面で見られるようにしたい。'},
-    shift:{prompt:'空き時間の担当を決める',file:'シフト_12月_最新.xlsx',app:'シフト管理',memo:['山田さん 木曜 ×','火の午後 だれか入れる？','返事まち…'],
+    shift:{prompt:'空いている枠の担当を決める',hours:['9〜13時','13〜17時'],people:['山田','佐々木','中村','鈴木'],off:{木曜:['山田']},file:'シフト_12月_最新.xlsx',app:'シフト管理',memo:['山田さん 木曜 ×','火の午後 だれか入れる？','返事まち…'],
       worry:'聞いて回って、表を何度も書き直し。',fx:['C3','？'],tabs:['11月','12月','12月_修正'],
-      xl:[['曜日','午前','午後','備考'],['月','山田','佐々木',''],['火','佐々木','？','要確認'],['水','山田','山田',''],['木','','佐々木','山田×']],bad:'2-2',hl:'2-3',sel:'2-2',
+      xl:[['曜日','午前','午後','備考'],['月','山田','佐々木',''],['火','佐々木','？','要確認'],['水','山田','中村',''],['木','','佐々木','山田×']],bad:'2-2',hl:'2-3',sel:'2-2',
       cols:'30px 1fr 1fr',head:['曜日','午前','午後'],
-      rows:[['月曜',{p:'山田'},{p:'佐々木'}],['火曜',{p:'佐々木'},{a:'午後を中村さんに任せる',to:[{p:'中村'}]}],['水曜',{p:'山田'},{p:'中村'}],['木曜',{a:'午前を佐々木さんに任せる',to:[{p:'佐々木'}]},{p:'佐々木'}]],
       k:d=>[['確定',6+d,'/ 8'],['未定',2-d,'枠',2-d?'warn':'good'],['重なり',0,'件','good']],
-      done:'空きと重なりがひと目でわかる',ind:'電気工事・介護・店舗スタッフなど',gain:['聞いて回る手間がなくなる','空き・重なりを自動で表示','スマホからも確認できる'],hint:'担当を選ぶと、勤務表に反映されます。',uchi:'シフトの空きと重なりを、ひと目で分かるようにしたい。'},
+      done:'空きと重なりがひと目でわかる',ind:'電気工事・介護・店舗スタッフなど',gain:['聞いて回る手間がなくなる','空き・重なりを自動で表示','スマホからも確認できる'],hint:'「＋ 未定」を押して担当を選べます。',uchi:'シフトの空きと重なりを、ひと目で分かるようにしたい。'},
     memo:{file:'顧客リスト（コピー）.xlsx',app:'お客さまカルテ',memo:['佐藤さま 前回なに話した？','ノート 3冊目のどこか','鈴木さま 好み 要確認'],
       worry:'前回のメモ、どこに書いたっけ。',fx:['C3','？'],tabs:['顧客','顧客(旧)','コピー'],
       xl:[['お名前','前回','メモ','電話'],['佐藤','10/2','ノート③参照','090-…'],['鈴木','9/18','？',''],['高橋','8/30','別ファイル','']],bad:'2-2',hl:'1-2',sel:'2-2',
@@ -5262,31 +5299,122 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     }
     $('#baLive').textContent=message;
   };
-  const afterShift=(g,done)=>{
-    const days=g.rows.map(r=>r[0]);
-    const work=g.rows.flatMap(([day,...slots],i)=>slots.flatMap((task,j)=>{
-      if(!task)return [];
-      const entry=task.a?task.to[0]:task, key=i+'-'+(j+1);
-      const label=entry.l||g.head[j+1],person=entry.p;
-      return [{day,i,key,person,label,kind:j+1,action:task.a,assigned:!task.a||done.includes(key),
-        result:task.result||person+'さんを'+label+'に割り当てました'}];
-    }));
-    const staff=[...new Set(work.map(w=>w.person))],tasks=work.filter(w=>w.action);
-    const left=tasks.filter(w=>!w.assigned).length;
-    const status=left?'残り'+left+'件':'すべて反映済み';
-    const cols='minmax(60px, .95fr) repeat('+days.length+', minmax(0,1fr))';
-    return `<div class="assign">
-      <div class="assign-head"><strong>${g.prompt}</strong><span class="assign-count">${status}</span></div>
-      ${tasks.map(w=>w.assigned
-        ?`<div class="assignment assigned" data-done="${w.key}"><b>${w.day}</b><span>${w.result}</span><i aria-hidden="true">✓</i></div>`
-        :`<button type="button" class="cellbtn assignment" data-key="${w.key}"><b>${w.day}</b><span>${w.action}</span><i aria-hidden="true">＋</i></button>`).join('')}
-      <div class="assign-tip"><span>見本です。実際の連絡は送られません。</span>${done.length?'<button type="button" data-reset-shift>やり直す</button>':''}</div>
-    </div>
-    <div class="tl schedule" style="--cols:${cols}">
-      <div class="tl-h"><span>${g.who||'担当'}</span>${days.map(d=>`<span>${d}</span>`).join('')}</div>
-      ${staff.map(n=>`<div class="tl-r"><span class="tl-who">${face(n)}<b>${n}</b></span>${days.map((d,i)=>`<div class="tl-c">${work.filter(w=>w.i===i&&w.person===n&&w.assigned).map(w=>`<span class="sbar s${w.kind}" data-change="${w.key}">${w.label}</span>`).join('')}</div>`).join('')}</div>`).join('')}
-      <div class="tl-legend">${g.head.slice(1).map((h,j)=>`<span><i class="s${j+1}"></i>${h}</span>`).join('')}</div>
+  // 体験用の予定はこの画面だけに保存。編集中の候補は反映するまで勤務表に混ぜない。
+  const buildJobs=[
+    {key:'call',name:'施主へ連絡',days:[8,9],people:['田中（職長）','佐藤（現場監督）','鈴木（営業）'],note:'洗浄日の変更と車の移動について連絡する予定を入れます。'},
+    {key:'wash',name:'高圧洗浄',days:[9,10],people:['洗浄A班','洗浄B班'],note:'雨で延期になった洗浄日を仮決めします。'},
+    {key:'remove',name:'足場解体',days:[15,16],people:['足場A班','足場B班'],note:'完了写真の確認後に解体する仮予定です。'}
+  ];
+  const buildTimeline=entries=>{
+    const wash=entries.find(e=>e.key==='wash'),remove=entries.find(e=>e.key==='remove');
+    const days=[8,9,10,remove?.day||15];
+    const items=[
+      {day:8,person:'洗浄A班',label:'雨で延期'},
+      {day:9,person:'田中（職長）',label:'車移動を確認',contact:true},
+      {day:10,person:'塗装班',label:wash?.day===10?'下塗り要調整':'乾燥後に下塗り',warn:wash?.day===10},
+      ...entries.map(e=>({...e,contact:e.key==='call',label:e.name+(e.key==='call'?'':'（仮）')}))
+    ];
+    const staff=[...new Set(['田中（職長）',...entries.filter(e=>e.key==='call').map(e=>e.person),'洗浄A班',wash?.person,'塗装班',remove?.person||'足場A班'].filter(Boolean))];
+    return `<div class="tl schedule" style="--cols:minmax(60px,1fr) repeat(4,minmax(0,1fr))">
+      <div class="tl-h"><span>担当</span>${days.map(d=>`<span>12/${d}</span>`).join('')}</div>
+      ${staff.map(n=>`<div class="tl-r"><span class="tl-who">${face(n)}<b>${n.split('（')[0]}</b></span>${days.map(d=>`<div class="tl-c">${items.filter(w=>w.day===d&&w.person===n).map(w=>`<span class="sbar ${w.warn?'needs-date':w.contact?'s2':'s1'}" ${w.key?`data-change="${w.key}"`:''}>${w.label}</span>`).join('')}</div>`).join('')}</div>`).join('')}
+      <div class="tl-legend"><span><i class="s1"></i>工程</span><span><i class="s2"></i>連絡・手配</span></div>
     </div>`;
+  };
+  // 勤務表は日付と勤務区分で一枠。担当変更で別の日の空きが消えないようにする。
+  const shiftJobs=g=>g.xl.slice(1).flatMap(([day,...names],i)=>g.head.slice(1).map((name,j)=>({
+    key:i+'-'+j,day:day+'曜',date:'12/'+(7+i),name,initial:names[j]==='？'?'':names[j],people:g.people
+  })));
+  const roster=(g,jobs)=>`<div class="roster" style="--duties:${g.head.length-1}">
+    <span>曜日</span>${g.head.slice(1).map((n,i)=>`<span>${n}<small>${g.hours[i]}</small></span>`).join('')}
+    ${jobs.map(j=>`${j.name===g.head[1]?`<span>${j.day}<small>${j.date}</small></span>`:''}
+      <button type="button" class="${j.person?'filled':'cellbtn vacant'}" data-plan="${j.key}" data-key="${j.key}" data-change="${j.key}" aria-label="${j.day}の${j.name}、${j.person||'未定'}。担当を選ぶ">${j.person||'＋ 未定'}</button>`).join('')}
+    </div>`;
+  const planState=(g,entries)=>{
+    const build=g.project;
+    const jobs=(build?buildJobs:shiftJobs(g)).map(j=>({...j,person:j.initial,...entries.find(e=>e.key===j.key)}));
+    const reason=(j,p)=>{
+      if(build)return '';
+      if(g.off[j.day]?.includes(p))return '休み';
+      const conflict=jobs.find(x=>x.day===j.day&&x.key!==j.key&&x.person===p);
+      if(conflict)return conflict.name+'を担当';
+      return j.name==='送迎'&&!g.drivers.includes(p)?'送迎対象外':'';
+    };
+    return {jobs,reason,build};
+  };
+  const planEditor=({jobs,reason,build},draft)=>{
+    const job=jobs.find(j=>j.key===draft.key);
+    const dates=build?job.days.map(d=>({day:d,date:'12/'+d})):jobs.filter(j=>j.name===job.name);
+    const note=build?(job.key==='wash'&&draft.day===10?'下塗りと同じ日です。塗装班の予定に「要調整」と表示します。':job.note)
+      :draft.person&&draft.person!==job.person?(job.person?job.person+'さんから':'')+draft.person+(job.person?'さんに交代します。':'さんを担当にします。')
+      :job.person?'現在の担当は'+job.person+'さんです。':'空いている人を選んでください。';
+    const ready=draft.day&&draft.person&&(job.day!==draft.day||job.person!==draft.person);
+    return `<div class="plan-editor">
+      <strong>${job.name}${build?'':'の担当を決める'}</strong>
+      <div class="plan-group" role="group" aria-label="日付"><b>日付</b>${dates.map((d,i)=>`<button type="button" data-date="${i}" aria-pressed="${draft.day===d.day}">${build?d.date:d.day+'<small>'+d.date+'</small>'}</button>`).join('')}</div>
+      <div class="plan-group" role="group" aria-label="担当"><b>${build&&job.key!=='call'?'作業班':'担当者'}</b>${job.people.map((p,i)=>{
+        const why=reason(job,p);
+        return `<button type="button" data-person="${i}" aria-pressed="${draft.person===p}" ${why?'disabled':''}>${p}${why?`<small>${why}</small>`:''}</button>`;
+      }).join('')}</div>
+      <p role="status">${note}</p>
+      <div class="plan-actions"><button type="button" data-plan-cancel>キャンセル</button>
+      <button type="button" data-plan-save ${ready?'':'disabled'}>${build?'工程表':'勤務表'}に反映</button></div>
+    </div>`;
+  };
+  let editingPlan=null,shiftEntries=[];
+  const startEntries=()=>cur==='shift'?shiftEntries:[];
+  const afterShift=(g,entries,mini)=>{
+    const state=planState(g,entries),{jobs,build}=state;
+    const left=jobs.filter(j=>!j.person).length;
+    const draft=!mini&&editingPlan?.owner===entries?editingPlan:null;
+    const list=build?jobs.map(j=>`<button type="button" class="plan-row ${j.person?'assigned':'cellbtn'}" data-key="${j.key}" data-plan="${j.key}">
+      <strong>${j.name}</strong>${j.person?`<span>12/${j.day}　${j.person}</span><b>変更</b>`:'<b>日付と担当を選ぶ ›</b>'}</button>`).join(''):roster(g,jobs);
+    return `<div class="assign planner">
+      <div class="assign-head"><strong>${g.prompt}</strong><span class="assign-count">${left?'残り'+left+'件':'すべて反映済み'}</span></div>
+      ${draft?planEditor(state,draft):list}
+      <div class="assign-tip"><span>体験用です。実際の連絡は送られません。</span>${entries.length&&!draft?'<button type="button" data-reset-shift>やり直す</button>':''}</div>
+    </div>${build?buildTimeline(entries):''}`;
+  };
+  const changePlan=(button,g,entries)=>{
+    const state=planState(g,entries),{jobs,build,reason}=state;
+    const data=button.dataset;
+    const select=j=>{editingPlan={owner:entries,key:j.key,day:j.day,person:j.person}};
+    const draft=editingPlan,job=jobs.find(j=>j.key===draft?.key);
+    let focus,message,changed;
+    if(data.resetShift!=null){
+      entries.length=0;editingPlan=null;focus='.cellbtn';message='見本を最初の状態に戻しました。';
+    }else if(data.plan){
+      select(jobs.find(j=>j.key===data.plan));focus=build?'[data-date]':'[data-person]:not(:disabled)';
+    }else if(!job||draft.owner!==entries)return;
+    else if(data.date!=null){
+      if(build)draft.day=job.days[+data.date];
+      else select(jobs.filter(j=>j.name===job.name)[+data.date]);
+      focus=`[data-date="${data.date}"]`;
+    }else if(data.person!=null){
+      draft.person=job.people[+data.person];focus=`[data-person="${data.person}"]`;
+    }else{
+      if(data.planSave!=null){
+        const {day,person,key}=draft;
+        if(!day||!job.people.includes(person)||reason(job,person))return;
+        const old=entries.findIndex(e=>e.key===key);
+        if(old!==-1)entries.splice(old,1);
+        entries.push({key,day,person,name:job.name});
+        changed=key;message=(build?'12/':'')+day+'の'+job.name+'を'+person+'に割り当てました。';
+      }
+      editingPlan=null;focus=`[data-plan="${job.key}"]`;
+    }
+    const scroll=toolScroll(),top=scroll.scrollTop;
+    draw();scroll.scrollTop=top;
+    const dest=$(focus,bodyEl);
+    dest.focus({preventScroll:true});
+    const panel=$('.plan-editor',bodyEl)||dest;
+    panel.scrollIntoView({block:'nearest'});
+    if(changed){
+      const cell=$(`[data-change="${changed}"]`,bodyEl);
+      cell.scrollIntoView({block:'nearest'});
+      showChange(cell,message+$('.assign-count',bodyEl).textContent);
+    }
+    else if(message)$('#baLive').textContent=message;
   };
   /* ── AFTER ②：予約台帳（時間軸＋予約カード） ── */
   const tmin=t=>{const m=String(t).match(/(\d+):(\d+)/);return m?+m[1]*60+ +m[2]:9999};
@@ -5424,7 +5552,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     $$('#baGenre button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.g===cur);b.classList.toggle('done',!!st[b.dataset.g])});
     const bHTML=()=>{const t=beforeType(g);return t==='dual'?beforeDual(g):t==='xl'?beforeXL(g):t==='wb'?beforeWB(g):beforeNote(g)};
     const brd=cur==='rsv'&&g.board;
-    const aHTML=(dn,mini)=>{const v=cur==='shift'?afterShift(g,dn):brd?afterBoard(g,mini):cur==='rsv'?afterRsv(g,dn):cur==='memo'?afterMemo(g,dn):afterPay(g,dn);
+    const aHTML=(dn,mini)=>{const v=cur==='shift'?afterShift(g,dn,mini):brd?afterBoard(g,mini):cur==='rsv'?afterRsv(g,dn):cur==='memo'?afterMemo(g,dn):afterPay(g,dn);
       return `<div class="app app-${cur}"><div class="app-top"><b><i>C</i>${g.app}</b><span class="app-d">${cur==='shift'?'体験用':brd?dayLabel(bdDays[BD.day]):cur==='rsv'?dayLabel(wk[rsvDay]):dstr}</span></div>${v}</div>`};
     const cmp=cmpOK()&&baView==='cmp';
     ba.classList.toggle('cmp',cmp);
@@ -5433,7 +5561,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       bodyEl.innerHTML=`<div class="cmp-w">
         <div class="cmp-col cmp-b" role="button" tabindex="0" data-open="before" aria-label="いまのやり方を拡大する"><span class="cmp-h"><b>BEFORE</b>いまのやり方<em>拡大する ⤢</em></span><div class="cmp-in" inert>${bHTML()}</div></div>
         <span class="cmp-arw" aria-hidden="true">→</span>
-        <div class="cmp-col cmp-a" role="button" tabindex="0" data-open="after" aria-label="専用ツールを大きく開いて操作する"><span class="cmp-h"><b>AFTER</b>専用ツール<em>大きく開いて操作する ⤢</em></span><div class="cmp-in" inert>${aHTML(done||[],true)}</div></div>
+        <div class="cmp-col cmp-a" role="button" tabindex="0" data-open="after" aria-label="専用ツールを大きく開いて操作する"><span class="cmp-h"><b>AFTER</b>専用ツール<em>大きく開いて操作する ⤢</em></span><div class="cmp-in" inert>${aHTML(done||startEntries(),true)}</div></div>
       </div>`;
       uchiEl.querySelector('.uchi-t').textContent=g.uchi;uchiEl.hidden=false;return;
     }
@@ -5575,7 +5703,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     introT.forEach(clearTimeout);introT=[];
     if(!ba.offsetParent){stopIntro();return} /* 見えていないあいだは進めない（次に開いたとき、もう一度はじめから） */
     introDone[cur]=1;
-    const fin=()=>{bodyEl.style.maxHeight='';st[cur]=st[cur]||[];draw();bodyEl.classList.remove('bi-out');void bodyEl.offsetWidth;bodyEl.classList.add('bi-in');
+    const fin=()=>{bodyEl.style.maxHeight='';st[cur]=st[cur]||startEntries();draw();bodyEl.classList.remove('bi-out');void bodyEl.offsetWidth;bodyEl.classList.add('bi-in');
       ba.classList.remove('intro','sweep');void ba.offsetWidth;ba.classList.add('intro2','sweep');
       introT.push(setTimeout(stopIntro,900))};
     if(skip)fin();else{bodyEl.classList.add('bi-out');introT.push(setTimeout(fin,300))}
@@ -5584,7 +5712,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     if(!OV||introOn||syOn||introDone[cur]||st[cur]||!ba.offsetParent)return false;
     const s=GG(cur).story;
     if(reduce||(s&&STORY_ART[s.id])){
-      introDone[cur]=1;baView='one';st[cur]=[];draw();
+      introDone[cur]=1;baView='one';st[cur]=startEntries();draw();
       if(!reduce)playStory();
       return true;
     }
@@ -5592,16 +5720,16 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     introT.push(setTimeout(()=>endIntro(false),1800));return true};
   $('#baSkip').addEventListener('click',()=>{if(!introOn)return;endIntro(true);const b=$('#baTog [data-v="after"]');if(b)b.focus({preventScroll:true})});
   $('#baTog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(introOn){introDone[cur]=1;stopIntro()}$('#baTog').classList.add('used');const want=b.dataset.v==='after';if(want===!!st[cur])return;
-    if(want){swap(()=>{st[cur]=[]});award('office');kudos('office')}else swap(()=>{st[cur]=null})});
+    if(want){swap(()=>{st[cur]=startEntries()});award('office');kudos('office')}else swap(()=>{st[cur]=null})});
   $('#baGenre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const to=b.dataset.g;if(to===(pendG??cur))return;openCard=-1;stopIntro();
     if(to===cur){pendG=null;swap(()=>{});return} /* 切り替えの途中で元のジャンルへ戻った：予約していた切り替えを取り消す */
     pendG=to;swap(()=>{cur=to;pendG=null;baView=OV?'one':'cmp'})});
   bodyEl.addEventListener('keydown',e=>{const c=e.target.closest('.cmp-col');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
   let wasCmp=cmpOK();addEventListener('resize',()=>{const c=cmpOK();if(c!==wasCmp){wasCmp=c;draw()}});
-  if(pop)pop.addEventListener('click',e=>{if(!e.target.closest('button'))return;hidePop();$('#baTog').classList.add('used');if(st[cur])return;swap(()=>{st[cur]=[]});award('office');kudos('office')});
+  if(pop)pop.addEventListener('click',e=>{if(!e.target.closest('button'))return;hidePop();$('#baTog').classList.add('used');if(st[cur])return;swap(()=>{st[cur]=startEntries()});award('office');kudos('office')});
   bodyEl.addEventListener('click',e=>{
     const op=e.target.closest('[data-open]');
-    if(op){const side=op.dataset.open;swap(()=>{baView='one';st[cur]=side==='after'?(st[cur]||[]):null});if(side==='after'){award('office');kudos('office')}return}
+    if(op){const side=op.dataset.open;swap(()=>{baView='one';st[cur]=side==='after'?(st[cur]||startEntries()):null});if(side==='after'){award('office');kudos('office')}return}
     if(e.target.closest('.cmp-back,.cmp-link')){swap(()=>{baView='cmp'});return}
     if(e.target.closest('#baBack')){swap(()=>{st[cur]=null});return}
     /* 予約・カルテボード：日付／予約ブロック→カルテ／空き枠→仮予約／カルテ内のボタン */
@@ -5626,27 +5754,22 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     if(dy){rsvDay=+dy.dataset.day;const top=$('#dBody').scrollTop;draw();$('#dBody').scrollTop=top;return}
     const kc=e.target.closest('.kt-card[data-card]');
     if(kc){const i=+kc.dataset.card;openCard=openCard===i?-1:i;if(!st[cur].includes(kc.dataset.key))st[cur].push(kc.dataset.key);const top=$('#dBody').scrollTop;draw();$('#dBody').scrollTop=top;return}
-    if(e.target.closest('[data-reset-shift]')){
-      st.shift=[];draw();
-      $('.assignment',bodyEl).focus({preventScroll:true});
-      $('#baLive').textContent='見本を最初の状態に戻しました。';return;
-    }
+    const planButton=e.target.closest('.planner button');
+    if(planButton){changePlan(planButton,GG(cur),st.shift);return}
     const c=e.target.closest('.cellbtn');
     if(c&&c.dataset.key&&st[cur]&&!st[cur].includes(c.dataset.key)){
       const key=c.dataset.key,scroll=toolScroll(),top=scroll.scrollTop;
       st[cur].push(key);draw();scroll.scrollTop=top;
       const target=$(`[data-change="${key}"]`,bodyEl);
-      const message=cur==='shift'
-        ? $(`[data-done="${key}"]`,bodyEl).innerText+' '+$('.assign-count',bodyEl).textContent
-        : $('.ba-confirm',bodyEl)?.textContent;
+      const message=$('.ba-confirm',bodyEl)?.textContent;
       showChange(target,message);
-      const next=$('.cellbtn,[data-reset-shift]',bodyEl)||target;
+      const next=$('.cellbtn',bodyEl)||target;
       if(next){if(next===target)next.tabIndex=-1;next.focus({preventScroll:true})}
     }
   });
   draw();
   window.__ba={
-    set(ov){stopIntro();clearTimeout(timer);pendG=null;swapBusy=false;bodyEl.classList.remove('swap');introDone={};OV=ov;openCard=-1;baView=ov?'one':'cmp';for(const k in st)st[k]=null;for(const k in inj)inj[k]=[];Object.assign(BD,{ex:{},sel:null,day:0,fresh:null,note:null,flag:{}});{const B=bdB();if(B&&bdClosed(B,0))BD.day=1}draw()},
+    set(ov){stopIntro();clearTimeout(timer);pendG=null;swapBusy=false;bodyEl.classList.remove('swap');introDone={};editingPlan=null;shiftEntries=[];OV=ov;openCard=-1;baView=ov?'one':'cmp';for(const k in st)st[k]=null;for(const k in inj)inj[k]=[];Object.assign(BD,{ex:{},sel:null,day:0,fresh:null,note:null,flag:{}});{const B=bdB();if(B&&bdClosed(B,0))BD.day=1}draw()},
     /* LINEで確定した予約を、ボードの空いている担当の列へ入れる */
     book(d){const B=bdB();if(!B)return null;
       const D=Math.min(6,(d.di|0)+1),t=hm2(d.time)??B.open,dur=B.menus[d.opt]||60,list=bdList(B,D),all=B.staff.map((_,i)=>i);
@@ -5667,7 +5790,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       target.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
     },
     inject(g,row){stopIntro();introDone[g]=1;inj[g].unshift(row);if(!st[g])st[g]=[];baView='one';if(g==='rsv'){const md=String(row[1]&&row[1].s||'').split('・')[0],i=wk.findIndex(d=>`${d.getMonth()+1}/${d.getDate()}`===md);if(i>=0)rsvDay=i}draw()},
-    themed:()=>!!OV,redraw:draw,showAfter(){stopIntro();introDone[cur]=1;baView='one';if(!st[cur])st[cur]=[];draw()},
+    themed:()=>!!OV,redraw:draw,showAfter(){stopIntro();introDone[cur]=1;baView='one';if(!st[cur])st[cur]=startEntries();draw()},
     // お店の切り替えは同期的に行い、前の業種の遅延処理を残さない。
     leave(){stopIntro();clearTimeout(timer);pendG=null;swapBusy=false;bodyEl.classList.remove('swap');hidePop()},
     openGenre(key){
@@ -6534,13 +6657,11 @@ const IND={
         ev:{t:'tiles',title:'水曜のシフト',tiles:[['早番','','佐藤'],['遅番','gone','？'],['送迎','gone','？']],warn:'伝わってない！'},
         rows:[['早番','佐藤','8:30〜','確定'],['遅番','中村','交代','変更'],['送迎','佐々木','9:00 発','確定'],['連絡','全員のスマホへ','','共有']],
         steps:['変更','代わり','送迎','共有']},app:'デイサービス こころ｜勤務・送迎',
-      prompt:'水曜の遅番と送迎を決める',head:['職員','早番','遅番','送迎'],
+      prompt:'勤務と送迎の担当を決める',head:['職員','早番','遅番','送迎'],
+      people:['中村','佐々木','山田','佐藤','高橋','伊藤'],hours:['8:30〜','10:00〜','9:00発'],off:{水曜:['山田']},drivers:['佐々木','中村','山田','佐藤','伊藤'],
       xl:[['曜日','早番','遅番','送迎'],['月','山田','佐々木','中村'],['火','佐々木','佐藤','山田'],['水','佐藤','？','？'],['木','中村','佐々木','佐藤']],
       memo:['送迎は朝9時に出発','水曜の遅番 だれか…','送迎の代わりも必要'],worry:'急なお休みで、勤務表も送迎も組み直しに。',done:'勤務と送迎の担当が、ひと目でわかる！',
-      rows:[['月曜',{p:'山田'},{p:'佐々木'},{p:'中村'}],['火曜',{p:'佐々木'},{p:'佐藤'},{p:'山田'}],
-        ['水曜',{p:'佐藤'},{a:'遅番を中村さんに任せる',to:[{p:'中村'}]},{a:'朝9時の送迎を佐々木さんに任せる',result:'佐々木さんが朝9時の送迎を担当します',to:[{p:'佐々木',l:'送迎 9時'}]}],
-        ['木曜',{p:'中村'},{p:'佐々木'},{p:'佐藤'}]],
-      gain:['急な欠勤でも空きがわかる','送迎と勤務を一緒に確認','担当の決まっていない枠を集計'],hint:'「＋」を押すと、水曜の勤務表が変わります。',uchi:'勤務表と送迎の連絡を、ひとつの画面で共有したい。'},
+      gain:['急な欠勤でも空きがわかる','送迎と勤務を一緒に確認','担当の決まっていない枠を集計'],hint:'「＋ 未定」から担当を選べます。名前を押すと交代できます。',uchi:'勤務表と送迎の連絡を、ひとつの画面で共有したい。'},
     memo:{app:'デイサービス こころ｜記録・連絡帳',noteT:'水分表・配膳メモ',lines:['10時 180出し　残50','午後ゼリーは別欄',{s:'お茶１杯',q:'提供量？飲んだ量？'},'昼食　主７　副10'],red:'ご飯とおかず 逆に書かない',sticky:['入浴見送り','玄関で娘さんにお伝え'],
       worry:'水分量や食事のメモ、連絡帳への書き写しが大変。',done:'日々の記録から、ご家族の連絡帳までスムーズに！',
       rows:[MX('C01 田中さま','#E08A4F','128/74 mmHg・36.4℃',{tags:['水分 260ml','主7割／副10割'],dl:[['水分実績','10:00 180−50 ＋ 14:00 150−20 ＝ 260ml'],['昼食 主／副','7割／10割'],['入浴・連絡帳','実施・下書き']]}),
@@ -6575,17 +6696,14 @@ const IND={
         cap:['明日は雨。洗浄を延期したら？','電話とホワイトボードで予定変更','誰にどこまで伝えたっけ？','新しい候補日と担当を工程表に。','施主への連絡も忘れずに','本業に、もっと集中できる'],
         cards:[['wb','ホワイトボード','8日 高圧洗浄','雨予報'],['tel','電話','「9日なら空いてます」','洗浄班'],['doc','メモ','施主に連絡','車の移動も確認']],
         ev:{t:'vs',tone:'soft',title:'A邸の高圧洗浄',l:['工程表','12/8'],r:['電話では','12/9'],sym:'≠',warn:'予定が違う…'},
-        rows:[['12/8','施主へ再連絡','職長','予定'],['12/9','高圧洗浄','洗浄班','仮予定'],['12/10','下塗り','塗装班','乾燥後'],['12/15','足場解体','足場班','仮予定']],
+        rows:[['12/8','施主へ連絡','田中（職長）','予定'],['12/9','高圧洗浄','洗浄A班','仮予定'],['12/10','下塗り','塗装班','乾燥後'],['12/15','足場解体','足場A班','仮予定']],
         steps:['予定','担当','手配','共有']},app:'ココロ工務店｜A邸の工程表',who:'班',head:['班','工程','連絡・手配'],file:'工程_ホワイトボード.xlsx',
       xl:[['工程','A邸','B邸','メモ'],['足場','済','',''],['洗浄','×','','雨'],['下塗り','鉛筆に戻す','？',''],['解体','','','写真OK後']],
       memo:['玄関前は朝だけ車移動　施主返事まだ','足場解体は完了写真OKが出てから','洗浄ずれたら全部動く'],
       worry:'雨で1日ずれると、職人の手配もお客さま連絡も大慌て。',done:'工程の変更と職人手配を、ひと画面でまとめて調整！',
       prompt:'雨で延期。A邸の予定を組み直す',
-      rows:[['12/8',{p:'洗浄班',l:'雨で延期'},{a:'施主への再連絡を職長に任せる',result:'職長の予定に「施主へ再連絡」を追加しました',to:[{p:'職長',l:'施主へ再連絡'}]}],
-        ['12/9',{a:'高圧洗浄を洗浄班の仮予定に入れる',result:'洗浄班に高圧洗浄の仮予定を入れました',to:[{p:'洗浄班',l:'高圧洗浄（仮）'}]},{p:'職長',l:'車移動を確認'}],
-        ['12/10',{p:'塗装班',l:'乾燥後に下塗り'},null],
-        ['12/15',{a:'足場班に解体の仮予定を入れる',result:'足場班に解体の仮予定を入れました',to:[{p:'足場班',l:'足場解体（仮）'}]},null]],
-      gain:['作業と連絡を同じ表で確認','仮予定と確定を区別','担当ごとの予定を共有'],hint:'「＋」で担当ごとの予定を追加できます。',uchi:'雨で一日ずれたときの波及を、工程表で一度に見たい。'},
+      project:true,
+      gain:['作業と連絡を同じ表で確認','仮予定と確定を区別','担当ごとの予定を共有'],hint:'作業を選び、日付と担当を決めてみましょう。',uchi:'雨で一日ずれたときの波及を、工程表で一度に見たい。'},
     pay:{app:'ココロ工務店｜請求・出来高',payH:'請求・入金の確認',file:'工事請求_2026.xlsx',
       xl:[['現場','内容','入金','期日'],['K01 A邸','外壁塗装 着手分','未？','11/30'],['K02 B邸','内装工事','済','11/30'],['K03 C邸','浴室入替','','12/10']],
       rows:[Y('K01 A邸さま','11/30','外壁塗装・着手分',0),Y('K02 B邸さま','11/30','内装工事',1),Y('K03 C邸さま','12/10','浴室の入れかえ',0)]}},
