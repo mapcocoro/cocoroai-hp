@@ -3060,6 +3060,60 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   .sy-guide strong,.sy-guide p{display:none}
   #stPane .sy-skip{width:100%}
 }
+/* 業種別のPC画面。見出しとタブを一列にまとめ、作例を先に見せる。 */
+@media(min-width:761px){
+  body.street .d-head{display:flex;align-items:center;gap:12px;padding:7px 16px}
+  body.street .d-no,body.street .seal{display:none}
+  body.street .d-title{margin:0;font-size:17px;letter-spacing:.025em}
+  body.street .d-close{flex:none}
+  .d-head .st-tabs{position:static;margin:0 0 0 auto!important;border:0;padding:0;overflow:visible;gap:4px}
+  .d-head .st-tabs button{min-height:32px;padding:5px 10px;letter-spacing:.02em;border-radius:6px}
+  #stCard{display:flex;flex-direction:column;padding-top:8px}
+  #stCard .st-worry1{order:1;margin:12px 0 0;font-size:12px}
+  #stCard .st-more{order:2}
+  #stPane:has(>.st-sync1){display:flex;flex-direction:column}
+  #stPane .st-sync1{align-self:flex-start;order:1;margin:10px 0 0}
+  #stPane .ba-story{--sw:min(64%,clamp(220px,calc(72vh - 118px),390px));gap:18px;padding:10px 12px}
+  #stPane .ba{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  #stPane .ba-story,#stPane .ba-body{grid-column:1/-1}
+  #stPane .ba-replay{width:auto;min-height:0;padding:6px 12px;font-size:12px;letter-spacing:0;border-right:1px solid var(--rule)}
+  #stPane .ba-head{grid-column:2;grid-template-columns:1fr auto;padding:4px 8px;gap:8px}
+  #stPane .ba-head .face-w,#stPane .ba-state{display:none}
+  #stPane .ba-msg{font:700 12px/1.45 var(--gothic);letter-spacing:0;text-wrap:balance}
+  #stPane .ba-tog{padding:2px}
+  #stPane .ba-tog button{padding:5px 10px;font-size:12px}
+  #stPane .ba-body{padding:6px;min-width:0}
+  #stPane .app-top{height:33px}
+  #stPane .app-top b{font-size:13px}
+  #stPane .cal,#stPane .bd{padding:6px 9px 8px}
+  #stPane .cal-days,#stPane .bd-days{margin-bottom:5px}
+  #stPane .cal-days button,#stPane .bd-days button{flex-direction:row;justify-content:center;gap:5px;font-size:11.5px;line-height:1.35;padding:5px 0}
+  #stPane .cal-days button small,#stPane .bd-days button small{font-size:11.5px}
+  #stPane .cal-n,#stPane .bd-sum{margin:0 0 4px;font-size:11.5px}
+  #stPane .cal-r{padding:3px 0;min-height:40px}
+  #stPane .cal-b{padding:6px 10px;line-height:1.45}
+  #stPane .cal-b b{font-size:13px;padding-right:72px}
+  #stPane .cal-b small{display:inline;white-space:normal;padding:0;line-height:1.45;font-size:11px}
+  #stPane .cal-b small.x{margin-left:10px}
+  #stPane .bd{--rh:clamp(22px,calc((100vh - 310px) / 18),28px)}
+  #stPane .bd-st{padding:4px 6px;gap:6px}
+  #stPane .bd-st .fc,#stPane .bd-st .fo{width:24px;height:24px}
+  #stPane .bd-b{padding:2px 6px;line-height:1.2}
+  #stPane .bd-b b,#stPane .bd-st b{font-size:12.5px}
+  #stPane .bd-b.s1{padding:0 5px}
+  #stPane .bd-b.s1 em{top:1px}
+  #stPane .bd-t{padding-top:0}
+}
+@media(min-width:761px) and (max-width:1000px){
+  body.street .d-head{flex-wrap:wrap;gap:5px;padding:6px 14px}
+  body.street .d-close{margin-left:auto}
+  .d-head .st-tabs{order:1;width:100%}
+  #stPane .ba-story{--sw:min(57%,clamp(200px,calc(72vh - 146px),320px));gap:12px;padding:9px}
+  #stPane .ba-head{display:flex;justify-content:flex-end}
+  #stPane .ba:not(.cmp) .ba-head>div:not(.ba-tog){display:none}
+  #stPane .ba-replay{padding:6px 8px}
+  #stPane .sy-skip{padding-inline:7px}
+}
 .bm-stage{position:relative;aspect-ratio:16/9;min-height:230px;background:#141E22;overflow:hidden;user-select:none}
 .bm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease}
 .bm-stage[data-phase="ui"] .bm-vid,.bm-stage[data-phase="cta"] .bm-vid{opacity:0;pointer-events:none}
@@ -4579,7 +4633,10 @@ $('#stNudgeGo').onclick=()=>{stNudgeShrunk=true;hideStreetNudge();go('bistro')};
 $('#stNudgeX').onclick=()=>{clearTimeout(stNudgeShrinkT);stNudgeShrunk=true;$('#stNudge').classList.add('mini')};
 function hideDrawer(){
   hideKudos();hideStreetNudge();
-  if(scene==='street')returnAll();
+  if(scene==='street'){
+    returnAll();
+    $('.d-head .st-tabs')?.remove();
+  }
   drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');
   body.classList.remove('open');drawerOpen=false;
 }
@@ -6537,7 +6594,20 @@ function mountTab(i){
   }
   $('#dBody').scrollTop=0;if(isMobile())drawer.scrollTop=0;requestAnimationFrame(()=>{fitPhones();fitPC()});
 }
+// PCでは業種タブを見出しの隣に置く。画面幅が変わっても選択と操作内容を保つ。
+function syncShopHeader(){
+  const tabs=$('#stTabs');
+  if(!tabs||!streetKey||!drawerOpen||current!=='street')return;
+  const mobile=isMobile();
+  $('#dTitle').textContent=S12[streetKey].name+(mobile?'でできること':'');
+  if(mobile)$('#stPane').before(tabs);
+  else $('#dClose').before(tabs);
+}
+const shopWidth=matchMedia('(max-width:760px)');
+if(shopWidth.addEventListener)shopWidth.addEventListener('change',syncShopHeader);
+else shopWidth.addListener(syncShopHeader);
 function renderShop(key){
+  $('.d-head .st-tabs')?.remove();
   const s=S12[key],x=S12X[key],tabs=S12T[key];
   keepBA=true;returnAll();keepBA=false;
   $('#stCard').innerHTML=`<p class="st-worry1"><span>現場の声</span>${x.w.slice(0,2).join('／')}</p>
@@ -6545,7 +6615,7 @@ function renderShop(key){
     <div id="stPane"></div>
     <p class="st-more">どのような業種の方でも、お気軽にご相談ください。</p>`;
 }
-$('#stCard').addEventListener('click',e=>{const b=e.target.closest('#stTabs button');if(!b||!streetKey)return;mountTab(+b.dataset.st)});
+drawer.addEventListener('click',e=>{const b=e.target.closest('#stTabs button');if(!b||!streetKey)return;mountTab(+b.dataset.st)});
 addEventListener('linebooked',e=>{
   if(scene!=='street'||!streetKey||!window.__ba)return;
   const tabs=S12T[streetKey],ti=tabs.findIndex(t=>t[1].k==='ba');if(ti<0)return;
@@ -6571,7 +6641,7 @@ function openShopCard(key){
   renderShop(key);
   SPOTS.street.title=s.name+'でできること';
   ACT.street={real:'他の業種をえらぶ',fn:()=>closeDrawer(),cta:(key==='esthetic'?s.name:s.short)+'向けの無料相談へ',kudos:''};
-  current='street';showDrawer('street');
+  current='street';showDrawer('street');syncShopHeader();
   if(window.__ba){const ov={};for(const g of ['rsv','shift','memo','pay'])if(IND[key][g])ov[g]={...IND[key][g],ind:s.name};window.__ba.set(Object.keys(ov).length?ov:null)}
   const first=streetHpFirst?S12T[key].findIndex(t=>t[1].k==='hp'):0;
   mountTab(Math.max(0,first));
