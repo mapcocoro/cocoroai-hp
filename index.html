@@ -24,7 +24,7 @@
 <link rel="preload" as="image" href="assets/map/island-day-m.webp" media="(max-width:760px)" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&family=Yomogi&family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&family=Yomogi&family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" href="assets/map/island-day-hq.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/map/island-day-hq.webp" media="(min-width:761px)" type="image/webp">
 <style>
 :root{
   --paper:#FBF7EE; --paper2:#F2ECDD; --ink:#1E2B30; --ink2:#55636A;
@@ -123,7 +123,16 @@ body.street .robot .bubble.off{transform:translate(-50%,-8px) scale(.96)}
 .plate{background:var(--plate);border:1px solid var(--rule);border-radius:14px;box-shadow:0 8px 22px -12px rgba(30,45,55,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .8s,border-color .8s}
 .hud-tl{left:20px;top:18px;padding:10px 16px 10px 14px;border-radius:16px;cursor:pointer;transition:transform .2s var(--ease),background .8s,border-color .8s}
 .hud-tl:hover{transform:translateY(-1px)}
-@media (min-width:761px) and (max-width:1360px){body.open .hud-tl{padding:7px 11px;gap:8px}body.open .hud-tl .brand-ic{width:28px;height:28px}body.open .hud-tl .brand{font-size:13.5px;letter-spacing:.08em}body.open .hud-tl .brand-sub{display:none}body.open .hud-tr .hp-classic{display:none}}
+@media (min-width:761px) and (max-width:1360px){body.open .hud-tl{padding:7px 11px;gap:8px}body.open .hud-tl .brand-ic{width:28px;height:28px}body.open .hud-tl .brand{font-size:13.5px;letter-spacing:.08em}body.open .hud-tl .catch{display:none}body.open .hud-tr .hp-classic{display:none}}
+@media (min-width:761px) and (max-width:1140px){
+  body.open .hud-tr .cta{display:none}
+  body.open .hud-tr .mode button{padding:0 9px}
+}
+@media (min-width:761px) and (max-width:890px){
+  body.open .hud-tl .brand-ic{display:none}
+  body.open .hud-tl{display:flex;left:10px}
+  body.open .hud-tr{right:10px}
+}
 .brand{font:800 17px/1.2 var(--mincho);letter-spacing:.14em}
 .catch{font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-top:3px}
 .hud-tr{right:20px;top:18px;display:flex;align-items:stretch;gap:8px}
@@ -1876,7 +1885,7 @@ body.street.open .hud-back{display:none}
 .works-box{margin:14px 0}
 .works-h{font:700 13px/1.4 var(--mincho);letter-spacing:.06em;color:var(--ink);margin:0 0 8px;display:flex;align-items:baseline;gap:8px}
 .works-h small{font:500 10.5px/1 var(--gothic);color:var(--ink2)}
-.works-list{list-style:none;display:grid;gap:8px}
+.works-list{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:8px}
 .works-list li{padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
 .works-list .wk-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
 .works-list .wk-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(42,122,126,.12);color:var(--teal)}
@@ -2457,7 +2466,7 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
   background:color-mix(in srgb,var(--ts,#eef4f4) 70%,#fff);color:var(--tcd,var(--tc,#1F5E63));font-size:13px;font-weight:700;letter-spacing:.04em}
 .ba-replay[hidden]{display:none}
 .ba-replay:hover{background:var(--ts,#eef4f4)}
-.ba.story>:not(.ba-story){display:none!important}
+.ba.story>.ba-replay,#stPane .st-promo{display:none}
 .ba.story,#stPane .ba.story{border-color:#2B2422;box-shadow:none}
 .ba-story{display:grid;justify-items:center;gap:10px;padding:10px 10px 12px;background:#2B2422}
 .ba-story[hidden]{display:none}
@@ -2483,7 +2492,7 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .sy-stage[data-bg="school"]{--b1:#FFFDF3;--b2:#FBF1CF;--fl:#E3CF9A;--fl2:#C9B278;--po:1;--ps:auto;--pt:linear-gradient(90deg,transparent 11cqw,rgba(214,90,80,.3) 11cqw 11.35cqw,transparent 11.35cqw),repeating-linear-gradient(0deg,transparent 0 6.7cqw,rgba(42,63,107,.17) 6.7cqw 7cqw)}
 .sy-stage[data-bg="estate"]{--b1:#EDF4FC;--b2:#C9DCF2;--fl:#6E86B5;--fl2:#2C3E63;--ps:30cqw 30cqw;--po:.28;--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%235D7FB5' stroke-width='1.3'%3E%3Cpath d='M6 8h28v24H6zM6 20h12M20 8v8M22 32v-8M26 20h8'/%3E%3Cpath d='M20 16a4 4 0 0 1-4 4M22 24a4 4 0 0 1 4-4'/%3E%3C/g%3E%3C/svg%3E")}
 .sy-stage[data-bg="office_pro"]{--b1:#F5F1EA;--b2:#E3DACB;--fl:#BDAF99;--fl2:#8F826E;--po:1;--ps:auto;--pt:repeating-linear-gradient(90deg,rgba(30,58,95,.15) 0 .3cqw,transparent .3cqw 5cqw)}
-/* 島トップ：初回10秒紹介ミニシアター */
+/* 島トップ：紹介ミニシアター */
 .im-ov{grid-template-rows:minmax(0,1fr);position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px;background:rgba(15,32,42,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .im-ov.on{opacity:1;pointer-events:auto}
@@ -2589,15 +2598,13 @@ html:not([data-mode="night"]) body.street .map img:not(.n){filter:brightness(1.0
 .im-btn2{width:100%;padding:9px 14px;border-radius:999px;background:transparent;color:var(--ink2);font-size:12px;font-weight:700;border:1px solid var(--rule);cursor:pointer}
 .im-btn2:hover{color:var(--ink);border-color:var(--ink)}
 .im-hint{font-size:10.5px;color:var(--ink2);margin-top:6px;opacity:.8}
-/* 島トップからいつでも10秒紹介を見返せる小ボタン */
+/* 島トップからいつでも紹介CMを見られる小ボタン */
 .hud-intro{position:fixed;z-index:6;left:20px;top:134px;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;
   background:rgba(255,253,249,.86);color:var(--teal);border:1px solid rgba(42,122,126,.3);font-size:11px;font-weight:700;letter-spacing:.04em;
   backdrop-filter:blur(6px);cursor:pointer;transition:background .2s,transform .15s}
 .hud-intro:hover{background:#fff;transform:translateY(-1px)}
 [data-mode="night"] .hud-intro{background:rgba(15,36,46,.78);color:#8FC9C4;border-color:rgba(143,201,196,.35)}
 body.street .hud-intro,body.open .hud-intro{display:none}
-.m-intro-btn{margin-left:auto;padding:4px 10px;border-radius:999px;background:rgba(42,122,126,.1);color:var(--teal);border:1px solid rgba(42,122,126,.28);font:700 11px/1.2 var(--gothic);cursor:pointer}
-[data-mode="night"] .m-intro-btn{background:rgba(143,201,196,.15);color:#8FC9C4;border-color:rgba(143,201,196,.35)}
 @media (max-width:760px){.hud-intro{display:none!important}.im-h{font-size:17px}.im-chips span{font-size:11.5px;padding:5px 10px}}
 #stPane[data-ind="care"] .ba-story{--tcd:#A85A24}#stPane[data-ind="care"] .ba-replay{color:#A85A24}
 .sy-stage:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -2770,7 +2777,7 @@ body.street .hud-intro,body.open .hud-intro{display:none}
 #stPane .ba-msg{font-size:15px;line-height:1.45}
 #stPane .ba-tog button{padding:7px 14px;font-size:12.5px}
 #stPane .gain{flex-wrap:wrap;overflow:visible;-webkit-mask:none;mask:none}
-#stPane .gain li{font-size:12px;padding:4px 10px 4px 8px}
+#stPane .gain li{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:12px;padding:4px 10px 4px 8px}
 #stPane .ba-foot .note{font-size:12px}
 #stPane .app-top{height:40px}#stPane .app-top b{font-size:14px}#stPane .app-d{font-size:12px}
 @media (max-width:760px){
@@ -2870,8 +2877,7 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   /* ショートムービー：枠の余白を詰めて大きく。ボタンは必ず1行 */
   .ba-story{padding:6px 6px 10px;gap:8px}
   .sy-skip{white-space:nowrap;width:min(100%,max(var(--sw,100%),260px));font-size:14.5px}
-  /* 業務ツールの上部：切り替えと「ストーリー」を1行にまとめ、説明は小さく1〜2行 */
-  #stPane .ba-replay{position:absolute;z-index:3;top:6px;right:7px;width:auto;min-height:34px;padding:0 11px;border:1px solid currentColor;border-radius:17px;background:#fff;font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
+  #stPane .ba-replay{min-height:38px;font-size:12px}
   #stPane .ba-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:6px 7px 7px}
   #stPane .ba-head .face-w{display:none}
   #stPane .ba-head .ba-tog{order:-1;display:inline-flex;width:auto;grid-column:auto}
@@ -2879,8 +2885,6 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   #stPane .ba-head>div:not(.ba-tog){display:flex;align-items:baseline;gap:6px;padding:0 3px}
   #stPane .ba-state{flex:none;margin:0;font-size:9.5px}
   #stPane .ba-msg{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  /* ストーリーの再生中は、タブを固定しない（動画を画面いっぱいに使う。終わると元どおり固定） */
-  #stCard:has(.ba.story) .st-tabs{position:static}
   /* 予約ボードの中：見出し・日付・件数を少し詰めて、開いた瞬間に予約が見えるように */
   #stPane .app-top{height:34px}#stPane .app-top b{font-size:13px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #stPane .bd{--rh:30px;padding:6px 7px 9px}
@@ -2976,23 +2980,6 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   body.street .m-island,body:not(.street) .m-street{display:none}
   .m-h{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;font:700 17px/1.35 'Yomogi',var(--mincho);letter-spacing:.04em;color:var(--ink)}
   .m-h small{font:500 11px/1.4 var(--gothic);letter-spacing:.04em;color:var(--ink2)}
-  .m-main{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:100%;padding:11px 13px;text-align:left;
-    background:#DC7668;color:#fff;border:1px solid #C86254;border-radius:14px;box-shadow:0 8px 18px -12px rgba(170,76,62,.65)}
-  [data-mode="night"] .m-main{border-color:#F5C469;box-shadow:0 0 0 1px rgba(245,196,105,.25),0 10px 22px -12px rgba(0,0,0,.7)}
-  .m-main .m-no{background:#fff;color:#C86254}
-  .m-main b{display:block;font:700 16.5px/1.3 'Yomogi',var(--mincho);letter-spacing:.04em}
-  .m-main span.m-d{display:block;margin-top:3px;font-size:12px;font-weight:700;line-height:1.4;color:#FFE9B8;white-space:nowrap}
-  .m-main em{display:block;margin-top:3px;font-style:normal;font-size:11px;font-weight:700;line-height:1.4;color:#FFE9B8}
-  .m-main i{font-style:normal;font-size:18px;line-height:1}
-  .m-ic{flex:none;width:21px;height:21px;border-radius:6px;display:grid;place-items:center;background:rgba(42,122,126,.11);color:var(--teal)}
-  .m-ic svg{width:13px;height:13px;display:block}
-  .m-main .m-ic{background:rgba(255,255,255,.22);color:#fff;width:26px;height:26px;border-radius:8px}
-  .m-main .m-ic svg{width:15px;height:15px}
-  .m-main b{font:700 14px/1.3 var(--gothic);letter-spacing:.01em}
-  .m-card.m-one{flex-direction:row;align-items:center;gap:5px;padding:11px 8px}
-  .m-card.m-one b{flex:1;min-width:0;font:700 11.5px/1.3 var(--gothic);letter-spacing:0;white-space:nowrap}
-  .m-card.m-one i{flex:none;font-style:normal;font-size:11px;color:var(--accent)}
-  .m-no{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--paper);font:700 12px/1 var(--mincho)}
   .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
   .m-card{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-width:0;padding:9px 10px 10px;text-align:left;background:#FFFDF9;color:var(--ink);
     border:1px solid var(--rule);border-radius:13px;box-shadow:0 3px 10px -8px rgba(45,35,20,.45);transition:background .8s,border-color .8s}
@@ -3002,10 +2989,7 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   .m-card .m-top i{flex:none;font-style:normal;font-size:13px;line-height:1;color:var(--accent)}
   .m-card b{display:block;font:700 14px/1.35 'Yomogi',var(--mincho);letter-spacing:.02em;color:var(--ink)}
   .m-card span.m-d{display:block;margin-top:2px;font-size:11px;line-height:1.4;color:var(--ink2);white-space:nowrap}
-  .m-island .m-card span.m-d{padding-left:28px}
   .m-grid .m-card:last-child:nth-child(odd){grid-column:1/-1}
-  .m-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule2)}
-  .m-foot a{display:inline-flex;align-items:center;min-height:38px;font-size:12px;letter-spacing:.06em;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
   /* 12業種 */
   .m-lead{margin:-4px 0 12px;font-size:12px;line-height:1.6;color:var(--ink2)}
   .m-shop{padding:0;overflow:hidden;border-top:3px solid var(--c)}
@@ -3037,11 +3021,45 @@ body.street .hud-intro,body.open .hud-intro{display:none}
   .cal-b small.x{white-space:normal;text-wrap:balance}
   .tl-c .sbar{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
   .d-act .act-real{flex:none;padding:0 8px;font-size:11px;letter-spacing:.02em}
-  .d-act .cta{min-width:0;padding:0 10px;font-size:11.5px;letter-spacing:.04em;white-space:nowrap}
+  .d-act .act-cta{min-width:0;padding:0 10px;font-size:11.5px;letter-spacing:.04em;white-space:nowrap}
+}
+@media(max-width:374px){
+  .d-act{gap:6px;padding-inline:10px}
+  .d-act .act-cta{flex:0 1 auto;text-align:center;text-wrap:balance;white-space:normal;line-height:1.5;padding:5px 8px}
 }
 /* ②しごとの現場：本物の18秒ハイブリッドWeb CM（前半：実写MP4＋CM字幕 / 後半：本物日本語専用画面＋相談CTA静止・上部バー等ノイズなし） */
 .biz-mv{margin:0 0 16px;border-radius:14px;overflow:hidden;background:#141E22;box-shadow:0 14px 32px -18px rgba(15,30,42,.42)}
 #stPane .biz-mv{display:none}
+/* 業種の紹介と操作できるツールを同時に表示する。 */
+#stPane .ba-story{
+  --sw:min(56%,clamp(210px,calc(79vh - 205px),calc(50vh - 36px)),350px);
+  grid-template-columns:minmax(0,var(--sw)) minmax(0,1fr);
+  align-items:center;gap:clamp(14px,2vw,26px);padding:12px 16px;
+  background:var(--paper2);border-bottom:1px solid var(--rule);
+}
+#stPane .ba.story{border-color:var(--rule)}
+#stPane .sy-stage{width:100%}
+.sy-guide{width:100%;max-width:270px;display:grid;gap:10px;align-content:center;justify-items:start}
+.sy-guide strong{font:700 18px/1.5 var(--gothic);color:var(--ink)}
+.sy-guide p{font-size:13px;line-height:1.75;color:var(--ink2)}
+#stPane .sy-skip{width:auto;max-width:100%;min-height:40px;font:700 13px/1.45 var(--gothic);padding:8px 16px;color:var(--paper);background:var(--ink);animation:none;box-shadow:none}
+#stPane .sy-skip:hover{opacity:.85}
+#stPane .sy-cap span{font-size:max(12px,5.2cqw)}
+#stPane .sy-cap span.sm{font-size:max(11px,5cqw)}
+#stPane .sy-tap{font-size:max(10px,3cqw)}
+#stPane .ba-story[hidden]{display:none}
+@media(min-width:761px){
+  .sy-guide{min-width:0;text-wrap:pretty}
+  .sy-guide strong{font-size:clamp(15px,1.5vw,18px);text-wrap:balance}
+  #stPane .sy-skip{padding-inline:10px}
+}
+@media(max-width:760px){
+  #stPane .ba-story{grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
+  #stPane .sy-stage{width:clamp(216px,32vh,290px);max-width:100%}
+  .sy-guide{justify-items:center}
+  .sy-guide strong,.sy-guide p{display:none}
+  #stPane .sy-skip{width:100%}
+}
 .bm-stage{position:relative;aspect-ratio:16/9;min-height:230px;background:#141E22;overflow:hidden;user-select:none}
 .bm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease}
 .bm-stage[data-phase="ui"] .bm-vid,.bm-stage[data-phase="cta"] .bm-vid{opacity:0;pointer-events:none}
@@ -3093,6 +3111,162 @@ body.street .hud-intro,body.open .hud-intro{display:none}
 .rb-pop{position:absolute;left:50%;top:-6px;pointer-events:none;font-size:15px;line-height:1;opacity:0;animation:rbPop .9s ease-out forwards}
 @keyframes rbPop{0%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),0) scale(.6)}65%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)*1.6),-26px) scale(1.15)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)*2),-38px) scale(.85)}}
 .seal,.stamps,.finale,.jump button.done::after{display:none!important}
+/* 島の広場でのお出迎え */
+.hud-intro{top:90px;padding:8px 14px;font-size:13px}
+.robot .figure{display:block;position:relative;transform-origin:42% 93%}
+.robot .figure .waving-hand,.robot .salute{display:none}
+.robot.greeting .body{transform:translate(-42%,-93%) scale(var(--host));transform-origin:42% 93%}
+.robot.greeting .bubble{
+  left:42%;bottom:calc(100% + 7px);padding:10px 21px 11px;border-radius:21px;
+  transform-origin:50% 100%;transform:translateX(-50%) scale(calc(var(--speech) * var(--inv) / var(--host)));
+  background:#fffcf3;color:#254646;font-size:17px;line-height:1.5;
+  box-shadow:0 4px 0 #dac7a0,0 7px 22px #1020213d;
+}
+.robot.greeting .bubble:after{bottom:-6px;box-shadow:3px 3px 0 #dac7a0}
+.robot.greeting .bubble strong{display:block;font-size:21px;line-height:1.4;letter-spacing:.04em}
+.robot.greeting .bubble small{display:block;color:#384d43;font-size:16px;line-height:1.5;letter-spacing:.04em}
+.robot.greeting .figure{animation:hello-hop .83s ease-out both}
+.robot.greeting .salute{display:block;position:absolute;inset:0;width:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px #a15a18aa);animation:hello-light 2.4s ease-out both}
+.robot.greeting .rb .figure img:first-child{animation:none}
+@supports (clip-path:polygon(0 0,100% 0,0 100%)){
+  .robot.greeting .figure img:first-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 72%,23% 72%,29% 59%,22% 54%,16% 47%,0 47%)}
+  .robot.greeting .figure .waving-hand{display:block;position:absolute;inset:0;transform-origin:26% 63%;
+    clip-path:polygon(0 47%,16% 47%,22% 54%,30% 59%,24% 72%,0 72%);animation:hello-wave 1.9s .36s ease-in-out both}
+}
+@keyframes hello-hop{0%{transform:translateY(3px) rotate(0)}32%{transform:translateY(-6px) rotate(-5deg)}57%{transform:translateY(1px)}76%{transform:translateY(-1px) rotate(3deg)}100%{transform:none}}
+@keyframes hello-wave{0%,100%{transform:rotate(0)}13%,46%,78%{transform:rotate(-36deg)}28%,62%,91%{transform:rotate(9deg)}}
+@keyframes hello-light{0%,12%{opacity:0;transform:scale(.6)}27%,60%,83%{opacity:1;transform:scale(1.04)}45%,72%{opacity:.74;transform:scale(.91)}100%{opacity:0;transform:scale(1.09)}}
+body.open .services,body.street .services{display:none}
+.mobile-company,.industry-mobile{display:none}
+.services{position:fixed;z-index:5;bottom:18px;left:49%;transform:translateX(-50%);width:min(1160px,calc(100% - 134px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.services button{
+  --tone:#256d69;--tile:#d7eee6;--edge:#d8c49f;
+  display:flex;align-items:center;padding:11px 12px;gap:9px;text-align:left;
+  background:#fffcf3;color:#213d40;border-radius:19px;
+  box-shadow:0 4px 0 var(--edge),0 8px 18px #09232d40;transition:transform .2s ease,box-shadow .2s ease;
+}
+.services .by-industry{--tone:#a54234;--tile:#fff4dc;--edge:#843a2d;background:#b84d3c;color:#fffdf8}
+.by-industry .svc-arrow,.services .by-industry small{color:#fff8e7}
+.services [data-service=hp]{--tone:#ae513f;--tile:#fce2d7}
+.services [data-service=lec]{--tone:#975a12;--tile:#ffedbb}
+.svc-icon{display:grid;place-items:center;color:var(--tone);flex:none;width:39px;height:39px;border-radius:50%;background:var(--tile)}
+.svc-icon svg{width:25px}
+.services b,.services small{display:block;font:700 16px/1.5 var(--gothic);letter-spacing:.02em;white-space:nowrap}
+.services small{font-size:12px;color:#586663;letter-spacing:0;margin-top:2px}
+.svc-arrow{color:var(--tone);margin-left:auto;flex:none}
+@media(hover:hover){.services button:hover{transform:translateY(-5px);box-shadow:0 4px 0 #edc173,0 10px 18px #09232d60}}
+.services button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--edge)}
+@media(min-width:761px) and (max-width:1250px){
+  .services{gap:8px;width:calc(100% - 108px);left:48%}
+  .services button{padding:12px 10px;gap:8px}
+  .services b{font-size:15px}
+  .services small{font-size:11px}
+  .svc-arrow{width:12px}
+  .svc-icon{width:35px;height:35px}
+}
+@media(min-width:761px) and (max-width:1110px){
+  .services small,.svc-arrow{display:none}
+  .services button{justify-content:center}
+  .services b{font-size:14px}
+}
+@media(min-width:761px) and (max-width:880px){
+  .services{width:calc(100% - 92px);left:46.6%}
+  .services button{gap:5px;padding:10px 5px}
+  .services b{font-size:13px;letter-spacing:0}
+  .svc-icon{width:30px;height:30px}
+  .svc-icon svg{width:20px}
+}
+@media(min-width:761px) and (max-height:559px){
+  .services small{display:none}
+  .services button{padding-block:8px}
+  .svc-icon{width:30px;height:30px}
+  .svc-icon svg{width:20px}
+  .services{bottom:12px}
+}
+@media(max-width:760px){
+  /* スマホでは４つの入口を１枚の案内板に。業種別の見本を先頭に置く。 */
+  .services{position:relative;left:auto;bottom:auto;width:auto;transform:none;z-index:4;margin:14px 14px 0;
+    grid-template-columns:1fr;gap:0;border-radius:18px;background:#fffcf3;
+    box-shadow:0 3px 0 #d8c49f,0 7px 15px #09232d18}
+  .services button,.services button:hover,.services button:active{
+    position:relative;padding:12px 15px;gap:12px;border-radius:0;background:none;box-shadow:none;transform:none}
+  .services button:last-child{border-radius:0 0 18px 18px}
+  .services button:focus-visible{outline:3px solid var(--tone);outline-offset:-4px}
+  .services button+button+button::before{content:"";position:absolute;top:0;left:67px;right:15px;height:1px;background:#213d4024}
+  .services button:active{background:#f5ecdc}
+  .industry-desktop{display:none}
+  .industry-mobile{display:block}
+  .services b{font-size:16px;line-height:1.45;letter-spacing:.035em;white-space:normal}
+  .services small{font-size:12px;line-height:1.5;margin-top:1px}
+  .svc-icon{width:40px;height:40px}
+  .svc-icon svg{width:25px}
+  .services .by-industry,.services .by-industry:hover,.services .by-industry:active{
+    border-radius:18px 18px 0 0;
+    background:#b84d3c;color:#fffdf8;padding-block:14px}
+  .services .by-industry:active{background:#a34232}
+  .services .by-industry:focus-visible{outline-color:#fff4dc}
+  .by-industry b{display:flex;align-items:center;gap:8px}
+  .by-industry em{font:700 11px/1.6 var(--gothic);padding:0 6px;color:#853423;background:#fff2cc;border-radius:5px;letter-spacing:0}
+  .robot.greeting .bubble{padding:5px 14px;border-radius:15px}
+  .robot.greeting .bubble strong{font-size:17px}
+  .robot.greeting .bubble small{font-size:13.5px}
+  .island-links{display:flex;align-items:center;justify-content:space-evenly;gap:0;max-width:480px;margin:auto}
+  .island-links button{font:700 12px/1.5 var(--gothic);color:var(--ink2);min-height:44px;padding:0 4px}
+  .island-links button:hover{text-decoration:underline;text-underline-offset:4px}
+  .island-links #mIntroBtn{display:flex;align-items:center;gap:4px;color:var(--teal)}
+  .mobile-company{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:700;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .robot.greeting .figure,.robot.greeting .figure .waving-hand,.robot.greeting .salute{animation:none}
+  .services button{transition:none}
+}
+/* 小さめのノートPCでは、上の建物の看板を広場から離す */
+@media(min-width:761px){
+  .world .pin[data-go=bistro]{left:34%!important;top:20%!important}
+  .world .pin[data-go=office]{left:68%!important;top:20%!important}
+}
+@media(min-width:761px) and (max-height:690px){
+  .world .pin[data-go=bistro] b small{display:none}
+  .world .pin[data-go=bistro] b,.world .pin[data-go=office] b{font-size:12px;padding:5px 9px}
+  .robot.greeting .bubble{padding:7px 13px}
+  .robot.greeting .bubble strong{font-size:18px}
+}
+@media(min-width:761px) and (max-height:575px){
+  .world .pin[data-go=bistro]{left:31%!important}
+  .world .pin[data-go=office]{left:71%!important}
+  .robot.greeting .bubble small{display:none}
+  .robot.greeting .bubble{font-size:14px}
+  .hud-intro{top:19px;left:304px}
+  .hud-tr .hp-classic{display:none}
+}
+@media(max-width:365px){
+  .hud-tl .brand-ic{display:none}
+  .hud-tl .brand{font-size:12px;letter-spacing:0}
+  .hud-tr .mode button{padding:0 6px}
+  .hud-tr .cta{padding:0 7px}
+  .services button{padding:9px;gap:8px}
+  .services small{font-size:11px}
+  .services button+button+button::before{left:57px}
+  .services .by-industry b{gap:5px;font-size:15px}
+  .island-links button{padding:0 2px;font-size:11.5px}
+}
+@media(min-width:761px) and (max-height:510px){
+  body:not(.street) .world .pin[data-go] b{display:none}
+  body:not(.street) .world .pin[data-go]:is(:hover,:focus-visible,.hov){z-index:9}
+  body:not(.street) .world .pin[data-go]:is(:hover,:focus-visible,.hov) b{display:block}
+  body:not(.street) .world .pin[data-go] i{width:26px;height:26px;font-size:13px}
+  body:not(.street) .hud-tl{height:40px;display:flex;gap:6px;padding:5px 9px}
+  body:not(.street) .hud-tl .catch{display:none}
+  body:not(.street) .hud-tl .brand-ic{width:25px;height:25px}
+  body:not(.street) .hud-intro{left:262px}
+  .robot.greeting .bubble{padding:6px 10px}
+  .robot.greeting .bubble strong{font-size:16px}
+}
+.robot.greeting .rb{width:128px;height:128px;position:absolute;left:-26.88px;top:-59.52px;transform:scale(.5);transform-origin:42% 93%}
+.robot.greeting .body{height:64px}
+.robot.greeting .figure img{width:128px;height:128px}
+
+
 </style>
 </head>
 <body>
@@ -3178,30 +3352,56 @@ body.street .hud-intro,body.open .hud-intro{display:none}
       <button class="pin spin" data-s12="estate" style="left:72.7%;top:76.5%" aria-label="11 不動産・管理でできることを見る"><i>11</i><b><span class="l">不動産・管理</span><span class="s">不動産</span></b></button>
       <button class="pin spin" data-s12="office_pro" style="left:85.7%;top:76.5%" aria-label="12 士業・事務所でできることを見る"><i>12</i><b><span class="l">士業・事務所</span><span class="s">士業</span></b></button>
     </div>
-    <div class="robot" id="robot" aria-hidden="true">
+    <div class="robot greeting" id="robot" aria-hidden="true">
       <div class="body">
-        <span class="bubble" id="bubble">ようこそ！ まずは①「業種別の導入見本」から<br>のぞいてみてね</span>
+        <span class="bubble" id="bubble"><strong>ようこそ、ココロの島へ！</strong><small>どんなお手伝いをしましょうか？</small></span>
         <span class="shadow" id="rbShadow"></span>
-        <span class="rb" id="rb"><img src="assets/web/cocorobot-clay.webp" width="64" height="64" alt=""></span>
+        <span class="rb" id="rb">
+          <span class="figure">
+            <img src="assets/web/cocorobot-clay.webp" width="64" height="64" alt="">
+            <img class="waving-hand" src="assets/web/cocorobot-clay.webp" width="64" height="64" alt="">
+            <svg class="salute" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M5 38 0 30M0 46l-9-3" stroke="#ffdf82" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M80 31q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11M90 22q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7" fill="#ffdf82"/>
+            </svg>
+          </span>
+        </span>
       </div>
     </div>
   </div>
 </main>
+<nav class="services" aria-label="業種やサービスから選ぶ">
+  <button type="button" class="by-industry" data-go="bistro" data-greeting="カフェやパン屋さんなど、<br>12業種の見本を試せるよ！">
+    <span class="svc-icon"><svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v11h22V16M5 5h22l2 7a4.3 4.3 0 0 1-8.6 0 4.4 4.4 0 0 1-8.8 0 4.3 4.3 0 0 1-8.6 0zM13 5l-1.4 7M19 5l1.4 7M10 27v-7h6v7M21 20h2"/></svg></span>
+    <span class="industry-desktop"><b>12業種から探す</b><small>カフェ・美容室などの見本</small></span>
+    <span class="industry-mobile"><b>自分の業種から探す<em>12業種</em></b><small>カフェ・美容室などの見本を試す</small></span>
+    <svg class="svc-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+  </button>
+  <button type="button" data-service="ba" data-greeting="予約やシフトの管理を、<br>もっと楽にしよう！" aria-controls="drawer">
+    <span class="svc-icon"><svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M10 3v5m12-5v5M5 12h22m-16 7 3.5 3.5L21 16"/></svg></span>
+    <span><b>業務管理ツール</b><small>予約やシフトをまとめたい</small></span>
+    <svg class="svc-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+  </button>
+  <button type="button" data-service="hp" data-greeting="あなたのお店に合う見本を<br>一緒に探そう！" aria-controls="drawer">
+    <span class="svc-icon"><svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="21" rx="3"/><path d="M3 11h26M8 8h.2m3.8 0h.2M8 16h6v6H8zm10 0h6m-6 5h4"/></svg></span>
+    <span><b>ホームページ制作</b><small>お店や会社の魅力を伝えたい</small></span>
+    <svg class="svc-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+  </button>
+  <button type="button" data-service="lec" data-greeting="パソコンが初めての方も<br>大歓迎だよ！" aria-controls="drawer">
+    <span class="svc-icon"><svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="3" width="10" height="17" rx="5"/><path d="M7 14v1a9 9 0 0 0 18 0v-1M16 24v5m-5 0h10M11 9h3m-3 4h3"/></svg></span>
+    <span><b>IT講演・研修</b><small>パソコンやAIの使い方を学びたい</small></span>
+    <svg class="svc-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+  </button>
+</nav>
 
 <p class="m-st-title" aria-hidden="true">業種別の導入見本</p>
 <div class="m-page" id="mPage">
-  <section class="m-island" aria-label="できること一覧">
-    <h2 class="m-h">できること一覧<button type="button" class="m-intro-btn" id="mIntroBtn">▶ 紹介CM</button></h2>
-    <button type="button" class="m-main" data-go="bistro"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg></span><b>業種別の導入見本を見る（12業種）</b><i aria-hidden="true">→</i></button>
-    <div class="m-grid">
-      <button type="button" class="m-card m-one" data-go="office"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span><b>業務ツール・HP制作</b><i aria-hidden="true">→</i></button>
-      <button type="button" class="m-card m-one" data-go="books"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><b>自社アプリ・著書</b><i aria-hidden="true">→</i></button>
-      <button type="button" class="m-card m-one" data-go="post"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>お知らせ・メルマガ</b><i aria-hidden="true">→</i></button>
-      <button type="button" class="m-card m-one" data-go="info"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>会社案内・ご相談</b><i aria-hidden="true">→</i></button>
-      <button type="button" class="m-card m-one" data-go="quiz"><span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>講演・研修・学習</b><i aria-hidden="true">→</i></button>
-    </div>
-    <p class="m-foot"><a href="company/" target="_blank" rel="noopener">会社サイトへ ↗</a><a href="https://cocoroai-contact.super-night-76d8.workers.dev" target="_blank" rel="noopener">無料相談フォーム</a></p>
-  </section>
+  <nav class="m-island island-links" aria-label="会社とお知らせ">
+    <button type="button" data-go="info">会社案内</button>
+    <button type="button" data-go="books" aria-label="自社アプリ・著書">アプリ・著書</button>
+    <button type="button" data-go="post" aria-label="お知らせ・メルマガ">お知らせ</button>
+    <button type="button" id="mIntroBtn"><span aria-hidden="true">▶</span>紹介CM</button>
+  </nav>
   <section class="m-street" aria-label="業種別の導入見本（12業種）">
     <h2 class="m-h">業種別の導入見本（12業種）</h2>
     <div class="m-grid">
@@ -3222,8 +3422,7 @@ body.street .hud-intro,body.open .hud-intro{display:none}
 </div>
 
 <button type="button" class="hud hud-back to-island" id="toIsland">← 島に戻る</button>
-<button type="button" class="hud hud-go-st" data-go="bistro">業種別の導入見本を見る →</button>
-<button type="button" class="hud hud-intro" id="hudIntro">▶ 10秒CMを見る</button>
+<button type="button" class="hud hud-intro" id="hudIntro"><span aria-hidden="true">▶</span> 紹介CMを見る</button>
 <header class="hud hud-tl plate">
   <img class="brand-ic" src="assets/web/cocorobot-clay.webp" width="34" height="34" alt="">
   <p class="brand">ココロＡＩ合同会社</p>
@@ -3432,7 +3631,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
           <p class="ba-lead" id="baInd" aria-live="polite"></p>
         </div>
         <div class="ba" id="ba">
-          <button type="button" class="ba-replay" id="baReplay" hidden>🎬 ストーリーを見る</button>
+          <button type="button" class="ba-replay" id="baReplay" hidden>▶ 紹介アニメを見る</button>
           <div class="ba-story" id="baStory" hidden></div>
           <div class="ba-head">
             <span class="face-w"><svg class="face" id="baFace" viewBox="0 0 42 42" aria-hidden="true"></svg></span>
@@ -3828,6 +4027,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
           <dt>拠点</dt><dd>本店：東京都中央区銀座1丁目12番4号 N&amp;E BLD.6F<br>対応エリア：関東を中心に、全国オンライン対応</dd>
           <dt>事業</dt><dd>業務ツール・アプリ開発／ホームページ制作／LINE公式・ミニアプリ／IT・AIの講演・研修</dd>
         </dl>
+        <a class="mobile-company" href="company/" target="_blank" rel="noopener">会社サイトへ ↗</a>
         <ol class="flow" aria-label="ご依頼の流れ">
           <li><b>1</b>ご相談<br>（無料）</li><li><b>2</b>ヒアリング</li><li><b>3</b>お見積もり<br>ご契約</li><li><b>4</b>制作・公開<br>サポート</li>
         </ol>
@@ -3964,7 +4164,7 @@ Bistro COCOROです。となりの「ココロのパン屋さん」も、どう�
     </div>
     <p class="im-services">ホームページ制作・業務管理・ITとAIの講演</p>
     <div class="im-vid-w" id="imVidW">
-      <video id="imVid" src="assets/web/intro-cm.mp4" poster="assets/web/intro-cm-poster.webp" muted playsinline webkit-playsinline="true" preload="auto"></video><button type="button" class="vid-play" id="imPlayBtn" hidden>▶ 再生する</button>
+      <video id="imVid" data-src="assets/web/intro-cm.mp4" poster="assets/web/intro-cm-poster.webp" muted playsinline webkit-playsinline="true" preload="none"></video><button type="button" class="vid-play" id="imPlayBtn" hidden>▶ 再生する</button>
       <div class="im-ui" aria-hidden="true">
         <div class="im-board">
           <div class="im-b-hd"><span style="display:inline-flex;align-items:center;gap:6px"><img src="assets/web/cocorobot-clay.webp" width="22" height="22" alt="" style="border-radius:50%;background:#fff;padding:1px">工務店の業務ボード例</span><small>御社仕様にカスタマイズ</small></div>
@@ -4144,6 +4344,10 @@ function apply(){
   world.style.transform=`translate3d(${cam.x}px,${cam.y}px,0) scale(${cam.k})`;
   world.style.setProperty('--inv',1/cam.k);
   world.style.setProperty('--rs',Math.max(1,.66/cam.k));
+  // お出迎えは島の大きさに合わせ、拡大・縮小中もピンの間に収める。
+  const size=isMobile()?clamp(innerWidth*.17,54,85):clamp(cam.k*103,66,134);
+  world.style.setProperty('--host',size/64/cam.k);
+  world.style.setProperty('--speech',isMobile()?clamp(innerWidth/390,.9,1.18):clamp(cam.k,.80,1.15));
 }
 function area(open){
   const m=isMobile(), vw=innerWidth, vh=innerHeight;
@@ -4151,7 +4355,7 @@ function area(open){
   const dw=Math.round(drawer.getBoundingClientRect().width)||Math.min(680,Math.round(vw*.58));
   const l=(scene==='street'&&!m)?Math.round($('.hud-bl').getBoundingClientRect().right)+10:0, t=m?(open?52:96):52;
   const r=(!m&&open)?dw:0;
-  const b=m?(open?Math.min(vh*.84,780):84):18;
+  const b=scene==='island'&&!m ? (vh<560?64:92) : 18;
   return {l,t,w:vw-l-r,h:Math.max(120,vh-t-b)};
 }
 function fitView(){
@@ -4259,7 +4463,10 @@ addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{limits();flyT
 /* ───────── ココロボちゃん ───────── */
 let pos=px(HUB), walkToken=0, current=null;
 function placeRobot(){robot.style.transform=`translate3d(${pos[0]}px,${pos[1]}px,0)`}
-function hideBubble(){$('#bubble').classList.add('off')}
+function hideBubble(){
+  robot.classList.remove('greeting');
+  $('#bubble').classList.add('off');
+}
 /* ミニチュアの駒のように「ぽんっ」と放物線で跳んで進む（着地で軽く弾む。足元の影は、跳ぶと小さく薄くなる） */
 const rb=$('#rb'),rbShadow=$('#rbShadow'),rbBody=$('.robot .body');
 function pose(lift,tilt,sx=1,sy=1){
@@ -4304,7 +4511,7 @@ function walk(path,token){
   });
 }
 async function go(id,hpFirst=false){
-  if(!SPOTS[id]||id==='street')return;
+  if(!SPOTS[id]||id==='street'||sceneBusy)return;
   if(scene==='street')await exitStreet(true);
   if(current===id&&drawerOpen)return;
   const token=++walkToken;
@@ -4340,7 +4547,7 @@ function showDrawer(id){
   if(isMobile())drawer.scrollTop=0;
   drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');
   body.classList.add('open');drawerOpen=true;
-  setTimeout(()=>$('#dTitle').focus({preventScroll:true}),80);
+  setTimeout(()=>{if(drawerOpen&&current===id&&!drawer.contains(document.activeElement))$('#dTitle').focus({preventScroll:true})},80);
   fitPhones();setAct(id);
   if(id==='office'&&window.__ba)setTimeout(()=>window.__ba.cmpRedraw(),30);
   const back=$('#dBack');back.hidden=!(scene==='street'&&streetKey&&id!=='street');if(!back.hidden)back.textContent='← '+S12[streetKey].name+'にもどる';
@@ -4372,6 +4579,7 @@ $('#stNudgeGo').onclick=()=>{stNudgeShrunk=true;hideStreetNudge();go('bistro')};
 $('#stNudgeX').onclick=()=>{clearTimeout(stNudgeShrinkT);stNudgeShrunk=true;$('#stNudge').classList.add('mini')};
 function hideDrawer(){
   hideKudos();hideStreetNudge();
+  if(scene==='street')returnAll();
   drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');
   body.classList.remove('open');drawerOpen=false;
 }
@@ -4380,9 +4588,38 @@ function closeDrawer(){
   hideDrawer();current=null;
   $$('.pin').forEach(p=>p.classList.remove('on'));
   flyTo(fitView(),900);
-  const pin=$(`.pin[data-go="${id}"]`);if(pin)pin.focus({preventScroll:true});
+  const pin=id==='street'
+    ? $((isMobile()?'.m-street button':'.spin')+'[data-s12="'+streetKey+'"]')
+    : serviceTrigger||$(`.pin[data-go="${id}"]`);
+  serviceTrigger=null;
+  if(pin)pin.focus({preventScroll:true});
 }
 $('#dClose').onclick=closeDrawer;
+
+/* 島の案内から直接、目的のタブを開く。既存のスポットとドロワーを共用。 */
+const greetingText=$('#bubble').innerHTML;
+let serviceTrigger=null, greetingTimer=0;
+$$('.services button').forEach(btn=>{
+  const tab=btn.dataset.service, id=btn.dataset.go||(tab==='lec'?'quiz':'office');
+  const pin=$('.pin[data-go="'+id+'"]');
+  const hint=on=>{
+    pin.classList.toggle('hov',on);
+    if(robot.classList.contains('greeting'))$('#bubble').innerHTML=on?btn.dataset.greeting:greetingText;
+  };
+  btn.onpointerenter=e=>{if(e.pointerType==='mouse')hint(true)};
+  btn.onpointerleave=()=>hint(false);
+  btn.onfocus=()=>{if(!isMobile())hint(true)};
+  btn.onblur=()=>hint(false);
+  // 業種の入口は他の data-go と同じ経路でお店通りを開く。
+  if(!tab){btn.addEventListener('click',()=>hint(false));return}
+  btn.onclick=()=>{
+    hint(false);
+    if(sceneBusy)return;
+    serviceTrigger=btn;
+    go(id);
+    $('.spot[data-spot="'+id+'"] [data-tab="'+tab+'"]').click();
+  };
+});
 
 /* スマホ枠：中身は本物の比率のまま、ドロワーの高さに合わせて枠ごと縮小 */
 function fitPhones(){
@@ -4403,9 +4640,10 @@ $$('.spot').forEach(sec=>{
   tabs.forEach(t=>t.addEventListener('click',()=>{
     tabs.forEach(o=>o.setAttribute('aria-selected',o===t));
     $$('.panel',sec).forEach(p=>p.hidden=p.dataset.panel!==t.dataset.tab);
-    $('#dBody').scrollTop=0;fitPhones();
+    $('#dBody').scrollTop=0;
+    if(isMobile())drawer.scrollTop=0;
+    fitPhones();
     if(sec.dataset.spot==='office'||sec.dataset.spot==='quiz'){
-      if(isMobile())drawer.scrollTop=0;
       setAct(sec.dataset.spot);
       if(sec.dataset.spot==='office')scheduleStreetNudge('office');
     }
@@ -4487,7 +4725,7 @@ $('#actReal').addEventListener('click',e=>{
   const to=e.currentTarget.dataset.actTo||a.to;
   if(tab){const t=$(`.spot[data-spot="${id}"] [data-tab="${tab}"]`);if(t&&t.getAttribute('aria-selected')!=='true')t.click()}
   const f=$(to||`.spot[data-spot="${id}"] .spot-foot`);if(!f)return;
-  const db=$('#dBody');db.scrollTo({top:db.scrollTop+f.getBoundingClientRect().top-db.getBoundingClientRect().top-60,behavior:reduce?'auto':'smooth'});
+  const db=isMobile()?drawer:$('#dBody');db.scrollTo({top:db.scrollTop+f.getBoundingClientRect().top-db.getBoundingClientRect().top-60,behavior:reduce?'auto':'smooth'});
   f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');
   setTimeout(syncAct,380);
 });
@@ -4875,12 +5113,12 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     return `<svg class="fc" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${bg}"/><path d="M8 40c1-8 6-11 12-11s11 3 12 11z" fill="#fff" opacity=".85"/><circle cx="20" cy="19" r="9" fill="#f6dcc5"/>${st===0?`<path d="M11 18c0-7 4-10 9-10s9 3 9 10c-2-3-5-5-9-5s-7 2-9 5z" fill="${hair}"/>`:st===1?`<path d="M10.5 22c-1-9 3-14 9.5-14s10.5 5 9.5 14l-2-5c-2-2-5-3-7.5-3s-5.5 1-7.5 3z" fill="${hair}"/>`:st===2?`<path d="M11 17c1-6 5-9 9-9s8 3 9 9c-3-2-6-2-9-1-3-1-6-1-9 1z" fill="${hair}"/><circle cx="28" cy="11" r="3" fill="${hair}"/>`:`<path d="M11 19c-1-7 4-11 9-11s10 4 9 11l-1-3c-3 1-12 1-16 0z" fill="${hair}"/>`}<circle cx="16.5" cy="20" r="1.2" fill="#3b2a20"/><circle cx="23.5" cy="20" r="1.2" fill="#3b2a20"/><path d="M17 23.6c1.6 1.4 4.4 1.4 6 0" stroke="#3b2a20" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="14.5" cy="22.8" r="1.4" fill="#f3a5a0" opacity=".6"/><circle cx="25.5" cy="22.8" r="1.4" fill="#f3a5a0" opacity=".6"/></svg>`};
   const isPet=n=>/ちゃん|くん/.test(n);
   let popT=0;const pop=$('#baPop');
-  let seen=0,popDone=false,baView='cmp',introT=[],introOn=false,introDone={},swapBusy=false,afterSwap=null;
+  let seen=0,popDone=false,baView='cmp',introT=[],introOn=false,introDone={},swapBusy=false;
   const cmpOK=()=>!isMobile()&&drawer.offsetWidth>=560;
   const hidePop=()=>{if(pop){pop.classList.remove('on');pop.hidden=true}};
   const showPopLater=()=>{hidePop();seen=0;popDone=false};
   setInterval(()=>{ /* Beforeが画面に見えている時間を数えて、約1.8秒でポップ */
-    if(popDone||introOn||st[cur]||(baView==='cmp'&&cmpOK())||!pop||!ba.offsetParent||document.hidden||!drawerOpen){seen=0;return}
+    if(popDone||introOn||syOn||st[cur]||(baView==='cmp'&&cmpOK())||!pop||!ba.offsetParent||document.hidden||!drawerOpen){seen=0;return}
     seen+=200;if(seen>=(reduce?400:3800)){popDone=true;pop.hidden=false;requestAnimationFrame(()=>pop.classList.add('on'))}
   },200);
   /* ── BEFORE：A 手書きノート／B ホワイトボード／C Excel ── */
@@ -5088,7 +5326,7 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     bodyEl.classList.add('swap');swapBusy=true;
     const toAfter=!st[cur];
     timer=setTimeout(()=>{fn();draw();bodyEl.classList.remove('swap');if(toAfter&&st[cur]){ba.classList.remove('sweep');void ba.offsetWidth;ba.classList.add('sweep')}
-      swapBusy=false;if(afterSwap){const f=afterSwap;afterSwap=null;f()}},280);
+      swapBusy=false;},280);
   };
   /* ── ショート動画風の2ステップ導入：①いまのやり方（約1.8秒）→ ②専用ツールへ自動で切り替え ── */
   const introEl=$('#baIntro');
@@ -5133,21 +5371,14 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       steps:['請求','入金照合','一覧管理']}
   };
   const getStory=()=>{const g=GG(cur);if(OV&&g&&g.story)return g.story;return BIZ_STORY[cur]||null};
-  const storyEl=$('#baStory'),replayEl=$('#baReplay'),sySeenMem={};
-  let syOn=false,syT=0,sySc=0,syFitT=[];
-  const sySeen=k=>{if(sySeenMem[k])return true;try{return sessionStorage.getItem('cocoroStory:'+k)==='1'}catch(e){return false}};
-  const syMark=k=>{sySeenMem[k]=1;try{sessionStorage.setItem('cocoroStory:'+k,'1')}catch(e){}};
-  const stopStory=()=>{clearTimeout(syT);syFitT.forEach(clearTimeout);syFitT=[];if(!syOn)return;syOn=false;sySc=0;ba.classList.remove('story');storyEl.classList.remove('fin');storyEl.hidden=true;storyEl.innerHTML=''};
-  /* 舞台とボタンを、いま見えている範囲に収める（「スキップして今すぐ触る」が画面の外へ出ないように） */
-  const fitStory=auto=>{if(!syOn)return;let lim=innerHeight;for(let e=ba.parentElement;e&&e!==document.body;e=e.parentElement){if(/auto|scroll/.test(getComputedStyle(e).overflowY)){lim=Math.min(lim,e.getBoundingClientRect().bottom);break}}
-    if(innerWidth<=760){ /* スマホ：動画は横幅いっぱい近く（最大340px）。入りきらない高さのときは、ボタンが見えるところまで少しだけ送る */
-      const d=$('#dBody'),vis=d?d.clientHeight:innerHeight,w=storyEl.clientWidth-12;
-      storyEl.style.setProperty('--sw',Math.round(Math.max(Math.min(w,280),Math.min(w,340,(vis-76)*.8)))+'px');
-      if(d&&auto===true){const k=$('.sy-skip',storyEl),dr=d.getBoundingClientRect(),ov=k?k.getBoundingClientRect().bottom+10-dr.bottom:0;
-        if(ov>0)d.scrollTop+=Math.max(0,Math.min(ov,storyEl.getBoundingClientRect().top-dr.top-4))}
-      return}
-    const w=storyEl.clientWidth-20,avail=lim-storyEl.getBoundingClientRect().top-8-8-40-10-8;
-    storyEl.style.setProperty('--sw',Math.round(Math.min(w,460,Math.max(260,avail*.79)))+'px')};
+  const storyEl=$('#baStory'),replayEl=$('#baReplay');
+  let syOn=false,syT=0,sySc=0;
+  const stopStory=()=>{
+    clearTimeout(syT);
+    if(!syOn)return;
+    syOn=false;sySc=0;
+    ba.classList.remove('story');storyEl.hidden=true;storyEl.replaceChildren();
+  };
   const syScene=n=>{
     clearTimeout(syT);
     if(!ba.offsetParent){stopStory();return} /* 見えていないあいだは進めない */
@@ -5156,17 +5387,18 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     sySc=n;stage.dataset.sc=sc;
     $$('.sy-bars i',stage).forEach((b,i)=>{b.classList.remove('on','done');if(i<n-1)b.classList.add('done');if(i===n-1){b.style.setProperty('--d',t[i]+'ms');void b.offsetWidth;b.classList.add('on')}});
     {const c=s.cap[sc-1],len=c.replace(/[ -~]/g,'').length+Math.ceil(c.replace(/[^ -~]/g,'').length/2);$('.sy-cap',stage).innerHTML=`<span${len>=15?' class="sm"':''}>${c}</span>`}
-    const fin=n===seq.length;storyEl.classList.toggle('fin',fin);$('.sy-skip',storyEl).textContent=fin?'実際にさわってみる ▶':'スキップして今すぐ触る →';
-    syT=setTimeout(()=>{if(fin)endStory(false);else syScene(n+1)},t[n-1])};
-  const alignTool=()=>{if(innerWidth>760||!OV||syOn)return;const d=$('#dBody'),tb=$('#stTabs'),pn=$('#stPane');if(!d||!tb||!pn||!ba.offsetParent||!pn.contains(ba))return;
-    d.scrollTop=0;const dy=pn.getBoundingClientRect().top-d.getBoundingClientRect().top-tb.offsetHeight-6;if(dy>0)d.scrollTop=dy};
+    syT=setTimeout(()=>{if(n===seq.length)endStory(false);else syScene(n+1)},t[n-1])};
+  const toolScroll=()=>isMobile()?drawer:$('#dBody');
   const endStory=skip=>{
-    if(!syOn)return;stopStory();
-    introDone[cur]=1;baView=OV?'one':'cmp';st[cur]=st[cur]||[];draw();
-    if(!reduce){bodyEl.classList.remove('bi-in');void bodyEl.offsetWidth;bodyEl.classList.add('bi-in');ba.classList.remove('sweep');void ba.offsetWidth;ba.classList.add('sweep');introT.push(setTimeout(()=>bodyEl.classList.remove('bi-in'),600))}
-    if(skip){const b=$('#baTog [data-v="after"]');if(b)b.focus({preventScroll:true})}
-    /* スマホ：終わったら、固定のタブのすぐ下にツールが来る位置へそろえる（予約の中身が最初から見えるように） */
-    alignTool()};
+    if(!syOn)return;
+    // 下で日付や予約を操作していても、再描画も強制スクロールもしない。
+    const scroll=toolScroll(),top=bodyEl.getBoundingClientRect().top;
+    const focusInside=storyEl.contains(document.activeElement);
+    const wasInTool=storyEl.getBoundingClientRect().bottom<=scroll.getBoundingClientRect().top+80;
+    stopStory();
+    if(wasInTool)scroll.scrollTop+=bodyEl.getBoundingClientRect().top-top;
+    if(skip||focusInside)replayEl.focus({preventScroll:true});
+  };
   const playStory=()=>{
     const s=getStory(),art=s&&STORY_ART[s.id];if(!s||!art||!ba.offsetParent)return false;
     stopIntro();clearTimeout(timer);swapBusy=false;bodyEl.classList.remove('swap');hidePop();
@@ -5186,18 +5418,26 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       <div class="sy-bot" aria-hidden="true"><img src="${im(SY_BOT)}" alt="" decoding="async"></div>
       ${[[12,8,0],[84,20,.3],[6,52,.55],[90,58,.15],[50,4,.7]].map(p=>`<i class="sy-spk" style="--x:${p[0]}cqw;--y:${p[1]}cqw;--dl:${p[2]}s" aria-hidden="true">✦</i>`).join('')}
       <p class="sy-cap" aria-live="polite"></p></div>
-      <button type="button" class="sy-skip">スキップして今すぐ触る →</button>`;
-    syOn=true;syMark(s.id);storyEl.hidden=false;ba.classList.add('story');uchiEl.hidden=true;
-    fitStory(true);syFitT=[120,420,900].map(t=>setTimeout(()=>fitStory(true),t));
+      <div class="sy-guide">
+        <strong>${s.board}</strong>
+        <p>再生中も下のツールを試せます。<br>${GG(cur).hint||''}</p>
+        <button type="button" class="sy-skip" aria-controls="baBody">紹介を閉じて試す ↓</button>
+      </div>`;
+    syOn=true;storyEl.hidden=false;ba.classList.add('story');
     syScene(1);return true};
   storyEl.addEventListener('click',e=>{if(!syOn)return;
     if(e.target.closest('.sy-skip')){endStory(true);return}
     if(e.target.closest('.sy-stage')){const {seq}=syMeta(getStory());if(sySc<seq.length)syScene(sySc+1);else endStory(false)}});
   storyEl.addEventListener('keydown',e=>{if(syOn&&e.target.closest('.sy-stage')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const {seq}=syMeta(getStory());if(sySc<seq.length)syScene(sySc+1);else endStory(false)}});
-  replayEl.addEventListener('click',()=>{if(syOn)return;const d=$('#dBody');if(d&&ba.offsetParent){const dy=ba.getBoundingClientRect().top-d.getBoundingClientRect().top;if(dy<0||dy>40)d.scrollTop+=dy-6}
-    if(playStory()){const sg=$('.sy-stage',storyEl);if(sg)sg.focus({preventScroll:true})}});
-  addEventListener('resize',()=>fitStory());
-  const stopIntro=()=>{stopStory();introT.forEach(clearTimeout);introT=[];afterSwap=null;if(!introOn)return;introOn=false;ba.classList.remove('intro','intro2');introEl.hidden=true;bodyEl.classList.remove('bi-out','bi-in');bodyEl.style.maxHeight=''};
+  replayEl.addEventListener('click',()=>{
+    if(syOn||swapBusy||!playStory())return;
+    const stage=$('.sy-stage',storyEl);
+    stage.focus({preventScroll:true});
+    const scroll=toolScroll();
+    const dy=ba.getBoundingClientRect().top-$('#stTabs').getBoundingClientRect().bottom;
+    if(dy<0)scroll.scrollTop+=dy-8;
+  });
+  const stopIntro=()=>{stopStory();introT.forEach(clearTimeout);introT=[];if(!introOn)return;introOn=false;ba.classList.remove('intro','intro2');introEl.hidden=true;bodyEl.classList.remove('bi-out','bi-in');bodyEl.style.maxHeight=''};
   /* 導入中の表示は、いま見えている範囲に収める（スキップのボタンが画面の外へ出ないように） */
   const fitIntro=()=>{let lim=innerHeight;for(let e=ba.parentElement;e&&e!==document.body;e=e.parentElement){if(/auto|scroll/.test(getComputedStyle(e).overflowY)){lim=Math.min(lim,e.getBoundingClientRect().bottom);break}}
     const h=Math.round(lim-bodyEl.getBoundingClientRect().top-10);bodyEl.style.maxHeight=Math.max(190,Math.min(480,innerHeight*.58,h))+'px'};
@@ -5207,14 +5447,17 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
     introDone[cur]=1;
     const fin=()=>{bodyEl.style.maxHeight='';st[cur]=st[cur]||[];draw();bodyEl.classList.remove('bi-out');void bodyEl.offsetWidth;bodyEl.classList.add('bi-in');
       ba.classList.remove('intro','sweep');void ba.offsetWidth;ba.classList.add('intro2','sweep');
-      introT.push(setTimeout(stopIntro,900));alignTool()};
+      introT.push(setTimeout(stopIntro,900))};
     if(skip)fin();else{bodyEl.classList.add('bi-out');introT.push(setTimeout(fin,300))}
   };
   const startIntro=()=>{
     if(!OV||introOn||syOn||introDone[cur]||st[cur]||!ba.offsetParent)return false;
-    {const s=GG(cur).story; /* ストーリーのある業種：このセッションで初めてならショートストーリー、2回目以降と「動きを減らす」設定は、すぐ本物のボード */
-      if(s&&STORY_ART[s.id]){if(reduce){introDone[cur]=1;st[cur]=[];draw();introT.push(setTimeout(alignTool,90));return true}return playStory()}}
-    if(reduce){introDone[cur]=1;st[cur]=[];draw();introT.push(setTimeout(alignTool,90));return true} /* 動きを減らす設定：演出なしで、すぐ専用ツールを見せる */
+    const s=GG(cur).story;
+    if(reduce||(s&&STORY_ART[s.id])){
+      introDone[cur]=1;baView='one';st[cur]=[];draw();
+      if(!reduce)playStory();
+      return true;
+    }
     introOn=true;hidePop();introEl.hidden=false;ba.classList.remove('intro2');void ba.offsetWidth;ba.classList.add('intro');fitIntro();
     introT.push(setTimeout(()=>endIntro(false),1800));return true};
   $('#baSkip').addEventListener('click',()=>{if(!introOn)return;endIntro(true);const b=$('#baTog [data-v="after"]');if(b)b.focus({preventScroll:true})});
@@ -5277,8 +5520,13 @@ ${X.done}</p><a href="#" data-rm-go="rsv">予約内容を確認する</a></div>`
       const el=$('#baBody .bd-b.line.ping')||$('#baBody .bd-b.line');if(el)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return true},
     inject(g,row){stopIntro();introDone[g]=1;inj[g].unshift(row);if(!st[g])st[g]=[];baView='one';if(g==='rsv'){const md=String(row[1]&&row[1].s||'').split('・')[0],i=wk.findIndex(d=>`${d.getMonth()+1}/${d.getDate()}`===md);if(i>=0)rsvDay=i}draw()},
     themed:()=>!!OV,redraw:draw,showAfter(){stopIntro();introDone[cur]=1;baView='one';if(!st[cur])st[cur]=[];draw()},
-    /* タブを開いた直後の導入（ジャンル切り替えの途中なら、終わってから始める） */
-    intro(){if(swapBusy)afterSwap=startIntro;else startIntro()},cmpRedraw:()=>{if(cmpOK()!==ba.classList.contains('cmp')||cmpOK())draw()}
+    // お店の切り替えは同期的に行い、前の業種の遅延処理を残さない。
+    leave(){stopIntro();clearTimeout(timer);pendG=null;swapBusy=false;bodyEl.classList.remove('swap');hidePop()},
+    openGenre(key){
+      if(cur!==key){cur=key;openCard=-1;baView='one'}
+      if(!startIntro())draw();
+    },
+    cmpRedraw:()=>{if(cmpOK()!==ba.classList.contains('cmp')||cmpOK())draw()}
   };
   /* LINEの予約画面から見た空き（○＝2列以上あき／△＝残り1列／×＝満席・定休・営業時間外） */
   window.__board={mark(shop,D,time,opt,staff){const B=bdB();if(!B||B.shop!==shop||D>6)return null;const t=hm2(time);if(t==null)return null;if(bdClosed(B,D))return 'x';
@@ -5863,18 +6111,18 @@ let sceneBusy=false;
 const zoomed=(f,r)=>{const a=area(false),cx=a.l+a.w/2,cy=a.t+a.h/2,k=f.k*r;return {k,x:cx-(cx-f.x)/f.k*k,y:cy-(cy-f.y)/f.k*k}};
 let streetHpFirst=false;
 async function enterStreet(hpFirst=false){
-  if(scene==='street'||sceneBusy)return;sceneBusy=true;streetHpFirst=hpFirst;
+  if(scene==='street'||sceneBusy)return;sceneBusy=true;streetHpFirst=hpFirst;serviceTrigger=null;
   walkToken++;robot.classList.remove('walking');if(drawerOpen)hideDrawer();current=null;streetKey=null;
   world.classList.add('scene-out');await sleep(420);
   setScene('street');pos=px(ST_HUB);pose(0,0);placeRobot();limits();
   const f=fitView();Object.assign(cam,zoomed(f,1.14));apply();
   world.classList.remove('scene-out');flyTo(f,reduce?0:900);
-  {const bb=$('#bubble');const isN=html.dataset.mode==='night';bb.innerHTML=isN?'今日も、お客さまの笑顔がいっぱいの1日だったよ。<br>のこりの事務仕事は、ぼくにお任せ！':'ようこそ！ 気になるお店をのぞいてみてね。<br>裏方の事務仕事は、ぼくが手伝ってるよ！';bb.classList.add('off');requestAnimationFrame(()=>requestAnimationFrame(()=>bb.classList.remove('off')));clearTimeout(enterStreet._bt);enterStreet._bt=setTimeout(hideBubble,4600)}
+  {const bb=$('#bubble');const isN=html.dataset.mode==='night';bb.innerHTML=isN?'今日も、お客さまの笑顔がいっぱいの1日だったよ。<br>のこりの事務仕事は、ぼくにお任せ！':'ようこそ！ 気になるお店をのぞいてみてね。<br>裏方の事務仕事は、ぼくが手伝ってるよ！';bb.classList.add('off');requestAnimationFrame(()=>requestAnimationFrame(()=>{if(scene==='street'&&!drawerOpen&&!streetKey)bb.classList.remove('off')}));clearTimeout(enterStreet._bt);enterStreet._bt=setTimeout(hideBubble,4600)}
   award('bistro');
-  setTimeout(()=>{sceneBusy=false},reduce?0:450);
+  sceneBusy=false;
 }
 async function exitStreet(quick){
-  if(scene!=='street')return;
+  if(scene!=='street'||sceneBusy)return;sceneBusy=true;
   walkToken++;robot.classList.remove('walking');if(drawerOpen)hideDrawer();current=null;streetKey=null;$('#dBack').hidden=true;
   $$('.spin').forEach(p=>p.classList.remove('on'));
   if(!quick){world.classList.add('scene-out');await sleep(420)}
@@ -5883,7 +6131,8 @@ async function exitStreet(quick){
   if(!quick){Object.assign(cam,zoomed(f,1.12));apply();world.classList.remove('scene-out');flyTo(f,reduce?0:900)}
   else{world.classList.remove('scene-out');Object.assign(cam,f);apply()}
   hideBubble();
-  if(!quick){const p=$('.pin[data-go="bistro"]');if(p)p.focus({preventScroll:true})}
+  sceneBusy=false;
+  if(!quick){const p=$(isMobile()?'.by-industry':'.pin[data-go="bistro"]');if(p)p.focus({preventScroll:true})}
 }
 /* ───── 業種ドロワー：タブで既存デモをそのまま見せる ───── */
 const S12T={
@@ -5924,6 +6173,7 @@ function borrow(name,el,into){
   into.append(el);el.hidden=false;
 }
 function returnAll(){
+  if(DOCK.ba&&window.__ba)window.__ba.leave();
   if(window.__ba&&!keepBA&&(DOCK.ba||window.__ba.themed()))window.__ba.set(null); /* HP・LINEタブから商店街を出たときも、業種のデータを残さない */
   if(DOCK.line&&!keepBA){photoLine(null)}
   if(DOCK.line){const ln=$('#ln');['--brand','--brand-soft','--rt-ic','--av','--acc','--rt-fg'].forEach(p=>ln.style.removeProperty(p))}
@@ -6273,12 +6523,11 @@ function mountTab(i){
   if(o.k==='ba'){
     if(o.link)pane.insertAdjacentHTML('beforeend',`<a class="st-ext" href="${o.link[1]}" target="_blank" rel="noopener"><i class="st-ic st-link"><svg viewBox="0 0 24 24">${TILE_IC.link[1]}</svg></i><span><small>建設業向けの見積アプリ（デモ）</small><b>${o.link[0]}</b></span><em>↗</em></a>`);
     {const sy=(IND[key][o.g]||{}).sync??(o.g==='rsv'?'LINE・HPからの予約も、自動で反映':'');if(sy)pane.insertAdjacentHTML('afterbegin',`<p class="st-sync1">${sy}</p>`)}
-    borrow('ba',$('.spot[data-spot="office"] [data-panel="ba"]'),pane);if(window.__ba)setTimeout(()=>window.__ba.cmpRedraw(),30);
-    const g=$(`#baGenre [data-g="${o.g}"]`);if(g)g.click();
+    borrow('ba',$('.spot[data-spot="office"] [data-panel="ba"]'),pane);
+    window.__ba.openGenre(o.g);
     /* LINE予約が届いていたら、ボードを開いた瞬間にその予約を光らせる */
     const tb=$(`#stTabs button[data-st="${i}"]`);
     if(tb&&tb.classList.contains('has-new')){tb.classList.remove('has-new');delete tb.dataset.new;setTimeout(()=>{if(streetKey===key&&stTab===i&&window.__ba)window.__ba.arrive()},reduce?40:340)}
-    else if(window.__ba)window.__ba.intro();
   }
   if(o.k==='tool')borrow('tool',$('.spot[data-spot="office"] [data-panel="tool"]'),pane);
   if(o.k==='hp'){
@@ -6286,7 +6535,7 @@ function mountTab(i){
     const f=$('iframe',pane);
     if(f){f.onload=()=>{f.classList.add('ready');const l=$('.ld',f.parentElement);if(l)l.remove()};fitPC();f.src=f.dataset.src}
   }
-  $('#dBody').scrollTop=0;requestAnimationFrame(()=>{fitPhones();fitPC()});
+  $('#dBody').scrollTop=0;if(isMobile())drawer.scrollTop=0;requestAnimationFrame(()=>{fitPhones();fitPC()});
 }
 function renderShop(key){
   const s=S12[key],x=S12X[key],tabs=S12T[key];
@@ -6328,7 +6577,7 @@ function openShopCard(key){
   mountTab(Math.max(0,first));
 }
 async function goShop(key){
-  if(!S12[key]||scene!=='street')return;
+  if(!S12[key]||scene!=='street'||sceneBusy)return;
   if(current==='street'&&streetKey===key&&drawerOpen)return;
   const token=++walkToken;hideBubble();
   streetKey=key;current='street';
@@ -6341,12 +6590,21 @@ $('#dBack').addEventListener('click',()=>{if(streetKey)openShopCard(streetKey)})
 $$('[data-s12]').forEach(b=>b.addEventListener('click',()=>goShop(b.dataset.s12)));
 $$('.sbld').forEach(b=>{const pin=$(`.spin[data-s12="${b.dataset.s12}"]`);b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')pin.classList.add('hov')});b.addEventListener('pointerleave',()=>pin.classList.remove('hov'))});
 $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
-{const tl=$('.hud-tl');if(tl){tl.setAttribute('role','button');tl.setAttribute('tabindex','0');tl.title='トップに戻る';const goHome=()=>{if(drawerOpen)hideDrawer();if(scene==='street')exitStreet(false);else flyTo(fitView(),reduce?0:520)};tl.addEventListener('click',goHome);tl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}})}}
-/* 業種・スポット直リンク（例：?shop=hair / ?spot=info）＋ 初回10秒紹介ミニ動画 */
+{const tl=$('.hud-tl');if(tl){tl.setAttribute('role','button');tl.setAttribute('tabindex','0');tl.title='トップに戻る';const goHome=()=>{
+  if(drawerOpen)hideDrawer();
+  if(sceneBusy)return;
+  if(scene==='street'){exitStreet(false);return}
+  clearTimeout(enterStreet._bt);clearTimeout(greetingTimer);
+  walkToken++;current=null;serviceTrigger=null;
+  $$('.pin').forEach(p=>p.classList.remove('on','hov'));
+  robot.classList.remove('walking','greeting','d-joy');
+  pos=px(HUB);pose(0,0);rb.style.transform='';placeRobot();
+  $('#bubble').innerHTML=greetingText;$('#bubble').classList.remove('off');
+  void robot.offsetWidth;robot.classList.add('greeting');
+  flyTo(fitView(),reduce?0:520);
+};tl.addEventListener('click',goHome);tl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}})}}
+/* 業種・スポット直リンク（例：?shop=hair / ?spot=info）＋ 紹介ミニ動画 */
 (()=>{
-  const q=new URLSearchParams(location.search),sh=q.get('shop'),sp=q.get('spot');
-  if(sh&&S12[sh]){setTimeout(()=>{enterStreet().then(()=>goShop(sh))},220);return}
-  if(sp&&SPOTS[sp]){setTimeout(()=>go(sp),220);return}
 
   const ov=$('#introModal'),vid=$('#imVid'),vidW=$('#imVidW'),cap=$('#imCap'),prog=$('#imProg'),rep=$('#imReplay'),imSteps=$$('#imFlow .im-step');
   const CAPS=[
@@ -6357,8 +6615,6 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
   const playBtn=$('#imPlayBtn');
   let open=false,imT=[],imWd=0,imLastT=-1;
   const clearImT=()=>{imT.forEach(clearTimeout);imT=[];clearInterval(imWd);imWd=0};
-  const mark=()=>{try{sessionStorage.setItem('cocoroIntro','1')}catch(e){}};
-  const seen=()=>{try{return sessionStorage.getItem('cocoroIntro')==='1'}catch(e){return false}};
   const syncCap=()=>{
     if(!vid||vidW.classList.contains('ui-on'))return;
     const t=vid.currentTime||0,d=vid.duration||12.5;
@@ -6386,7 +6642,7 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
     },4000));
     imT.push(setTimeout(()=>{if(open)closeIntro()},7400));
   };
-  const closeIntro=()=>{open=false;mark();clearImT();if(playBtn)playBtn.hidden=true;if(vid)vid.pause();ov.classList.remove('on');setTimeout(()=>{if(!open)ov.hidden=true},380)};
+  const closeIntro=()=>{open=false;clearImT();if(playBtn)playBtn.hidden=true;if(vid)vid.pause();ov.classList.remove('on');setTimeout(()=>{if(!open)ov.hidden=true},380)};
   const onImBlocked=()=>{
     if(!open||vidW.classList.contains('ui-on'))return;
     if(playBtn)playBtn.hidden=false;
@@ -6412,7 +6668,8 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
   };
   if(playBtn)playBtn.onclick=()=>{playBtn.hidden=true;clearImT();vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(showImUi)};
   const openIntro=()=>{
-    if(open)return;open=true;ov.hidden=false;
+    if(open||sceneBusy||drawerOpen||scene!=='island')return;open=true;ov.hidden=false;
+    if(vid&&!vid.hasAttribute('src'))vid.src=vid.dataset.src;
     requestAnimationFrame(()=>ov.classList.add('on'));
     playIntro();
   };
@@ -6480,7 +6737,6 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
     }
   }
   addEventListener('keydown',e=>{if(open&&e.key==='Escape')closeIntro()});
-  if(!seen()&&!reduce){setTimeout(()=>{if(!drawerOpen&&scene==='island')openIntro()},700)}
 })();
   /* ココロボちゃんクリックでダンス＆ひとこと反応 */
   {const rbTap=$('#rb'),bb=$('#bubble');
@@ -6500,15 +6756,16 @@ $$('.to-island').forEach(b=>b.addEventListener('click',()=>exitStreet(false)));
         'ひと息つきたいときは、③の自社アプリで<br>「星枕」や「クモちゃん」も見てみてね♪',
         'また押してくれたんだ！<br>ぼく、いつでもここで待ってるよ♪'
       ];
-      let lastI=-1,dt=0,bt=0;
+      let lastI=-1,dt=0;
       rbTap.addEventListener('click',e=>{
         e.stopPropagation();
         if(robot.classList.contains('walking'))return;
+        robot.classList.remove('greeting');
         let r=Math.floor(Math.random()*LINES.length);if(r===lastI)r=(r+1)%LINES.length;lastI=r;
         const d=DANCES[0],tx=LINES[r];
         robot.classList.remove(...DANCES);void robot.offsetWidth;robot.classList.add(d);
         clearTimeout(dt);dt=setTimeout(()=>robot.classList.remove(d),900);
-        if(bb){bb.innerHTML=tx;bb.classList.remove('off');clearTimeout(bt);bt=setTimeout(hideBubble,3600)}
+        if(bb){bb.innerHTML=tx;bb.classList.remove('off');clearTimeout(greetingTimer);greetingTimer=setTimeout(hideBubble,3600)}
       });
     }
   }
@@ -6516,7 +6773,10 @@ window.__street={enterStreet,exitStreet,goShop};
 
 /* ───────── はじまり ───────── */
 limits();Object.assign(cam,fitView());apply();placeRobot();
-setTimeout(hideBubble,9000);
+// 初期カメラと全ボタンの準備が終わったら、URLに指定された画面を開く。
+const query=new URLSearchParams(location.search),sh=query.get('shop'),sp=query.get('spot');
+if(sh&&Object.prototype.hasOwnProperty.call(S12,sh)){hideBubble();enterStreet().then(()=>goShop(sh))}
+else if(sp!=='street'&&Object.prototype.hasOwnProperty.call(SPOTS,sp))go(sp);
 })();
 </script>
 </body>
